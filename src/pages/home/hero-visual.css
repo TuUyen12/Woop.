@@ -179,8 +179,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #080610eb, #0806108c 38%, #0806100d 75%),
-    linear-gradient(#08061050, transparent 28%, #08061033 50%, #080610e6);
+  background: linear-gradient(#0806101a, transparent 28%, transparent 62%, #0806104d);
   pointer-events: none;
 }
 
@@ -198,12 +197,24 @@
 }
 
 .hero-now-playing {
+  position: relative;
+  isolation: isolate;
   min-width: 0;
   max-width: 720px;
   display: flex;
   flex-direction: column;
   align-items: start;
   gap: 24px;
+}
+
+/* Protect the copy locally, leaving faces and the rest of the artwork clear. */
+.hero-now-playing::before {
+  content: '';
+  position: absolute;
+  inset: -96px -112px -80px -30vw;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, #080610c9, #080610b3 72%, transparent);
+  pointer-events: none;
 }
 
 .hero-track-info { min-width: 0; }
@@ -354,7 +365,7 @@
     height: calc(82px + env(safe-area-inset-bottom, 0px));
     padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   }
-  .hero-media::after { background: linear-gradient(#08061040, #0806101a 20%, #08061099 48%, #080610f5); }
+  .hero-media::after { background: linear-gradient(#0806100d, transparent 40%, #08061026 70%, #08061040); }
   .hero-presentation { top: calc(var(--hero-header-space, 142px) + 12px); left: 6%; right: 6%; bottom: calc(var(--hero-player-height, 82px) + 16px); display: flex; flex-direction: column; justify-content: end; align-items: stretch; gap: 20px; }
   .hero-now-playing { gap: 16px; }
   .hero-track-kicker { margin-bottom: 10px; font-size: .875rem; }
