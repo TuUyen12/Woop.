@@ -179,7 +179,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(#0806101a, transparent 28%, transparent 62%, #0806104d);
+  /* One continuous fade from the viewport edge, without a separate text panel. */
+  background: linear-gradient(0deg, #080610e0, #080610c9 18%, #080610b8 36%, #08061066 52%, #0806100d 68%, transparent 82%);
   pointer-events: none;
 }
 
@@ -197,8 +198,6 @@
 }
 
 .hero-now-playing {
-  position: relative;
-  isolation: isolate;
   min-width: 0;
   max-width: 720px;
   display: flex;
@@ -207,17 +206,7 @@
   gap: 24px;
 }
 
-/* Protect the copy locally, leaving faces and the rest of the artwork clear. */
-.hero-now-playing::before {
-  content: '';
-  position: absolute;
-  inset: -96px -112px -80px -30vw;
-  z-index: -1;
-  background: radial-gradient(ellipse closest-side, #080610c9, #080610b3 72%, transparent);
-  pointer-events: none;
-}
-
-.hero-track-info { min-width: 0; }
+.hero-track-info { min-width: 0; text-shadow: 0 1px 4px #0009; }
 .hero-track-kicker {
   display: flex;
   align-items: center;
@@ -365,7 +354,6 @@
     height: calc(82px + env(safe-area-inset-bottom, 0px));
     padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   }
-  .hero-media::after { background: linear-gradient(#0806100d, transparent 40%, #08061026 70%, #08061040); }
   .hero-presentation { top: calc(var(--hero-header-space, 142px) + 12px); left: 6%; right: 6%; bottom: calc(var(--hero-player-height, 82px) + 16px); display: flex; flex-direction: column; justify-content: end; align-items: stretch; gap: 20px; }
   .hero-now-playing { gap: 16px; }
   .hero-track-kicker { margin-bottom: 10px; font-size: .875rem; }

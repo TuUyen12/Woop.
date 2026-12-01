@@ -190,15 +190,13 @@
 :root[data-theme='light'] .hero-media { background: var(--bg); color: var(--ink); }
 :root[data-theme='light'] .hero-backdrop { filter: blur(50px) brightness(1.05) saturate(.85); }
 :root[data-theme='light'] .hero-media::after {
-  background: linear-gradient(0deg, #fcf1e738, transparent 45%);
+  background: linear-gradient(0deg, #fcf1e7eb, #fcf1e7cf 18%, #fcf1e7a6 36%, #fcf1e75c 52%, #fcf1e71a 68%, transparent 82%);
 }
-:root[data-theme='light'] .hero-now-playing::before {
-  background: radial-gradient(ellipse closest-side, #fcf1e7ed, #fcf1e7c9 72%, transparent);
-}
+:root[data-theme='light'] .hero-track-info { text-shadow: none; }
 :root[data-theme='light'] .hero.has-track .hero-track-title { color: var(--ink); text-shadow: none; }
-:root[data-theme='light'] .hero-track-kicker { color: #9c5865; }
-:root[data-theme='light'] .hero-track-artist { color: #473c43; }
-:root[data-theme='light'] .hero-track-album { color: #66565f; }
+:root[data-theme='light'] .hero-track-kicker { color: #63303e; }
+:root[data-theme='light'] .hero-track-artist { color: #352b32; }
+:root[data-theme='light'] .hero-track-album { color: #40313a; }
 :root[data-theme='light'] :is(.hero-visual-kind, .hero-preview-badge) { color: #57434f; border-color: #8e6c7452; background: #fff9; }
 :root[data-theme='light'] :is(.hero-visual-discover, .hero-visual-toggle) { background: #241c24; border-color: #241c24; color: #fff8f2; }
 :root[data-theme='light'] :is(.hero-visual-discover, .hero-visual-toggle):hover { background: #4a3040; border-color: #4a3040; }
@@ -208,9 +206,3 @@
 :root[data-theme='light'] .hero-poster { background: #fff8f1; box-shadow: 0 22px 44px -20px #674b3366, 0 6px 14px -8px #674b3352; }
 :root[data-theme='light'] .hero-queue-next { color: #241c24; }
 :root[data-theme='light'] .hero-queue-next svg { background: #fff8f2c9; border-color: #ffffffc9; box-shadow: 0 8px 26px #674b3333, inset 0 1px 0 #fff; }
-
-@media (max-width: 620px) {
-  :root[data-theme='light'] .hero-media::after {
-    background: linear-gradient(0deg, #fcf1e733, transparent 60%);
-  }
-}
