@@ -21,7 +21,8 @@ export function initTrendingScroll({ section, count, onProgress, onScrollActivit
 
   function measure() {
     const available = window.innerHeight - (player?.offsetHeight || 0) - top * 2;
-    enabled = count > 1 && available >= 360;
+    const compact = window.innerWidth <= 620 || (window.innerWidth <= 1000 && window.innerHeight <= 500);
+    enabled = !compact && count > 1 && available >= 360;
     section.classList.toggle('is-scroll-driven', enabled);
     section.style.setProperty('--trending-pin-top', `${top}px`);
     step = Math.max(360, window.innerHeight * .75);

@@ -135,6 +135,17 @@ packages are required. The public Vercel URL is assigned after deployment.
 
 ## Appearance
 
+### Phone layout
+
+Phones use a compact glass header with an expandable navigation menu. Trending
+and album galleries keep their swipe and button controls without pinning the
+page or adding extra vertical scrolling; desktop scroll galleries remain active.
+The phone player shows the track name, previous/play/next controls, and a seek
+slider, with space reserved for the device's bottom safe area. Short screens
+prioritize the full song title and album information over the decorative deck.
+Search results scroll inside the overlay, which follows the visible viewport
+when the keyboard opens. The same player and touch sizing apply to `albums.html`.
+
 ### Welcome turntable
 
 Opening the homepage shows a brief, silent WOOP turntable introduction inspired

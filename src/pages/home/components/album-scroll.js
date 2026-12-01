@@ -22,7 +22,8 @@ export function initAlbumScroll({ shelf, count, onSelect, onProgress }) {
     // Extra guidance or controls must not take space away from the album cases.
     const top = 16;
     const available = window.innerHeight - top - (player?.offsetHeight || 0) - 16;
-    enabled = count > 1 && available >= 360;
+    const compact = window.innerWidth <= 620 || (window.innerWidth <= 1000 && window.innerHeight <= 500);
+    enabled = !compact && count > 1 && available >= 360;
     track.classList.toggle('is-scroll-enabled', enabled && !interacting);
     shelf.style.setProperty('--album-pin-top', `${top}px`);
     if (enabled && !interacting) {

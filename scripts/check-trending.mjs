@@ -193,4 +193,26 @@ for (let cycle = 0; cycle < 8; cycle++) {
   interrupted.autoplay.dispatchEvent(new Event('click'));
   assert.equal(interrupted.cards().filter((card) => card.classList.contains('is-current')).length, 1);
 }
-console.log('Trending checks passed: finite scroll, infinite idle loops, seamless resume, reverse/release, pause/resume, navigation, playback, reduced motion and empty/single lists.');
+const mobile = setup();
+window.innerWidth = 390;
+window.innerHeight = 844;
+window.dispatchEvent(new Event('resize'));
+mobile.advance(20);
+assert.equal(mobile.section.classList.contains('is-scroll-driven'), false);
+assert.equal(mobile.section.style.height, '');
+const mobileY = window.scrollY;
+mobile.next.dispatchEvent(new Event('click'));
+mobile.advance(20);
+assert.equal(mobile.label.textContent, '02 / 03');
+assert.equal(window.scrollY, mobileY, 'Phone carousel controls do not move the page');
+window.innerWidth = 844;
+window.innerHeight = 390;
+window.dispatchEvent(new Event('resize'));
+mobile.advance(20);
+assert.equal(mobile.section.classList.contains('is-scroll-driven'), false);
+window.innerWidth = 1280;
+window.innerHeight = 900;
+window.dispatchEvent(new Event('resize'));
+mobile.advance(20);
+assert.equal(mobile.section.classList.contains('is-scroll-driven'), true);
+console.log('Trending checks passed: desktop scrolling, phone and landscape navigation, idle loops, pause/resume, playback, reduced motion and empty/single lists.');

@@ -25,7 +25,7 @@ export function initHome() {
 
   const renderCards = createDiscovery({ songs, playSong });
   const renderFavorites = createLibrary({ songs: catalog, playSong, favorites });
-  const search = createSearch({ songs: catalog, playSong });
+  const search = createSearch({ songs: catalog, playSong, onSelect: closeSearch });
   const heroVisual = initHeroVisual({ audio, toggle, initialSongs: chartQueue.map((position) => catalog[position]), playTrack: (id) => {
     const index = catalog.findIndex((song) => song.id === id);
     if (index >= 0) return playSong(index, false);
@@ -160,19 +160,46 @@ export function initHome() {
   };
 
   // Search overlay.
+  let searchTrigger;
+  function measureSearchViewport() {
+    if ($('#searchOverlay').hidden) return;
+    const viewport = window.visualViewport;
+    $('#searchOverlay').style.setProperty('--search-height', `${viewport?.height || window.innerHeight}px`);
+    $('#searchOverlay').style.setProperty('--search-top', `${viewport?.offsetTop || 0}px`);
+  }
+  window.visualViewport?.addEventListener('resize', measureSearchViewport);
+  window.visualViewport?.addEventListener('scroll', measureSearchViewport);
+  function closeSearch() {
+    if ($('#searchOverlay').hidden) return;
+    $('#searchOverlay').hidden = true;
+    document.documentElement.classList.remove('has-search');
+    searchTrigger?.focus({ preventScroll: true });
+  }
   $('#searchBtn').onclick = () => {
+    searchTrigger = document.activeElement;
     $('#searchOverlay').hidden = false;
+    document.documentElement.classList.add('has-search');
+    measureSearchViewport();
     $('#searchInput').focus();
     search('');
   };
-  $('#closeSearch').onclick = () => {
-    $('#searchOverlay').hidden = true;
-  };
+  $('#closeSearch').onclick = closeSearch;
   $('#searchOverlay').onclick = (event) => {
-    if (event.target.id === 'searchOverlay') $('#searchOverlay').hidden = true;
+    if (event.target.id === 'searchOverlay') closeSearch();
   };
-  document.onkeydown = (event) => {
-    if (event.key === 'Escape') $('#searchOverlay').hidden = true;
-  };
+  $('#searchOverlay').addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeSearch();
+    if (event.key !== 'Tab') return;
+    const controls = [...$('#searchOverlay').querySelectorAll('button, input')];
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
   $('#searchInput').oninput = (event) => search(event.target.value);
 }
