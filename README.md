@@ -101,7 +101,6 @@ woop-site/
     serve.mjs
     check.mjs
   .github/workflows/pages.yml # Automatic public GitHub Pages deployment
-  .openai/hosting.json    # Previous Sites configuration, retained for reference
   woop/hosting.json      # Original configuration retained for reference
   dist/                 # Generated deployment files
   package.json
@@ -120,8 +119,8 @@ builds the site on every push to `main`, then publishes only `dist/`. It can als
 be run manually from the Actions tab. Visitors do not need to sign in.
 
 All local asset and page links are relative, so the site also works under the
-repository's `/Woop./` path. The previous Sites configuration files are retained
-for reference and are not used by this deployment.
+repository's `/Woop./` path. The original `woop/hosting.json` is retained for
+reference and is not used by this deployment.
 
 `dist/` is generated and excluded from version control. Build it from `src/` before deployment; commit source files and project tooling instead of generated output.
 
