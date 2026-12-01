@@ -1,5 +1,7 @@
 # WOOP
 
+Website khám phá âm nhạc.
+
 A static music discovery website built with HTML, CSS, and native JavaScript modules.
 
 ## Requirements
