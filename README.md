@@ -100,8 +100,9 @@ woop-site/
     build.mjs
     serve.mjs
     check.mjs
-  .openai/hosting.json    # Active OpenAI Sites deployment configuration
-  woop/hosting.json       # Original configuration retained for reference
+  .github/workflows/pages.yml # Automatic public GitHub Pages deployment
+  .openai/hosting.json    # Previous Sites configuration, retained for reference
+  woop/hosting.json      # Original configuration retained for reference
   dist/                 # Generated deployment files
   package.json
   README.md
@@ -113,11 +114,14 @@ Edit application code only in `src/`. Keep catalog data in `src/data/`, shared u
 
 Run `npm run check` and `npm run build` before deploying. The build preserves the source directory layout, requires no bundler, and produces a static `dist/` directory. Serve the site over HTTP because its JavaScript uses ES modules.
 
-OpenAI Sites uses `.openai/hosting.json`, with the existing WOOP project ID and
-`dist` output directory. The original configuration is retained at
-`woop/hosting.json` for reference. Build the source and publish a saved Site
-version to update the hosted website; pushing source to GitHub alone does not
-publish a deployment. Hosting access remains separate from GitHub visibility.
+Public hosting uses GitHub Pages. In the repository's **Settings → Pages**, the
+publishing source is **GitHub Actions**. `.github/workflows/pages.yml` checks and
+builds the site on every push to `main`, then publishes only `dist/`. It can also
+be run manually from the Actions tab. Visitors do not need to sign in.
+
+All local asset and page links are relative, so the site also works under the
+repository's `/Woop./` path. The previous Sites configuration files are retained
+for reference and are not used by this deployment.
 
 `dist/` is generated and excluded from version control. Build it from `src/` before deployment; commit source files and project tooling instead of generated output.
 
