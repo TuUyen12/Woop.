@@ -100,7 +100,8 @@ woop-site/
     build.mjs
     serve.mjs
     check.mjs
-  woop/hosting.json
+  .openai/hosting.json    # Active OpenAI Sites deployment configuration
+  woop/hosting.json       # Original configuration retained for reference
   dist/                 # Generated deployment files
   package.json
   README.md
@@ -112,7 +113,11 @@ Edit application code only in `src/`. Keep catalog data in `src/data/`, shared u
 
 Run `npm run check` and `npm run build` before deploying. The build preserves the source directory layout, requires no bundler, and produces a static `dist/` directory. Serve the site over HTTP because its JavaScript uses ES modules.
 
-The existing local hosting configuration remains at `woop/hosting.json`, with its project ID and `dist` output unchanged. OpenAI Sites expects this manifest at `.openai/hosting.json` when publishing through Sites; moving it back is a separate hosting configuration step. This restructure does not publish the website.
+OpenAI Sites uses `.openai/hosting.json`, with the existing WOOP project ID and
+`dist` output directory. The original configuration is retained at
+`woop/hosting.json` for reference. Build the source and publish a saved Site
+version to update the hosted website; pushing source to GitHub alone does not
+publish a deployment. Hosting access remains separate from GitHub visibility.
 
 `dist/` is generated and excluded from version control. Build it from `src/` before deployment; commit source files and project tooling instead of generated output.
 
