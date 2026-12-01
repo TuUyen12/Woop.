@@ -11,7 +11,8 @@
 .trending.is-scroll-driven .trending-scroll-panel { position: sticky; top: var(--trending-pin-top, 16px); padding-block: 24px; }
 .trending.is-scroll-driven .trending-stage { margin-top: 24px; }
 .trending.is-motion-controlled .trending-track,
-.trending.is-motion-controlled .trending-card { transition: none; }
+.trending.is-motion-controlled .trending-card,
+.trending.is-motion-controlled .trending-card-content { transition: none; }
 
 .trending-heading {
   display: flex;
@@ -60,19 +61,23 @@
 }
 
 .trending-card {
+  position: relative;
   flex: 0 0 var(--trending-card-width);
   width: var(--trending-card-width);
   padding: 0 26px;
-  border-left: 1px solid var(--line);
-  transform: scale(.82);
   opacity: .65;
-  transition: transform 1100ms cubic-bezier(.4, 0, .2, 1), opacity 900ms ease;
+  transition: opacity 900ms ease;
 }
 
-.trending-card.is-current { transform: scale(1); opacity: 1; }
+/* Dividers stay on the column edges while the centered content changes size. */
+.trending-card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 1px; background: var(--line); pointer-events: none; }
+.trending-card-content { transform: scale(.82); transition: transform 1100ms cubic-bezier(.4, 0, .2, 1); }
+.trending-card.is-current { opacity: 1; }
+.trending-card.is-current .trending-card-content { transform: scale(1); }
 .trending-card.is-far { opacity: 0; pointer-events: none; }
 .trending-stage.is-resetting .trending-track,
-.trending-stage.is-resetting .trending-card { transition: none; }
+.trending-stage.is-resetting .trending-card,
+.trending-stage.is-resetting .trending-card-content { transition: none; }
 
 .trending-category {
   display: block;
@@ -233,7 +238,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trending-track, .trending-card { transition: none; }
+  .trending-track, .trending-card, .trending-card-content { transition: none; }
   .trending-art { animation: none; }
 }
 

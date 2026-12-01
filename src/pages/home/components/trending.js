@@ -25,12 +25,14 @@ export function initTrending({ songs, playSong, audio }) {
     const song = songs[index];
     return `
     <article class="trending-card" data-song="${index}" style="--float-delay: ${index * -0.65}s">
+      <div class="trending-card-content">
       <span class="trending-category">TOP ${String(song.rank || index + 1).padStart(2, '0')} · VIỆT NAM</span>
       <button class="trending-art" type="button" aria-label="Nghe thử ${escapeHtml(song.title)}">
         <img src="${escapeHtml(song.artwork)}" alt="Bìa ${escapeHtml(song.title)} — ${escapeHtml(song.artist)}" width="600" height="600" decoding="async">
       </button>
       <div class="trending-meta"><h3>${escapeHtml(song.title)}</h3><p>${escapeHtml(song.artist)}</p>
         <a class="trending-track-link" href="${escapeHtml(song.url)}" target="_blank" rel="noopener noreferrer">Nghe trên Apple Music</a>
+      </div>
       </div>
     </article>`;
   }).join('') + '</div>';
@@ -71,7 +73,7 @@ export function initTrending({ songs, playSong, audio }) {
     track.style.transform = `translate3d(${-(position + .5) * stride}px, 0, 0)`;
     cards.forEach((card, slot) => {
       const distance = Math.abs(slot - position);
-      card.style.transform = `scale(${1 - Math.min(1, distance) * .18})`;
+      card.querySelector('.trending-card-content').style.transform = `scale(${1 - Math.min(1, distance) * .18})`;
       card.style.opacity = distance > 1.5 ? '0' : String(1 - Math.min(1, distance) * .35);
       card.classList.toggle('is-current', slot === activeSlot);
       card.classList.toggle('is-far', distance > 1.5);

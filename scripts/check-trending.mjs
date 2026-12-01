@@ -65,8 +65,10 @@ function setup(count = 3) {
       card.dataset.song = match[1];
       const button = new Element();
       const link = new Element();
-      card.append(button, link);
-      card.querySelector = (selector) => selector === 'button' ? button : link;
+      const content = new Element();
+      content.append(button, link);
+      card.append(content);
+      card.querySelector = (selector) => selector === 'button' ? button : selector === '.trending-card-content' ? content : link;
       return card;
     });
     track.append(...cards);
