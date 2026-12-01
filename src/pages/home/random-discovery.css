@@ -1,0 +1,97 @@
+/* A square artwork deck, with exposed corners and shuffled card motion. */
+.random-discovery {
+  --deck-shadow: 11 5 24;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 100px);
+  padding: 100px 6%;
+  overflow: clip;
+  background: var(--bg);
+  scroll-margin-top: 24px;
+}
+
+.discovery-deck {
+  --deck-size: clamp(190px, 24vw, 330px);
+  position: relative;
+  width: min(100%, 520px);
+  height: 440px;
+  margin: 0 auto;
+  perspective: 1100px;
+}
+
+.discovery-stack { position: absolute; inset: 0; }
+.discovery-deck-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--deck-size);
+  height: var(--deck-size);
+  margin: calc(var(--deck-size) / -2);
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 22px 44px -20px rgb(var(--deck-shadow) / .42), 0 6px 14px -8px rgb(var(--deck-shadow) / .3);
+  backface-visibility: hidden;
+}
+.discovery-deck-card img { display: block; width: 100%; height: 100%; border-radius: 11px; object-fit: cover; user-select: none; }
+.is-shuffling .discovery-deck-card { will-change: transform; }
+.discovery-replay { position: absolute; inset: 0; z-index: 10; width: 100%; border: 0; border-radius: 20px; background: transparent; }
+.discovery-replay[hidden] { display: none; }
+.discovery-copy { position: relative; min-width: 0; container-type: inline-size; }
+.discovery-copy::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(48px, 16cqw, 88px);
+  aspect-ratio: 1;
+  background: var(--heading-accent);
+  clip-path: polygon(50% 0, 54% 40%, 85% 15%, 60% 46%, 100% 50%, 60% 54%, 85% 85%, 54% 60%, 50% 100%, 46% 60%, 15% 85%, 40% 54%, 0 50%, 40% 46%, 15% 15%, 46% 40%);
+  pointer-events: none;
+}
+.discovery-copy h2 {
+  margin: 20px 0 24px;
+  font-size: clamp(3rem, 5.8vw, 5.75rem);
+  font-size: clamp(2.75rem, 15.7cqw, 5.75rem);
+  font-weight: 800;
+  line-height: .94;
+  letter-spacing: -.055em;
+}
+.discovery-title-line { display: block; white-space: nowrap; }
+.discovery-copy h2 em {
+  display: block;
+  margin-top: 12px;
+  color: var(--heading-accent);
+  font-size: clamp(1.3rem, 6.2cqw, 2.25rem);
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+.discovery-title-arrow { display: inline-block; margin-left: .08em; font-size: 1.1em; font-weight: 600; }
+:root .discovery-copy > .kicker { color: var(--heading-accent); font-size: .875rem; }
+.discovery-description { max-width: 390px; margin: 0; color: var(--muted); line-height: 1.8; }
+.discovery-start { display: inline-flex; justify-content: center; align-items: center; min-width: 170px; min-height: 52px; margin-top: 30px; padding: 14px 28px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; transition: transform 180ms ease, opacity 180ms ease; }
+.discovery-start:hover:not(:disabled) { transform: translateY(-2px); }
+.discovery-start:disabled { opacity: .55; cursor: wait; }
+.discovery-result { display: grid; gap: 6px; min-height: 65px; margin: 24px 0 0; font-size: .875rem; color: var(--muted); line-height: 1.6; }
+.discovery-result strong { color: var(--ink); font-size: 1rem; }
+:root[data-theme='light'] .random-discovery { --deck-shadow: 102 63 57; }
+:root[data-theme='dark'] .discovery-deck-card { box-shadow: 0 24px 42px -25px #d1bfff55, 0 5px 18px -12px #d1bfff55; }
+
+@media (max-width: 900px) {
+  .random-discovery { gap: 28px; padding: 75px 5%; }
+  .discovery-deck { --deck-size: clamp(190px, 28vw, 280px); height: 370px; }
+}
+
+@media (max-width: 620px) {
+  .random-discovery { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 45px 5% 65px; }
+  .discovery-deck { --deck-size: clamp(190px, 59vw, 260px); height: 340px; }
+  .discovery-copy { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discovery-start { transition: none; }
+}

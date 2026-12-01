@@ -1,0 +1,236 @@
+<!doctype html>
+
+<html lang="vi" data-theme="light">
+
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9e9dc"><meta name="description" content="WOOP — không gian âm nhạc giữa miền mộng tưởng."><script src="./theme/theme-init.js"></script><title>WOOP. — Sound like you</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Oswald:wght@500&family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="./styles/base.css"><link rel="stylesheet" href="./pages/home/home.css"><link rel="stylesheet" href="./styles/themes.css"><link rel="stylesheet" href="./pages/home/trending.css"><link rel="stylesheet" href="./pages/home/charts.css"><link rel="stylesheet" href="./pages/home/random-discovery.css"><link rel="stylesheet" href="./pages/home/playlists.css">
+<link rel="stylesheet" href="./pages/home/scroll-motion.css">
+<link rel="stylesheet" href="./pages/home/albums.css">
+<link rel="stylesheet" href="./pages/home/hero-visual.css">
+<link rel="stylesheet" href="./styles/typography.css">
+<link rel="stylesheet" href="./pages/home/welcome-intro.css">
+<script type="module" src="./pages/home/components/welcome-intro.js"></script>
+</head>
+
+<body>
+<div class="welcome-intro" id="welcomeIntro" aria-hidden="true">
+  <div class="welcome-scene">
+    <div class="welcome-turntable">
+      <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="intro-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#77747d"/><stop offset=".38" stop-color="#45424c"/><stop offset="1" stop-color="#25232c"/></linearGradient>
+          <linearGradient id="intro-chrome" x1="0" x2="1"><stop stop-color="#33313a"/><stop offset=".24" stop-color="#bdbac3"/><stop offset=".48" stop-color="#f0ecf2"/><stop offset=".68" stop-color="#797681"/><stop offset="1" stop-color="#24212b"/></linearGradient>
+          <radialGradient id="intro-vinyl"><stop stop-color="#34313c"/><stop offset=".46" stop-color="#111017"/><stop offset=".82" stop-color="#25232c"/><stop offset="1" stop-color="#08080d"/></radialGradient>
+          <linearGradient id="intro-sheen" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#b9a0dc" stop-opacity="0"/><stop offset=".35" stop-color="#b9a0dc" stop-opacity=".04"/><stop offset=".52" stop-color="#faf0e8" stop-opacity=".28"/><stop offset=".64" stop-color="#d6c2e6" stop-opacity=".04"/><stop offset="1" stop-color="#faaf80" stop-opacity=".18"/></linearGradient>
+          <radialGradient id="intro-label"><stop stop-color="#f0d4b6"/><stop offset="1" stop-color="#c69a87"/></radialGradient>
+        </defs>
+        <rect x="1" y="1" width="498" height="398" rx="18" fill="url(#intro-metal)" stroke="#b2aab9" stroke-opacity=".45"/>
+        <rect x="10" y="10" width="480" height="380" rx="12" fill="none" stroke="#f7efff" stroke-opacity=".08"/>
+        <rect x="46" y="9" width="34" height="11" rx="2" fill="#1b1822"/><rect x="360" y="9" width="34" height="11" rx="2" fill="#1b1822"/>
+        <circle cx="196" cy="203" r="166" fill="#100e16"/>
+        <circle cx="196" cy="200" r="163" fill="url(#intro-chrome)"/>
+        <circle cx="196" cy="200" r="160" fill="none" stroke="#1a1721" stroke-width="5" stroke-dasharray="1 3"/>
+        <g class="welcome-record">
+          <circle cx="196" cy="200" r="157" fill="url(#intro-vinyl)"/>
+          <g fill="none" stroke="#b5aebb" stroke-opacity=".22" stroke-width=".7">
+            <circle cx="196" cy="200" r="151"/><circle cx="196" cy="200" r="146"/><circle cx="196" cy="200" r="141"/><circle cx="196" cy="200" r="136"/><circle cx="196" cy="200" r="131"/><circle cx="196" cy="200" r="126"/><circle cx="196" cy="200" r="121"/><circle cx="196" cy="200" r="116"/><circle cx="196" cy="200" r="111"/><circle cx="196" cy="200" r="106"/><circle cx="196" cy="200" r="101"/><circle cx="196" cy="200" r="96"/><circle cx="196" cy="200" r="91"/><circle cx="196" cy="200" r="86"/><circle cx="196" cy="200" r="81"/><circle cx="196" cy="200" r="76"/><circle cx="196" cy="200" r="71"/><circle cx="196" cy="200" r="66"/><circle cx="196" cy="200" r="61"/>
+          </g>
+          <circle cx="196" cy="200" r="156" fill="url(#intro-sheen)"/>
+          <path d="M81 106a150 150 0 0 1 62-45" fill="none" stroke="#c4afee" stroke-width="15" opacity=".13"/>
+          <path d="M278 320a146 146 0 0 1-45 18" fill="none" stroke="#e4b99b" stroke-width="13" opacity=".13"/>
+          <circle cx="196" cy="200" r="51" fill="url(#intro-label)"/>
+          <circle cx="196" cy="200" r="45" fill="none" stroke="#4e3745" stroke-opacity=".3"/>
+          <path d="M169 180h54m-47 40h40" stroke="#513d45" stroke-width="2" opacity=".45"/>
+          <text x="196" y="192" text-anchor="middle" fill="#362835" font-family="sans-serif" font-weight="800" font-size="14" letter-spacing="1">WOOP.</text>
+        </g>
+        <circle cx="196" cy="200" r="9" fill="#1c1721"/><circle cx="196" cy="200" r="4" fill="url(#intro-chrome)"/>
+        <circle cx="410" cy="82" r="35" fill="#18151f" stroke="#86818f" stroke-width="2"/>
+        <circle cx="410" cy="78" r="26" fill="url(#intro-chrome)"/><circle cx="410" cy="78" r="16" fill="#37323f"/>
+        <g class="welcome-tonearm">
+          <rect x="396" y="33" width="28" height="45" rx="7" fill="#24202c" stroke="#8c8795"/>
+          <path d="M410 79C424 127 404 157 372 178L334 209" fill="none" stroke="#100d17" stroke-width="13" stroke-linecap="round" transform="translate(3 6)" opacity=".6"/>
+          <path d="M410 79C424 127 404 157 372 178L334 209" fill="none" stroke="url(#intro-chrome)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M409 80C420 124 402 154 371 175L333 206" fill="none" stroke="#f5effc" stroke-opacity=".65" stroke-width="2"/>
+          <path d="m330 199 18 20-28 21-18-20z" fill="#201c27" stroke="#918998"/>
+          <path d="m307 223 11 12-7 5-9-10z" fill="#d3ab88"/>
+          <circle cx="330" cy="213" r="2" fill="#bcb4c4"/>
+        </g>
+        <rect x="442" y="170" width="8" height="80" rx="3" fill="#15111d"/><rect x="440" y="192" width="12" height="20" rx="2" fill="url(#intro-chrome)"/>
+        <circle cx="53" cy="357" r="21" fill="#17131f" stroke="#726b7d" stroke-width="2"/><circle cx="53" cy="355" r="17" fill="#34303d"/>
+        <rect x="86" y="346" width="44" height="23" rx="4" fill="url(#intro-chrome)"/><circle cx="91" cy="351" r="2" fill="#e5c4aa"/>
+        <rect x="143" y="351" width="24" height="13" rx="2" fill="#211c2c"/><rect x="176" y="351" width="24" height="13" rx="2" fill="#211c2c"/>
+      </svg>
+    </div>
+    <div class="welcome-wordmark">WOOP<span>.</span></div>
+  </div>
+</div>
+<div class="site-shell">
+<header class="topbar">
+<a class="logo" href="#home" aria-label="WOOP trang chủ">WOOP<span>.</span></a>
+<nav class="main-nav" aria-label="Điều hướng chính">
+<a href="#discover" class="active" aria-current="location">Khám phá</a>
+<a href="#trending">Thịnh hành</a>
+<a href="#charts">Bảng xếp hạng</a>
+<a href="#explore">Thể loại</a>
+<a href="#albums">Album</a>
+<a href="#playlists">Danh sách phát</a>
+<a href="#library">Thư viện</a>
+</nav>
+<div class="header-actions"><button id="searchBtn" class="icon-btn" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.1"/><path d="m16.1 16.1 5 5"/></svg></button><button id="themeToggle" class="theme-toggle" type="button" aria-label="Chuyển sang chế độ tối" aria-pressed="false" title="Chuyển sang chế độ tối"><span class="profile-moon" aria-hidden="true"></span></button></div>
+</header>
+
+<main id="home">
+
+<section class="hero has-track is-browsing" id="hero" aria-label="Khám phá bài hát">
+<div class="hero-media">
+  <img class="hero-backdrop" alt="" aria-hidden="true">
+  <div class="hero-canvas">
+    <div class="hero-slides" aria-hidden="true"><img class="hero-image" alt=""><img class="hero-image" alt=""></div>
+    <div class="hero-video" aria-hidden="true"></div>
+  </div>
+  <div class="hero-presentation">
+  <div class="hero-now-playing">
+    <div class="hero-track-info" role="status" aria-live="off" aria-atomic="true">
+      <div class="hero-track-kicker"><span class="hero-equalizer" aria-hidden="true"><i></i><i></i><i></i></span><span class="hero-track-state">KHÁM PHÁ ÂM NHẠC</span></div>
+      <h1 class="hero-track-title">Khám phá âm nhạc</h1><p class="hero-track-artist"></p>
+      <p class="hero-track-album" hidden></p>
+      <div class="hero-track-tags"><span class="hero-visual-kind">Ảnh bài hát</span><span class="hero-preview-badge" hidden>Bản nghe thử</span></div>
+    </div>
+    <div class="hero-visual-actions">
+      <a class="hero-visual-discover" href="#trending">Khám phá bài hát</a>
+      <button class="hero-visual-toggle" type="button" aria-label="Phát bài hát" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="hero-icon-play" d="M7 4v16l14-8Z"/><path class="hero-icon-pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg><span>Phát tiếp</span></button>
+      <a class="hero-visual-source" target="_blank" rel="noopener noreferrer" hidden>Xem trên YouTube</a>
+    </div>
+  </div>
+  <aside class="hero-poster-browser" aria-label="Các bài trong danh sách đang phát" hidden>
+    <div class="hero-posters"></div>
+    <button class="hero-queue-next" type="button" aria-label="Phát bài tiếp theo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </aside>
+  </div>
+</div>
+</section>
+
+<section class="random-discovery" id="discover" aria-labelledby="discoveryTitle">
+  <div class="discovery-copy">
+    <span class="kicker">MỘT CHÚT BẤT NGỜ</span>
+    <h2 id="discoveryTitle">
+      <span class="discovery-title-line">Khám phá</span>
+      <span class="discovery-title-line">ngẫu nhiên.</span>
+      <em>những bài hát mới <span class="discovery-title-arrow" aria-hidden="true">↗</span></em>
+    </h2>
+    <p class="discovery-description">Để một lần trộn thẻ dẫn bạn đến giai điệu tiếp theo. Mỗi lựa chọn là một bản nghe thử mới.</p>
+    <button type="button" class="discovery-start">Bắt đầu</button>
+    <p class="discovery-result" role="status" aria-live="polite">Một bộ thẻ. Nhiều giai điệu đang chờ bạn.</p>
+  </div>
+  <div class="discovery-deck" role="group" aria-label="Bộ thẻ ảnh bài hát" aria-busy="false">
+    <div class="discovery-stack" aria-hidden="true"></div>
+    <button type="button" class="discovery-replay" aria-label="Nghe bài vừa chọn" hidden></button>
+  </div>
+</section>
+
+<section class="trending" id="trending" aria-labelledby="trendingTitle" aria-roledescription="băng chuyền bài hát">
+  <div class="trending-heading">
+    <div><span class="kicker">ĐANG ĐƯỢC YÊU THÍCH</span><h2 id="trendingTitle">Đang <em>thịnh hành.</em></h2></div>
+    <p class="trending-note">Những ca khúc được nghe nhiều tại Việt Nam. Chạm để nghe thử.</p>
+  </div>
+  <div class="trending-stage" role="group" aria-label="Gợi ý bài hát"></div>
+  <div class="trending-controls">
+    <button type="button" data-trending-prev aria-label="Gợi ý trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+    <span class="trending-count" aria-hidden="true"></span>
+    <button type="button" data-trending-next aria-label="Gợi ý tiếp theo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+    <button type="button" data-trending-autoplay aria-label="Tạm dừng tự lướt" aria-pressed="true" title="Tạm dừng tự lướt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+  </div>
+  <p class="trending-source"><a href="https://music.apple.com/vn/playlist/top-100-vietnam/pl.550110ec6feb4ae0aff364bcde6d1372" target="_blank" rel="noopener noreferrer">Apple Music · Việt Nam</a> · Cập nhật <time datetime="2026-11-30">30/11/2026</time> · Bản nghe thử</p>
+  <p class="trending-status" role="status" aria-live="polite"></p>
+</section>
+
+<section class="charts" id="charts" aria-labelledby="chartsTitle">
+  <div class="section-head">
+    <div><span class="kicker">APPLE MUSIC · VIỆT NAM</span><h2 id="chartsTitle">Bảng <em>xếp hạng.</em></h2></div>
+    <p>Thứ hạng Apple Music · 30/11/2026. Đường cong lượt nghe Spotify tại Việt Nam.</p>
+  </div>
+  <div class="charts-toolbar">
+    <p class="charts-period-caption"></p>
+    <div class="charts-period" role="group" aria-label="Khoảng thời gian lượt nghe">
+      <button type="button" data-chart-period="7" class="selected" aria-pressed="true">Tuần</button>
+      <button type="button" data-chart-period="30" aria-pressed="false">Tháng</button>
+    </div>
+  </div>
+  <ol class="charts-list" aria-label="Bài hát theo thứ hạng"></ol>
+  <p class="charts-data-note" role="status" aria-live="polite"></p>
+</section>
+
+<section class="content" id="explore">
+<div class="section-head"><div><span class="kicker">TUYỂN CHỌN CHO BẠN</span><h2>Đi theo <em>giai điệu.</em></h2></div><p>Một chút âm nhạc cho mọi khoảnh khắc trong ngày.</p></div><div class="filter-row" role="group" aria-label="Lọc theo nghệ sĩ"></div><div id="cards" class="cards"></div>
+</section>
+
+<section class="albums" id="albums" aria-labelledby="albumsTitle">
+  <div class="section-head albums-heading"><div><span class="kicker">MỘT CHIẾC ĐĨA. MỘT THẾ GIỚI.</span><h2 id="albumsTitle">Chạm vào <em>album.</em></h2></div><p>Mở một chiếc hộp, chọn một bài hát. Dành thời gian cho cả một album.</p></div>
+  <div class="album-shelf">
+    <div class="album-shelf-top"><span>WOOP / CD COLLECTION</span><a class="album-more" href="./albums.html">Xem thêm</a></div>
+    <div class="album-stage" tabindex="0" role="group" aria-label="Bộ sưu tập album CD. Dùng phím trái, phải hoặc vuốt ngang để chọn album.">
+      <div class="album-cases"></div>
+      <div class="album-machine" hidden>
+        <div class="album-machine-brand">WOOP<span>COMPACT DISC PLAYER</span></div>
+        <div class="album-machine-disc"><img alt="" width="600" height="600"><span></span></div>
+        <div class="album-machine-controls"><button type="button" data-album-track-prev aria-label="Bài trước">⏮</button><button type="button" data-album-toggle aria-label="Phát">▶</button><button type="button" data-album-track-next aria-label="Bài tiếp">⏭</button></div>
+        <span class="album-machine-display">Sẵn sàng nghe thử</span>
+      </div>
+    </div>
+    <p class="album-gesture">Vuốt để chọn · Chạm để mở hộp</p>
+    <div class="album-caption-row"><button type="button" class="album-nav" data-album-prev aria-label="Album trước">Trước</button><div class="album-caption"><p class="album-byline"></p><h3 class="album-title"></h3></div><button type="button" class="album-nav" data-album-next aria-label="Album tiếp">Tiếp</button></div>
+    <div class="album-actions"><button type="button" data-album-open aria-expanded="false" aria-controls="albumTrackPanel">Mở hộp</button><button type="button" data-album-flip aria-pressed="false">Lật mặt sau</button><button type="button" data-album-booklet>Booklet</button><button type="button" data-album-listen>Nghe album</button></div>
+    <div class="album-picker" role="group" aria-label="Chọn album"></div>
+  </div>
+  <div id="albumTrackPanel" class="album-track-panel" hidden><div class="album-track-intro"><span class="kicker">BÊN TRONG CHIẾC ĐĨA</span><p class="album-note"></p><a class="album-source" target="_blank" rel="noopener noreferrer">Nghe trọn album trên Apple Music</a><p class="album-preview-note">Các bài hát tại WOOP là bản nghe thử từ Apple Music.</p></div><ol class="album-tracks" aria-label="Danh sách bài trong album"></ol></div>
+  <p class="album-status" role="status" aria-live="polite"></p>
+  <dialog class="album-booklet" aria-labelledby="albumBookletTitle"><div class="album-booklet-top"><h3 id="albumBookletTitle">Booklet</h3><button type="button" data-album-booklet-close>Đóng</button></div><div class="album-booklet-pages"></div><div class="album-booklet-nav"><button type="button" data-booklet-prev>Trang trước</button><span class="album-booklet-page"></span><button type="button" data-booklet-next>Trang tiếp</button></div></dialog>
+</section>
+
+<section class="playlists" id="playlists" aria-labelledby="playlistsTitle">
+  <div class="playlists-heading"><div><span class="kicker">GU NHẠC CỦA RIÊNG BẠN</span><h2 id="playlistsTitle">Danh sách <em>phát.</em></h2></div><button type="button" class="playlist-primary" data-create-playlist>Tạo danh sách</button></div>
+  <div class="playlist-tabs" role="tablist" aria-label="Danh sách phát">
+    <button type="button" role="tab" id="playlistMineTab" aria-controls="playlistPanel" aria-selected="true" data-playlist-tab="mine">Danh sách phát của bạn</button>
+    <button type="button" role="tab" id="playlistDiscoverTab" aria-controls="playlistPanel" aria-selected="false" tabindex="-1" data-playlist-tab="discover">Khám phá playlist công khai</button>
+  </div>
+  <p class="playlist-help"></p>
+  <div class="playlist-toolbar">
+    <label class="playlist-search-label"><span>Tìm danh sách</span><input type="search" class="playlist-search" placeholder="Tên playlist, người tạo…" aria-label="Tìm danh sách phát"></label>
+    <select class="playlist-filter" aria-label="Lọc bộ sưu tập"><option value="all">Tất cả</option><option value="own">Tự tạo</option><option value="saved">Đã lưu</option><option value="liked">Yêu thích</option></select>
+  </div>
+  <div role="tabpanel" id="playlistPanel" aria-labelledby="playlistMineTab"><div class="playlist-grid"></div></div>
+  <p class="playlist-status" role="status" aria-live="polite"></p>
+  <dialog class="playlist-dialog playlist-editor" aria-labelledby="playlistEditorTitle">
+    <div class="playlist-dialog-top"><h3 id="playlistEditorTitle">Tạo danh sách phát</h3><button type="button" class="playlist-button" data-close-playlist-dialog>Đóng</button></div>
+    <form>
+      <label class="playlist-field">Tên danh sách<input name="title" required maxlength="80" autocomplete="off" placeholder="Ví dụ: Một chiều bình yên"></label>
+      <label class="playlist-field">Mô tả<textarea name="description" maxlength="240" rows="2" placeholder="Một vài lời về playlist của bạn…"></textarea></label>
+      <fieldset class="playlist-track-fieldset"><legend>Chọn bài hát</legend><div class="playlist-track-choices"></div></fieldset>
+      <p class="playlist-dialog-note">Danh sách riêng tư, lưu trên thiết bị này. Không đăng lên Spotify.</p>
+      <button type="submit" class="playlist-primary">Lưu danh sách</button>
+    </form>
+  </dialog>
+  <dialog class="playlist-dialog playlist-detail" aria-labelledby="playlistDetailTitle">
+    <div class="playlist-dialog-top"><h3 id="playlistDetailTitle"></h3><button type="button" class="playlist-button" data-close-playlist-dialog>Đóng</button></div>
+    <div class="playlist-detail-header"><div class="playlist-detail-cover"></div><div><p class="playlist-detail-byline"></p><p class="playlist-detail-description"></p></div></div>
+    <div class="playlist-detail-actions"></div>
+    <div class="playlist-delete-confirm" hidden><p>Xóa danh sách này khỏi thiết bị? Các bài hát vẫn được giữ trong WOOP.</p><button type="button" class="playlist-button" data-confirm-playlist-delete>Xóa danh sách</button><button type="button" class="playlist-button" data-cancel-playlist-delete>Hủy</button></div>
+    <div class="playlist-detail-content"></div>
+  </dialog>
+</section>
+
+<section class="library-section" id="library">
+<div><span class="kicker">GÓC NHẠC CỦA BẠN</span><h2>Thư viện <em>yêu thích.</em></h2><p>Nhấn trái tim ở mỗi bản nhạc để lưu vào đây. Lựa chọn của bạn được giữ trên thiết bị này.</p></div><div id="favorites" class="favorites"><span>Chưa có bài hát yêu thích nào.</span></div>
+</section>
+
+</main>
+
+<button type="button" class="back-to-top" aria-label="Lên đầu trang" title="Lên đầu trang" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+
+<footer class="player">
+<div class="now-playing"><div id="miniArt" class="mini-art"></div><div class="song-meta"><strong id="songTitle">Chọn một bản nhạc</strong><span id="songArtist">WOOP Radio</span></div><button id="likeBtn" class="like-btn" aria-label="Yêu thích bài hát">♡</button></div><div class="play-center"><div class="transport"><button id="prevBtn" aria-label="Bài trước">⏮</button><button id="playBtn" class="play-main" aria-label="Phát">▶</button><button id="nextBtn" aria-label="Bài tiếp">⏭</button></div><div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Tua bài hát"><span id="duration">0:00</span></div></div><div class="volume"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg><input id="volume" type="range" min="0" max="100" value="70" aria-label="Âm lượng"></div><audio id="audio" preload="none"></audio>
+</footer>
+<div id="searchOverlay" class="search-overlay" hidden><div class="search-box"><button id="closeSearch" aria-label="Đóng tìm kiếm">×</button><label for="searchInput">Tìm âm thanh của bạn</label><input id="searchInput" placeholder="Tên bài hát, nghệ sĩ..." autocomplete="off"><div id="searchResults"></div></div></div></div><script type="module" src="./main.js"></script>
+</body>
+
+</html>

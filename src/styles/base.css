@@ -1,0 +1,59 @@
+/* Shared design tokens, reset and element defaults. */
+
+:root {
+  font-family: 'Google Sans', sans-serif;
+  color-scheme: dark;
+  color: #faf0e8;
+  background: #16121d;
+  --bg: #16121d;
+  --paper: #211b29;
+  --ink: #faf0e8;
+  --muted: #b9aab4;
+  --line: #44394e;
+  --card: #3d3443;
+  --player: #1b1622;
+  --accent: #e49a88;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input[type=range] {
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid #edb1a0;
+  outline-offset: 5px;
+}
+
+a:focus-visible {
+  outline: 2px solid #edb1a0;
+  outline-offset: 5px;
+}

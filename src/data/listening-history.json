@@ -1,0 +1,822 @@
+{
+  "source": "Spotify Charts Việt Nam (qua Kworb)",
+  "sourceUrl": "https://kworb.net/spotify/country/vn_daily.html",
+  "officialSourceUrl": "https://charts.spotify.com/charts/view/regional-vn-daily/2026-11-28",
+  "territory": "VN",
+  "metric": "Spotify chart-eligible streams",
+  "timeZone": "UTC",
+  "updatedAt": "2026-11-28",
+  "retrievedOn": "2026-11-30",
+  "tracks": [
+    {
+      "songId": "6827404203",
+      "title": "Như Một Người Rưng",
+      "spotifyId": "3vazRRgWcQXqWVmD0PJejS",
+      "spotifyUrl": "https://open.spotify.com/track/3vazRRgWcQXqWVmD0PJejS",
+      "sourceUrl": "https://kworb.net/spotify/track/3vazRRgWcQXqWVmD0PJejS.html",
+      "sourceTitle": "Osad - Như Một Người Rưng - Spotify Chart History",
+      "latestDate": "2026-11-28",
+      "daily": [
+        {
+          "date": "2026-10-29",
+          "listens": 156246
+        },
+        {
+          "date": "2026-10-30",
+          "listens": 164164
+        },
+        {
+          "date": "2026-10-31",
+          "listens": 139253
+        },
+        {
+          "date": "2026-11-01",
+          "listens": 127506
+        },
+        {
+          "date": "2026-11-02",
+          "listens": 167771
+        },
+        {
+          "date": "2026-11-03",
+          "listens": 161479
+        },
+        {
+          "date": "2026-11-04",
+          "listens": 164060
+        },
+        {
+          "date": "2026-11-05",
+          "listens": 166244
+        },
+        {
+          "date": "2026-11-06",
+          "listens": 165640
+        },
+        {
+          "date": "2026-11-07",
+          "listens": 158802
+        },
+        {
+          "date": "2026-11-08",
+          "listens": 157992
+        },
+        {
+          "date": "2026-11-09",
+          "listens": 166512
+        },
+        {
+          "date": "2026-11-10",
+          "listens": 160174
+        },
+        {
+          "date": "2026-11-11",
+          "listens": 166498
+        },
+        {
+          "date": "2026-11-12",
+          "listens": 171375
+        },
+        {
+          "date": "2026-11-13",
+          "listens": 179364
+        },
+        {
+          "date": "2026-11-14",
+          "listens": 168636
+        },
+        {
+          "date": "2026-11-15",
+          "listens": 157674
+        },
+        {
+          "date": "2026-11-16",
+          "listens": 161999
+        },
+        {
+          "date": "2026-11-17",
+          "listens": 155256
+        },
+        {
+          "date": "2026-11-18",
+          "listens": 157022
+        },
+        {
+          "date": "2026-11-19",
+          "listens": 151754
+        },
+        {
+          "date": "2026-11-20",
+          "listens": 145015
+        },
+        {
+          "date": "2026-11-21",
+          "listens": 144012
+        },
+        {
+          "date": "2026-11-22",
+          "listens": 135657
+        },
+        {
+          "date": "2026-11-23",
+          "listens": 135909
+        },
+        {
+          "date": "2026-11-24",
+          "listens": 129008
+        },
+        {
+          "date": "2026-11-25",
+          "listens": 118218
+        },
+        {
+          "date": "2026-11-26",
+          "listens": 115598
+        },
+        {
+          "date": "2026-11-27",
+          "listens": 112526
+        },
+        {
+          "date": "2026-11-28",
+          "listens": 114498
+        }
+      ]
+    },
+    {
+      "songId": "6779539708",
+      "title": "Tìm Em (feat. Bảo Anh)",
+      "spotifyId": "6ELX356o21U28T73ZxruUj",
+      "spotifyUrl": "https://open.spotify.com/track/6ELX356o21U28T73ZxruUj",
+      "sourceUrl": "https://kworb.net/spotify/track/6ELX356o21U28T73ZxruUj.html",
+      "sourceTitle": "Hngle - Tìm Em - Spotify Chart History",
+      "latestDate": "2026-11-28",
+      "daily": [
+        {
+          "date": "2026-10-29",
+          "listens": 144609
+        },
+        {
+          "date": "2026-10-30",
+          "listens": 138800
+        },
+        {
+          "date": "2026-10-31",
+          "listens": 139669
+        },
+        {
+          "date": "2026-11-01",
+          "listens": 138886
+        },
+        {
+          "date": "2026-11-02",
+          "listens": 134052
+        },
+        {
+          "date": "2026-11-03",
+          "listens": 128629
+        },
+        {
+          "date": "2026-11-04",
+          "listens": 131817
+        },
+        {
+          "date": "2026-11-05",
+          "listens": 135530
+        },
+        {
+          "date": "2026-11-06",
+          "listens": 143862
+        },
+        {
+          "date": "2026-11-07",
+          "listens": 140908
+        },
+        {
+          "date": "2026-11-08",
+          "listens": 145032
+        },
+        {
+          "date": "2026-11-09",
+          "listens": 129357
+        },
+        {
+          "date": "2026-11-10",
+          "listens": 132595
+        },
+        {
+          "date": "2026-11-11",
+          "listens": 129193
+        },
+        {
+          "date": "2026-11-12",
+          "listens": 122682
+        },
+        {
+          "date": "2026-11-13",
+          "listens": 125509
+        },
+        {
+          "date": "2026-11-14",
+          "listens": 125243
+        },
+        {
+          "date": "2026-11-15",
+          "listens": 123508
+        },
+        {
+          "date": "2026-11-16",
+          "listens": 116497
+        },
+        {
+          "date": "2026-11-17",
+          "listens": 111585
+        },
+        {
+          "date": "2026-11-18",
+          "listens": 117408
+        },
+        {
+          "date": "2026-11-19",
+          "listens": 120315
+        },
+        {
+          "date": "2026-11-20",
+          "listens": 123802
+        },
+        {
+          "date": "2026-11-21",
+          "listens": 123630
+        },
+        {
+          "date": "2026-11-22",
+          "listens": 126410
+        },
+        {
+          "date": "2026-11-23",
+          "listens": 114668
+        },
+        {
+          "date": "2026-11-24",
+          "listens": 121858
+        },
+        {
+          "date": "2026-11-25",
+          "listens": 115604
+        },
+        {
+          "date": "2026-11-26",
+          "listens": 119016
+        },
+        {
+          "date": "2026-11-27",
+          "listens": 117411
+        },
+        {
+          "date": "2026-11-28",
+          "listens": 121973
+        }
+      ]
+    },
+    {
+      "songId": "6808519787",
+      "title": "LAVIEM (feat. Quang Hùng MasterD, CAPTAIN BOY, Pháp Kiều, COOLKID & Danny Chung)",
+      "spotifyId": "1IWEzoYndBj6ntPQ1nYiFP",
+      "spotifyUrl": "https://open.spotify.com/track/1IWEzoYndBj6ntPQ1nYiFP",
+      "sourceUrl": "https://kworb.net/spotify/track/1IWEzoYndBj6ntPQ1nYiFP.html",
+      "sourceTitle": "TINH HÀ \"SAY HI\" - LAVIEM - Spotify Chart History",
+      "latestDate": "2026-11-28",
+      "daily": [
+        {
+          "date": "2026-10-29",
+          "listens": 72475
+        },
+        {
+          "date": "2026-10-30",
+          "listens": 75851
+        },
+        {
+          "date": "2026-10-31",
+          "listens": 69088
+        },
+        {
+          "date": "2026-11-01",
+          "listens": 70205
+        },
+        {
+          "date": "2026-11-02",
+          "listens": 73973
+        },
+        {
+          "date": "2026-11-03",
+          "listens": 75214
+        },
+        {
+          "date": "2026-11-04",
+          "listens": 63509
+        },
+        {
+          "date": "2026-11-05",
+          "listens": 62802
+        },
+        {
+          "date": "2026-11-06",
+          "listens": 60916
+        },
+        {
+          "date": "2026-11-07",
+          "listens": 58349
+        },
+        {
+          "date": "2026-11-08",
+          "listens": 57324
+        },
+        {
+          "date": "2026-11-09",
+          "listens": 62034
+        },
+        {
+          "date": "2026-11-10",
+          "listens": 62092
+        },
+        {
+          "date": "2026-11-11",
+          "listens": 65295
+        },
+        {
+          "date": "2026-11-12",
+          "listens": 67891
+        },
+        {
+          "date": "2026-11-13",
+          "listens": 69214
+        },
+        {
+          "date": "2026-11-14",
+          "listens": 67423
+        },
+        {
+          "date": "2026-11-15",
+          "listens": 63065
+        },
+        {
+          "date": "2026-11-16",
+          "listens": 68594
+        },
+        {
+          "date": "2026-11-17",
+          "listens": 66523
+        },
+        {
+          "date": "2026-11-18",
+          "listens": 61683
+        },
+        {
+          "date": "2026-11-19",
+          "listens": 60915
+        },
+        {
+          "date": "2026-11-20",
+          "listens": 60652
+        },
+        {
+          "date": "2026-11-21",
+          "listens": 57315
+        },
+        {
+          "date": "2026-11-22",
+          "listens": 55974
+        },
+        {
+          "date": "2026-11-23",
+          "listens": 54613
+        },
+        {
+          "date": "2026-11-24",
+          "listens": 53780
+        },
+        {
+          "date": "2026-11-25",
+          "listens": 62935
+        },
+        {
+          "date": "2026-11-26",
+          "listens": 58338
+        },
+        {
+          "date": "2026-11-27",
+          "listens": 63545
+        },
+        {
+          "date": "2026-11-28",
+          "listens": 60574
+        }
+      ]
+    },
+    {
+      "songId": "1887775356",
+      "title": "hoá ra…",
+      "spotifyId": "42AOwjuMmIN1ioyyWB60Lw",
+      "spotifyUrl": "https://open.spotify.com/track/42AOwjuMmIN1ioyyWB60Lw",
+      "sourceUrl": "https://kworb.net/spotify/track/42AOwjuMmIN1ioyyWB60Lw.html",
+      "sourceTitle": "GREY D - hoá ra… - Spotify Chart History",
+      "latestDate": "2026-11-28",
+      "daily": [
+        {
+          "date": "2026-10-28",
+          "listens": 30946
+        },
+        {
+          "date": "2026-10-29",
+          "listens": 32817
+        },
+        {
+          "date": "2026-10-30",
+          "listens": 31247
+        },
+        {
+          "date": "2026-10-31",
+          "listens": 33110
+        },
+        {
+          "date": "2026-11-01",
+          "listens": 32949
+        },
+        {
+          "date": "2026-11-02",
+          "listens": 25582
+        },
+        {
+          "date": "2026-11-03",
+          "listens": 29076
+        },
+        {
+          "date": "2026-11-04",
+          "listens": 24234
+        },
+        {
+          "date": "2026-11-05",
+          "listens": 24540
+        },
+        {
+          "date": "2026-11-06",
+          "listens": 24785
+        },
+        {
+          "date": "2026-11-08",
+          "listens": 23806
+        },
+        {
+          "date": "2026-11-09",
+          "listens": 24978
+        },
+        {
+          "date": "2026-11-10",
+          "listens": 24995
+        },
+        {
+          "date": "2026-11-11",
+          "listens": 23180
+        },
+        {
+          "date": "2026-11-12",
+          "listens": 27482
+        },
+        {
+          "date": "2026-11-13",
+          "listens": 31948
+        },
+        {
+          "date": "2026-11-14",
+          "listens": 30438
+        },
+        {
+          "date": "2026-11-15",
+          "listens": 30641
+        },
+        {
+          "date": "2026-11-16",
+          "listens": 28776
+        },
+        {
+          "date": "2026-11-17",
+          "listens": 28706
+        },
+        {
+          "date": "2026-11-18",
+          "listens": 23442
+        },
+        {
+          "date": "2026-11-19",
+          "listens": 24359
+        },
+        {
+          "date": "2026-11-20",
+          "listens": 24992
+        },
+        {
+          "date": "2026-11-21",
+          "listens": 25235
+        },
+        {
+          "date": "2026-11-22",
+          "listens": 26262
+        },
+        {
+          "date": "2026-11-23",
+          "listens": 25146
+        },
+        {
+          "date": "2026-11-24",
+          "listens": 24379
+        },
+        {
+          "date": "2026-11-25",
+          "listens": 22694
+        },
+        {
+          "date": "2026-11-26",
+          "listens": 25278
+        },
+        {
+          "date": "2026-11-27",
+          "listens": 24076
+        },
+        {
+          "date": "2026-11-28",
+          "listens": 24134
+        }
+      ]
+    },
+    {
+      "songId": "6813383835",
+      "title": "chờ chút... (feat. CONGB)",
+      "spotifyId": "6flJE5kzGGFK30F7kBPPno",
+      "spotifyUrl": "https://open.spotify.com/track/6flJE5kzGGFK30F7kBPPno",
+      "sourceUrl": "https://kworb.net/spotify/track/6flJE5kzGGFK30F7kBPPno.html",
+      "sourceTitle": "TINH HÀ \"SAY HI\" - chờ chút... - Spotify Chart History",
+      "latestDate": "2026-11-28",
+      "daily": [
+        {
+          "date": "2026-10-29",
+          "listens": 133694
+        },
+        {
+          "date": "2026-10-30",
+          "listens": 132064
+        },
+        {
+          "date": "2026-10-31",
+          "listens": 136754
+        },
+        {
+          "date": "2026-11-01",
+          "listens": 135885
+        },
+        {
+          "date": "2026-11-02",
+          "listens": 130336
+        },
+        {
+          "date": "2026-11-03",
+          "listens": 124335
+        },
+        {
+          "date": "2026-11-04",
+          "listens": 133860
+        },
+        {
+          "date": "2026-11-05",
+          "listens": 135552
+        },
+        {
+          "date": "2026-11-06",
+          "listens": 133840
+        },
+        {
+          "date": "2026-11-07",
+          "listens": 139338
+        },
+        {
+          "date": "2026-11-08",
+          "listens": 142491
+        },
+        {
+          "date": "2026-11-09",
+          "listens": 135587
+        },
+        {
+          "date": "2026-11-10",
+          "listens": 126605
+        },
+        {
+          "date": "2026-11-11",
+          "listens": 120759
+        },
+        {
+          "date": "2026-11-12",
+          "listens": 115942
+        },
+        {
+          "date": "2026-11-13",
+          "listens": 118142
+        },
+        {
+          "date": "2026-11-14",
+          "listens": 122483
+        },
+        {
+          "date": "2026-11-15",
+          "listens": 125039
+        },
+        {
+          "date": "2026-11-16",
+          "listens": 118030
+        },
+        {
+          "date": "2026-11-17",
+          "listens": 112704
+        },
+        {
+          "date": "2026-11-18",
+          "listens": 112815
+        },
+        {
+          "date": "2026-11-19",
+          "listens": 112768
+        },
+        {
+          "date": "2026-11-20",
+          "listens": 119704
+        },
+        {
+          "date": "2026-11-21",
+          "listens": 114369
+        },
+        {
+          "date": "2026-11-22",
+          "listens": 117533
+        },
+        {
+          "date": "2026-11-23",
+          "listens": 110703
+        },
+        {
+          "date": "2026-11-24",
+          "listens": 123130
+        },
+        {
+          "date": "2026-11-25",
+          "listens": 103512
+        },
+        {
+          "date": "2026-11-26",
+          "listens": 96481
+        },
+        {
+          "date": "2026-11-27",
+          "listens": 101015
+        },
+        {
+          "date": "2026-11-28",
+          "listens": 100828
+        }
+      ]
+    },
+    {
+      "songId": "1880137121",
+      "title": "để dành cho em",
+      "spotifyId": "2HEd2fkMbbIclpv8pYvWW0",
+      "spotifyUrl": "https://open.spotify.com/track/2HEd2fkMbbIclpv8pYvWW0",
+      "sourceUrl": "https://kworb.net/spotify/track/2HEd2fkMbbIclpv8pYvWW0.html",
+      "sourceTitle": "Dangrangto - để dành cho em - Spotify Chart History",
+      "latestDate": "2026-11-28",
+      "daily": [
+        {
+          "date": "2026-10-29",
+          "listens": 118869
+        },
+        {
+          "date": "2026-10-30",
+          "listens": 115672
+        },
+        {
+          "date": "2026-10-31",
+          "listens": 113635
+        },
+        {
+          "date": "2026-11-01",
+          "listens": 116185
+        },
+        {
+          "date": "2026-11-02",
+          "listens": 107544
+        },
+        {
+          "date": "2026-11-03",
+          "listens": 110108
+        },
+        {
+          "date": "2026-11-04",
+          "listens": 128726
+        },
+        {
+          "date": "2026-11-05",
+          "listens": 124434
+        },
+        {
+          "date": "2026-11-06",
+          "listens": 121397
+        },
+        {
+          "date": "2026-11-07",
+          "listens": 124223
+        },
+        {
+          "date": "2026-11-08",
+          "listens": 127175
+        },
+        {
+          "date": "2026-11-09",
+          "listens": 133322
+        },
+        {
+          "date": "2026-11-10",
+          "listens": 131177
+        },
+        {
+          "date": "2026-11-11",
+          "listens": 122422
+        },
+        {
+          "date": "2026-11-12",
+          "listens": 115755
+        },
+        {
+          "date": "2026-11-13",
+          "listens": 118433
+        },
+        {
+          "date": "2026-11-14",
+          "listens": 122254
+        },
+        {
+          "date": "2026-11-15",
+          "listens": 123518
+        },
+        {
+          "date": "2026-11-16",
+          "listens": 118028
+        },
+        {
+          "date": "2026-11-17",
+          "listens": 113957
+        },
+        {
+          "date": "2026-11-18",
+          "listens": 128369
+        },
+        {
+          "date": "2026-11-19",
+          "listens": 135804
+        },
+        {
+          "date": "2026-11-20",
+          "listens": 142533
+        },
+        {
+          "date": "2026-11-21",
+          "listens": 133530
+        },
+        {
+          "date": "2026-11-22",
+          "listens": 148075
+        },
+        {
+          "date": "2026-11-23",
+          "listens": 140546
+        },
+        {
+          "date": "2026-11-24",
+          "listens": 157541
+        },
+        {
+          "date": "2026-11-25",
+          "listens": 131810
+        },
+        {
+          "date": "2026-11-26",
+          "listens": 125734
+        },
+        {
+          "date": "2026-11-27",
+          "listens": 129935
+        },
+        {
+          "date": "2026-11-28",
+          "listens": 140383
+        }
+      ]
+    }
+  ]
+}

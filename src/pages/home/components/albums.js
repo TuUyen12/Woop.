@@ -1,0 +1,287 @@
+import { albums as featuredAlbums } from '../../../data/albums.js';
+import { formatTime } from '../../../utils/format-time.js';
+import { initAlbumScroll } from './album-scroll.js';
+
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[character]);
+
+export function initAlbums({ playPlaylist, audio, collection = featuredAlbums, scroll = true }) {
+  const albums = collection;
+  const section = document.querySelector('#albums');
+  if (!section || !albums.length) return;
+  const $ = (selector) => section.querySelector(selector);
+  const stage = $('.album-stage');
+  const shelf = $('.album-shelf');
+  const dialog = $('.album-booklet');
+  const panel = $('.album-track-panel');
+  const machine = $('.album-machine');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let selected = 0;
+  let opened = false;
+  let flipped = false;
+  let listening = false;
+  let bookletPage = 0;
+  let pointer = null;
+  let suppressClick = false;
+  let request = 0;
+  let scrollGallery;
+  const activeAlbum = () => albums[selected];
+
+  const total = $('.album-total');
+  if (total) total.textContent = `${albums.length} ALBUM`;
+  $('.album-cases').innerHTML = albums.map((album, index) => `
+    <button type="button" class="album-case" data-album="${index}" aria-label="Mở album ${escapeHtml(album.title)} — ${escapeHtml(album.artist)}" aria-expanded="false">
+      <span class="album-case-body" aria-hidden="true">
+        <span class="album-tray"><span class="album-cd"><img src="${escapeHtml(album.artwork)}" alt="" width="600" height="600" loading="lazy"><span class="album-cd-hub"></span></span></span>
+        <span class="album-case-back"><strong>${escapeHtml(album.artist)}</strong><b>${escapeHtml(album.title)}</b>${album.tracks.slice(0, 15).map((track) => `<span>${String(track.number).padStart(2, '0')} &nbsp; ${escapeHtml(track.title)}</span>`).join('')}<small>WOOP · ${album.year} · ${album.tracks.length} TRACKS</small></span>
+        <span class="album-lid"><span class="album-lid-front"><img src="${escapeHtml(album.artwork)}" alt="" width="600" height="600" loading="lazy"></span><span class="album-lid-inside"><img src="${escapeHtml(album.artwork)}" alt="" width="600" height="600" loading="lazy"><span>${escapeHtml(album.artist)}<b>${escapeHtml(album.title)}</b></span></span></span>
+        <span class="album-spine">${escapeHtml(album.artist)} · ${escapeHtml(album.title)}</span>
+      </span>
+    </button>`).join('');
+  const cases = [...section.querySelectorAll('.album-case')];
+  $('.album-picker').innerHTML = albums.map((album, index) => `<button type="button" data-pick-album="${index}" aria-label="Chọn ${escapeHtml(album.title)} — ${escapeHtml(album.artist)}" aria-pressed="${index === 0}"><img src="${escapeHtml(album.artwork)}" alt="" width="64" height="64" loading="lazy"><span>${escapeHtml(album.title)}</span></button>`).join('');
+
+  function render() {
+    const album = activeAlbum();
+    shelf.classList.toggle('is-open', opened);
+    shelf.classList.toggle('is-listening', listening);
+    shelf.style.setProperty('--album-accent', album.accent);
+    cases.forEach((element, index) => {
+      const distance = index - selected;
+      element.style.setProperty('--offset', distance);
+      element.style.zIndex = String(10 - Math.abs(distance));
+      element.classList.toggle('is-selected', distance === 0);
+      element.classList.toggle('is-flipped', distance === 0 && flipped);
+      element.classList.toggle('is-case-open', distance === 0 && opened);
+      element.setAttribute('aria-expanded', String(distance === 0 && opened));
+      element.tabIndex = distance === 0 && !listening ? 0 : -1;
+      element.inert = listening || (distance !== 0 && opened);
+    });
+    $('.album-byline').textContent = `${album.artist} / ${album.year}`;
+    $('.album-title').textContent = album.title;
+    $('.album-note').textContent = album.note;
+    $('.album-source').href = album.url;
+    $('.album-gesture').textContent = listening ? 'Chọn bài để nghe thử trên chiếc đĩa của bạn' : opened ? 'Một album, những câu chuyện ở bên trong' : scroll ? 'Cuộn để đi qua bộ sưu tập · Chạm để mở hộp' : 'Vuốt để chọn · Chạm để mở hộp';
+    $('[data-album-open]').textContent = opened ? 'Đóng hộp' : 'Mở hộp';
+    $('[data-album-open]').setAttribute('aria-expanded', String(opened));
+    $('[data-album-flip]').disabled = opened;
+    $('[data-album-flip]').setAttribute('aria-pressed', String(flipped));
+    $('[data-album-listen]').textContent = listening ? 'Trở lại hộp' : 'Nghe album';
+    $('[data-album-prev]').disabled = selected === 0;
+    $('[data-album-next]').disabled = selected === albums.length - 1;
+    panel.hidden = !opened;
+    machine.hidden = !listening;
+    $('.album-machine-disc img').src = album.artwork;
+    section.querySelectorAll('[data-pick-album]').forEach((button, index) => button.setAttribute('aria-pressed', String(index === selected)));
+    $('.album-tracks').innerHTML = album.tracks.map((track) => `<li><button type="button" data-album-track="${escapeHtml(track.id)}" ${track.src ? '' : 'disabled'}><span class="album-track-number">${String(track.number).padStart(2, '0')}</span><span class="album-track-name">${escapeHtml(track.title)}${track.src ? '' : '<small>Chưa có bản nghe thử</small>'}</span><span class="album-track-time">${formatTime(track.duration)}</span><span class="album-track-icon" aria-hidden="true">▶</span></button></li>`).join('');
+    syncPlayback();
+    scrollGallery?.setInteracting(opened, selected);
+  }
+
+  function choose(index, fromScroll = false) {
+    if (index < 0 || index >= albums.length || index === selected) return;
+    request++;
+    selected = index;
+    opened = flipped = listening = false;
+    render();
+    if (!fromScroll) scrollGallery?.seek(index);
+    $('.album-status').textContent = `${activeAlbum().title} — ${activeAlbum().artist}`;
+  }
+
+  function toggleCase() {
+    request++;
+    opened = !opened;
+    flipped = listening = false;
+    render();
+  }
+
+  async function playTrack(id) {
+    const album = activeAlbum();
+    const token = ++request;
+    const track = album.tracks.find((item) => item.id === id && item.src);
+    if (!track) return;
+    opened = listening = true;
+    flipped = false;
+    // Update the existing nodes so keyboard focus stays on the chosen track.
+    shelf.classList.add('is-open', 'is-listening');
+    machine.hidden = panel.hidden = false;
+    cases.forEach((element, index) => {
+      element.classList.toggle('is-case-open', index === selected);
+      element.classList.remove('is-flipped');
+      element.setAttribute('aria-expanded', String(index === selected));
+      element.tabIndex = -1;
+      element.inert = true;
+    });
+    $('[data-album-open]').textContent = 'Đóng hộp';
+    $('[data-album-open]').setAttribute('aria-expanded', 'true');
+    $('[data-album-listen]').textContent = 'Trở lại hộp';
+    $('[data-album-flip]').disabled = true;
+    $('[data-album-flip]').setAttribute('aria-pressed', 'false');
+    $('.album-gesture').textContent = 'Chọn bài để nghe thử trên chiếc đĩa của bạn';
+    $('.album-status').textContent = `Đang tải bản nghe thử ${track.title}…`;
+    scrollGallery?.setInteracting(true, selected);
+    try {
+      await playPlaylist(album.tracks.filter((item) => item.src).map((item) => item.id), track.id);
+      if (request === token) $('.album-status').textContent = `Đang nghe thử ${track.title} — ${track.artist}`;
+    } catch {
+      if (request === token) $('.album-status').textContent = 'Chưa phát được bản nghe thử. Bạn hãy thử lại hoặc nghe trên Apple Music.';
+    }
+    syncPlayback();
+  }
+
+  function syncPlayback() {
+    const album = activeAlbum();
+    const current = album.tracks.find((track) => track.src && audio.src === track.src);
+    const playing = Boolean(current && !audio.paused && !audio.ended);
+    shelf.classList.toggle('is-playing', playing);
+    $('[data-album-toggle]').textContent = playing ? '❚❚' : '▶';
+    $('[data-album-toggle]').setAttribute('aria-label', playing ? 'Tạm dừng' : 'Phát');
+    $('.album-machine-display').textContent = current ? `${String(current.number).padStart(2, '0')} · ${current.title}` : 'Sẵn sàng nghe thử';
+    section.querySelectorAll('[data-album-track]').forEach((button) => {
+      const active = button.dataset.albumTrack === current?.id;
+      if (active) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+      button.querySelector('.album-track-icon').textContent = active && playing ? '❚❚' : '▶';
+    });
+  }
+
+  function stepTrack(step) {
+    const tracks = activeAlbum().tracks.filter((track) => track.src);
+    if (!tracks.length) return;
+    const index = tracks.findIndex((track) => audio.src === track.src);
+    const next = index < 0 ? 0 : (index + step + tracks.length) % tracks.length;
+    playTrack(tracks[next].id);
+  }
+
+  function drawBooklet() {
+    const album = activeAlbum();
+    const pageCount = 1 + Math.ceil(album.tracks.length / 6);
+    const pages = $('.album-booklet-pages');
+    if (bookletPage === 0) {
+      pages.innerHTML = `<div class="album-booklet-art"><img src="${escapeHtml(album.artwork)}" alt="Bìa album ${escapeHtml(album.title)}" width="800" height="800"></div><div class="album-booklet-copy"><span class="kicker">WOOP / GÓC NGHE</span><h4>${escapeHtml(album.title)}</h4><p>${escapeHtml(album.artist)} · ${album.year}</p><p>${escapeHtml(album.note)}</p><small>${escapeHtml(album.genre)} · ${album.tracks.length} bài hát</small></div>`;
+    } else {
+      const tracks = album.tracks.slice((bookletPage - 1) * 6, bookletPage * 6);
+      pages.innerHTML = `<div class="album-booklet-copy"><span class="kicker">${escapeHtml(album.artist)}</span><h4>${escapeHtml(album.title)}</h4><p>Chậm lại một chút.<br>Để âm nhạc kể hết câu chuyện.</p><small>Danh sách bài hát · Apple Music</small></div><div class="album-booklet-copy"><span class="kicker">TRACKLIST</span><ol>${tracks.map((track) => `<li><span>${String(track.number).padStart(2, '0')}</span><strong>${escapeHtml(track.title)}</strong><span>${formatTime(track.duration)}</span></li>`).join('')}</ol></div>`;
+    }
+    $('.album-booklet-page').textContent = `${bookletPage + 1} / ${pageCount}`;
+    $('[data-booklet-prev]').disabled = bookletPage === 0;
+    $('[data-booklet-next]').disabled = bookletPage === pageCount - 1;
+    if (!reduced.matches) pages.animate([{ opacity: .25, transform: 'perspective(1200px) rotateY(-5deg)' }, { opacity: 1, transform: 'perspective(1200px) rotateY(0deg)' }], { duration: 350, easing: 'ease-out' });
+  }
+
+  $('[data-album-prev]').onclick = () => choose(selected - 1);
+  $('[data-album-next]').onclick = () => choose(selected + 1);
+  $('[data-album-open]').onclick = toggleCase;
+  $('[data-album-flip]').onclick = () => {
+    flipped = !flipped;
+    cases[selected].classList.toggle('is-flipped', flipped);
+    $('[data-album-flip]').setAttribute('aria-pressed', String(flipped));
+  };
+  $('[data-album-listen]').onclick = () => {
+    if (listening) { listening = false; render(); }
+    else {
+      const tracks = activeAlbum().tracks.filter((track) => track.src);
+      const track = tracks.find((item) => audio.src === item.src) || tracks[0];
+      if (track) playTrack(track.id);
+    }
+  };
+  $('[data-album-toggle]').onclick = async () => {
+    const current = activeAlbum().tracks.find((track) => track.src && audio.src === track.src);
+    if (!current) { stepTrack(1); return; }
+    if (!audio.paused) audio.pause();
+    else {
+      try { await audio.play(); }
+      catch { $('.album-status').textContent = 'Chưa phát được bản nghe thử. Hãy thử lại.'; }
+    }
+  };
+  $('[data-album-track-prev]').onclick = () => stepTrack(-1);
+  $('[data-album-track-next]').onclick = () => stepTrack(1);
+  $('[data-album-booklet]').onclick = () => {
+    bookletPage = 0;
+    $('#albumBookletTitle').textContent = `${activeAlbum().title} / Booklet`;
+    drawBooklet();
+    dialog.showModal();
+    scrollGallery?.setInteracting(true, selected);
+  };
+  dialog.addEventListener('close', () => scrollGallery?.setInteracting(opened, selected));
+  $('[data-album-booklet-close]').onclick = () => dialog.close();
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  $('[data-booklet-prev]').onclick = () => { bookletPage--; drawBooklet(); };
+  $('[data-booklet-next]').onclick = () => { bookletPage++; drawBooklet(); };
+  $('.album-picker').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-pick-album]');
+    if (button) choose(Number(button.dataset.pickAlbum));
+  });
+  $('.album-tracks').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-album-track]');
+    if (button && !button.disabled) playTrack(button.dataset.albumTrack);
+  });
+  cases.forEach((element, index) => element.addEventListener('click', () => {
+    if (suppressClick) { suppressClick = false; return; }
+    if (index !== selected) choose(index);
+    else toggleCase();
+  }));
+  stage.addEventListener('keydown', (event) => {
+    if (event.target.closest('.album-machine')) return;
+    if (event.key === 'Escape' && opened) { toggleCase(); return; }
+    if (opened) return;
+    if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      event.preventDefault();
+      stage.focus({ preventScroll: true });
+      choose(event.key === 'Home' ? 0 : event.key === 'End' ? albums.length - 1 : selected + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+  stage.addEventListener('pointerdown', (event) => {
+    suppressClick = false;
+    if (!opened && event.isPrimary && event.button === 0) pointer = { x: event.clientX, y: event.clientY };
+  });
+  stage.addEventListener('pointerup', (event) => {
+    if (!pointer) return;
+    const dx = event.clientX - pointer.x;
+    const dy = event.clientY - pointer.y;
+    pointer = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      suppressClick = true;
+      choose(selected + (dx < 0 ? 1 : -1));
+    }
+  });
+  stage.addEventListener('pointercancel', () => { pointer = null; });
+  stage.addEventListener('pointerleave', () => { pointer = null; });
+  section.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && opened && !dialog.open) {
+      toggleCase();
+      $('[data-album-open]').focus({ preventScroll: true });
+    }
+  });
+  for (const event of ['play', 'pause', 'ended', 'loadedmetadata', 'emptied']) audio.addEventListener(event, syncPlayback);
+  render();
+  if (scroll) scrollGallery = initAlbumScroll({
+    shelf,
+    count: albums.length,
+    onSelect: (index) => choose(index, true),
+    onProgress: (position) => {
+      cases.forEach((element, index) => element.style.setProperty('--offset', (index - position).toFixed(4)));
+    }
+  });
+  return {
+    openAlbum(id, listen = false) {
+      const index = albums.findIndex((album) => album.id === id);
+      if (index < 0) return;
+      choose(index);
+      opened = true;
+      flipped = listening = false;
+      render();
+      if (listen) {
+        const track = activeAlbum().tracks.find((item) => item.src);
+        if (track) playTrack(track.id);
+      }
+    },
+    close() {
+      request++;
+      if (dialog.open) dialog.close();
+      opened = flipped = listening = false;
+      render();
+    }
+  };
+}

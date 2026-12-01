@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9e9dc">
+  <meta name="description" content="Bộ sưu tập album của WOOP. Khám phá những chiếc CD, mở hộp và nghe thử những album nhạc Việt.">
+  <title>Album — WOOP.</title>
+  <script src="./theme/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Oswald:wght@500&family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./pages/home/home.css">
+  <link rel="stylesheet" href="./styles/themes.css">
+  <link rel="stylesheet" href="./pages/home/albums.css">
+  <link rel="stylesheet" href="./pages/albums/albums-page.css">
+  <link rel="stylesheet" href="./styles/typography.css">
+</head>
+<body class="collection-page">
+  <header class="collection-header">
+    <a class="logo" href="./index.html" aria-label="WOOP trang chủ">WOOP<span>.</span></a>
+    <nav aria-label="Điều hướng chính"><a href="./index.html#albums">Trang chủ</a><a href="./albums.html" aria-current="page">Album</a></nav>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Chuyển sang chế độ tối" aria-pressed="false"><span class="profile-moon" aria-hidden="true"></span></button>
+  </header>
+  <main class="collection-main">
+    <div class="collection-intro"><span class="kicker">WOOP / THE ALBUM COLLECTION</span><h1>Mỗi album.<br><em>Một thế giới.</em></h1><p>Những chiếc đĩa đáng để bạn dừng lại. Chọn một album, mở hộp và để âm nhạc kể câu chuyện của mình.</p></div>
+    <div class="collection-toolbar">
+      <label class="collection-search"><span>Tìm album</span><input id="albumSearch" type="search" placeholder="Tên album hoặc nghệ sĩ…" autocomplete="off"></label>
+      <label><span>Nghệ sĩ</span><select id="albumArtist"><option value="all">Tất cả nghệ sĩ</option></select></label>
+      <label><span>Sắp xếp</span><select id="albumSort"><option value="curated">WOOP tuyển chọn</option><option value="newest">Mới nhất trước</option><option value="title">Tên album A–Z</option></select></label>
+    </div>
+    <p id="collectionCount" class="collection-count" role="status" aria-live="polite"></p>
+    <div class="collection-grid" aria-label="Bộ sưu tập album"></div>
+    <noscript><p>Bật JavaScript để xem bộ sưu tập và nghe thử các album.</p></noscript>
+    <p class="collection-footnote">Ảnh bìa và bản nghe thử từ Apple Music. Mở album để nghe các bài hát hoặc đến Apple Music để nghe trọn vẹn.</p>
+  </main>
+
+  <dialog class="album-detail-view" aria-labelledby="albumDetailTitle">
+    <div class="album-detail-top"><h2 id="albumDetailTitle">Khám phá album</h2><button type="button" data-close-album-detail>Đóng</button></div>
+    <section class="albums" id="albums" aria-label="Chi tiết album">
+      <div class="album-shelf">
+        <div class="album-shelf-top"><span>WOOP / CD COLLECTION</span><span class="album-total"></span></div>
+        <div class="album-stage" tabindex="0" role="group" aria-label="Album CD. Dùng phím trái, phải để chọn album.">
+          <div class="album-cases"></div>
+          <div class="album-machine" hidden>
+            <div class="album-machine-brand">WOOP<span>COMPACT DISC PLAYER</span></div>
+            <div class="album-machine-disc"><img alt="" width="600" height="600"><span></span></div>
+            <div class="album-machine-controls"><button type="button" data-album-track-prev aria-label="Bài trước">⏮</button><button type="button" data-album-toggle aria-label="Phát">▶</button><button type="button" data-album-track-next aria-label="Bài tiếp">⏭</button></div>
+            <span class="album-machine-display">Sẵn sàng nghe thử</span>
+          </div>
+        </div>
+        <p class="album-gesture">Chạm để mở hộp</p>
+        <div class="album-caption-row"><button type="button" class="album-nav" data-album-prev aria-label="Album trước">Trước</button><div class="album-caption"><p class="album-byline"></p><h3 class="album-title"></h3></div><button type="button" class="album-nav" data-album-next aria-label="Album tiếp">Tiếp</button></div>
+        <div class="album-actions"><button type="button" data-album-open aria-expanded="false" aria-controls="albumTrackPanel">Mở hộp</button><button type="button" data-album-flip aria-pressed="false">Lật mặt sau</button><button type="button" data-album-booklet>Booklet</button><button type="button" data-album-listen>Nghe album</button></div>
+        <div class="album-picker" role="group" aria-label="Chọn album"></div>
+      </div>
+      <div id="albumTrackPanel" class="album-track-panel" hidden><div class="album-track-intro"><span class="kicker">BÊN TRONG CHIẾC ĐĨA</span><p class="album-note"></p><a class="album-source" target="_blank" rel="noopener noreferrer">Nghe trọn album trên Apple Music</a><p class="album-preview-note">Các bài hát tại WOOP là bản nghe thử từ Apple Music.</p></div><ol class="album-tracks" aria-label="Danh sách bài trong album"></ol></div>
+      <p class="album-status" role="status" aria-live="polite"></p>
+      <dialog class="album-booklet" aria-labelledby="albumBookletTitle"><div class="album-booklet-top"><h3 id="albumBookletTitle">Booklet</h3><button type="button" data-album-booklet-close>Đóng</button></div><div class="album-booklet-pages"></div><div class="album-booklet-nav"><button type="button" data-booklet-prev>Trang trước</button><span class="album-booklet-page"></span><button type="button" data-booklet-next>Trang tiếp</button></div></dialog>
+    </section>
+  </dialog>
+
+  <footer class="player">
+    <div class="now-playing"><div id="miniArt" class="mini-art"></div><div class="song-meta"><strong id="songTitle">Chọn một album để nghe</strong><span id="songArtist">WOOP Collection</span></div><button id="likeBtn" class="like-btn" aria-label="Yêu thích bài hát" aria-pressed="false">♡</button></div>
+    <div class="play-center"><div class="transport"><button id="prevBtn" aria-label="Bài trước">⏮</button><button id="playBtn" class="play-main" aria-label="Phát">▶</button><button id="nextBtn" aria-label="Bài tiếp">⏭</button></div><div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Tua bài hát"><span id="duration">0:00</span></div></div>
+    <div class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg><input id="volume" type="range" min="0" max="100" value="70" aria-label="Âm lượng"></div>
+    <audio id="audio" preload="none"></audio>
+  </footer>
+  <p class="collection-player-status" role="status" aria-live="polite"></p>
+  <script type="module" src="./pages/albums/albums-page.js"></script>
+</body>
+</html>

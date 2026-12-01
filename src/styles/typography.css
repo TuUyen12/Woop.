@@ -1,0 +1,27 @@
+/* Shared title face, loaded after component styles on both pages. */
+:root {
+  --font-heading: 'Bricolage Grotesque', 'Google Sans', sans-serif;
+  --heading-accent: #e5c4aa;
+}
+
+:root[data-theme='light'] { --heading-accent: #8e4e5f; }
+
+:root :is(h1, h2, h3, h4, h5, h6),
+:root :is(.album-lid-inside b, .album-case-back b) {
+  font-family: var(--font-heading);
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-style: normal;
+}
+
+:root :is(h1, h2, h3, h4, h5, h6) em {
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: normal;
+}
+
+:root :is(.kicker, .hero-track-kicker) {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: .08em;
+}

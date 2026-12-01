@@ -1,0 +1,173 @@
+/* Appearance is kept separate from the shared layout and player styles. */
+:root {
+  --hero-image: url('../assets/images/dreamscape-dark.png');
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  color: #171717;
+  background: #f9e9dc;
+  --bg: #fcf1e7;
+  --paper: #f3e5dc;
+  --ink: #171717;
+  --muted: #71656d;
+  --line: #d8c6bc;
+  --card: #f1ded3;
+  --player: #fcf3ed;
+  --accent: #a35565;
+  --hero-image: url('../assets/images/dreamscape-light.png');
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  flex: none;
+}
+
+.theme-toggle .profile-moon {
+  width: 46px;
+  height: 46px;
+  background-image: url('../assets/images/dreamscape-light.png');
+  background-size: 360px auto;
+  background-position: 55% 15%;
+  box-shadow: inset -5px -4px 10px #72598426;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.theme-toggle:hover .profile-moon {
+  transform: rotate(-12deg) scale(1.06);
+  box-shadow: 0 0 0 4px #a183b623;
+}
+
+:root[data-theme='dark'] .theme-toggle .profile-moon {
+  box-shadow: inset -12px -4px 8px #261b3caa, 0 0 18px #a183b623;
+}
+
+:root[data-theme='light'] .hero {
+  background: #f9e9dc;
+}
+
+:root[data-theme='light'] .hero-art {
+  background-image: var(--hero-image);
+}
+
+:root[data-theme='light'] .hero-art::after,
+:root[data-theme='light'] .hero::after {
+  opacity: 0;
+}
+
+:root[data-theme='light'] .topbar,
+:root[data-theme='light'] .hero-copy,
+:root[data-theme='light'] .scroll-cue,
+:root[data-theme='light'] .hero-side {
+  color: #171717;
+  text-shadow: none;
+}
+
+:root[data-theme='light'] .hero h1 {
+  font-size: clamp(5.5rem, 10.6vw, 12rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: .86;
+}
+
+:root[data-theme='light'] .listen-btn {
+  min-width: 16rem;
+  justify-content: flex-start;
+  background: #1b1b1b;
+  color: #fff9f4;
+  box-shadow: 0 8px 24px #6a44300b;
+}
+
+:root[data-theme='light'] .hero-side small {
+  color: #988d89;
+}
+
+:root[data-theme='light'] .cover {
+  background-image: var(--hero-image) !important;
+}
+
+:root[data-theme='light'] .kicker {
+  color: #9c5865;
+}
+
+:root[data-theme='light'] .search-overlay {
+  background: #55443766;
+}
+
+:root[data-theme='light'] .like-btn.liked {
+  color: #a93854;
+}
+
+:root[data-theme='light'] button:focus-visible,
+:root[data-theme='light'] a:focus-visible {
+  outline-color: #8a4e82;
+}
+
+@media (min-width: 901px) {
+  :root[data-theme='light'] .hero {
+    min-height: 0;
+    max-height: none;
+  }
+
+  :root[data-theme='light'] .hero h1 {
+    margin: 2vw 0 1.2vw;
+  }
+
+  :root[data-theme='light'] .hero-copy p {
+    margin-bottom: 2.9vw;
+    font-size: clamp(1.35rem, 1.9vw, 2rem);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.1;
+  }
+}
+
+@media (max-width: 900px) {
+  :root[data-theme='light'] .hero h1 {
+    font-size: 11vw;
+  }
+}
+
+@media (max-width: 620px) {
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .theme-toggle .profile-moon {
+    width: 34px;
+    height: 34px;
+    background-size: 260px auto;
+  }
+
+  :root[data-theme='light'] .hero h1 {
+    font-size: 16vw;
+  }
+
+  :root[data-theme='light'] .hero-art::after {
+    opacity: 1;
+    background: linear-gradient(90deg, #f9e9dcdd, #f9e9dc30 68%, transparent);
+  }
+
+  :root[data-theme='light'] .listen-btn {
+    min-width: 13rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle .profile-moon {
+    transition: none;
+  }
+}
+
+/* Keep the full artwork visible until a track is selected. */
+:root[data-theme='light'] .player:not(.is-active) {
+  position: relative;
+}

@@ -1,0 +1,102 @@
+.charts {
+  --charts-line: #1ed760;
+  --charts-tooltip-bg: #f4f4f4;
+  --charts-tooltip-ink: #171717;
+  padding: 80px 4%;
+  background: var(--paper);
+  scroll-margin-top: 24px;
+}
+
+.charts-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.charts-list li + li { border-top: 1px solid var(--line); }
+
+.charts-row {
+  display: grid;
+  grid-template-columns: 40px 56px minmax(0, 1fr) 180px;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding: 18px 16px;
+  border: 0;
+  border-radius: 10px;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+  transition: background 180ms ease;
+}
+
+.charts-row:hover { background: var(--bg); }
+.charts-rank { font-family: 'Oswald', sans-serif; font-size: 1.5rem; color: var(--muted); }
+.charts-row img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; }
+.charts-song { min-width: 0; }
+.charts-song strong, .charts-song > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.charts-song strong { font-size: 1rem; font-weight: 600; }
+.charts-song > span { margin-top: 6px; color: var(--muted); font-size: .875rem; }
+
+
+@media (max-width: 620px) {
+  .charts { padding: 60px 5%; }
+  .charts-row { grid-template-columns: 26px 44px minmax(0, 1fr) 76px; gap: 12px; padding: 16px 0; }
+  .charts-row img { width: 44px; height: 44px; }
+
+}
+
+.charts-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+.charts-period-caption, .charts-data-note { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.charts-data-note { margin-top: 20px; }
+.charts-period { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; }
+.charts-period button { min-width: 72px; padding: 9px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); }
+.charts-period button.selected { background: var(--ink); color: var(--bg); }
+.charts-sparkline { display: flex; align-items: center; justify-content: center; height: 52px; color: var(--charts-line); position: relative; }
+.charts-sparkline svg { display: block; width: 100%; height: 52px; overflow: visible; }
+.charts-sparkline path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.charts-sparkline.is-empty::after { content: ''; width: 20px; border-top: 1px solid var(--line); }
+:root[data-theme='light'] .charts { --charts-line: #147d3f; --charts-tooltip-bg: #202020; --charts-tooltip-ink: #fff; }
+
+@media (max-width: 380px) {
+  .charts-row { grid-template-columns: 22px 36px minmax(0, 1fr) 62px; gap: 8px; }
+  .charts-row img { width: 36px; height: 36px; }
+}
+
+.charts-data-note a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Compact timeline styling, inspired by Spotify for Artists. */
+.charts-sparkline svg { cursor: crosshair; }
+.charts-sparkline path { animation: charts-line-appear 180ms ease-out; }
+.charts-period { border-color: transparent; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.charts-period button { font-weight: 600; transition: background 160ms ease, color 160ms ease; }
+.charts-period button:not(.selected):hover { color: var(--ink); }
+.charts-tooltip {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: min(270px, 75vw);
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: var(--charts-tooltip-bg);
+  color: var(--charts-tooltip-ink);
+  box-shadow: 0 6px 20px #0003;
+  font-size: .75rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  pointer-events: none;
+}
+.charts-tooltip[hidden] { display: none; }
+
+@keyframes charts-line-appear {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charts-sparkline path { animation: none; }
+  .charts-period button { transition: none; }
+}
