@@ -127,18 +127,23 @@
    fills the exposed sky at the right, with a soft join. Match the image itself
    so its position stays consistent while songs crossfade. */
 @media (min-width: 901px) and (min-aspect-ratio: 3/2) {
+  .hero { --hoara-image-shift: clamp(190px, 16vw, 280px); }
   .hero-image[src$='/hoara.jpg'] {
-    --hoara-image-shift: clamp(190px, 16vw, 280px);
     translate: calc(-1 * var(--hoara-image-shift)) 0;
     -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent);
     mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent);
   }
   :root .hero .hero-backdrop[src$='/hoara.jpg'] {
-    filter: blur(40px);
+    /* Sample only the far-right sky, avoiding a second blurred face. */
+    inset: -48px -48px auto auto;
+    width: calc(var(--hoara-image-shift) + 160px);
+    height: max(calc(100% + 96px), calc((var(--hoara-image-shift) + 160px) * 3));
+    object-position: right center;
+    filter: blur(24px);
   }
 }
 @media (min-width: 901px) and (min-aspect-ratio: 3/2) and (max-aspect-ratio: 17/10) {
-  .hero-image[src$='/hoara.jpg'] { --hoara-image-shift: clamp(245px, 18vw, 300px); }
+  .hero { --hoara-image-shift: clamp(245px, 18vw, 300px); }
 }
 
 .hero.is-visual-moving .hero-image { animation-play-state: running; }
