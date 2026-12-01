@@ -18,24 +18,25 @@ export function initRandomDiscovery({ songs, playSong }) {
   let busy = false;
   let revision = 0;
 
+  function createCard(index, slot) {
+    const card = document.createElement('div');
+    card.className = 'discovery-deck-card';
+    card.dataset.song = String(index);
+    const [x, y, angle] = poses[slot];
+    card.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + angle + 'deg)';
+    card.style.zIndex = String(6 - slot);
+    const image = document.createElement('img');
+    image.src = songs[index].artwork;
+    image.alt = '';
+    image.width = image.height = 600;
+    image.draggable = false;
+    image.decoding = 'async';
+    card.append(image);
+    return card;
+  }
+
   function draw(order) {
-    stack.replaceChildren();
-    order.slice(0, 6).forEach((index, slot) => {
-      const card = document.createElement('div');
-      card.className = 'discovery-deck-card';
-      card.dataset.song = String(index);
-      const [x, y, angle] = poses[slot];
-      card.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + angle + 'deg)';
-      card.style.zIndex = String(6 - slot);
-      const image = document.createElement('img');
-      image.src = songs[index].artwork;
-      image.alt = '';
-      image.width = image.height = 600;
-      image.draggable = false;
-      image.decoding = 'async';
-      card.append(image);
-      stack.append(card);
-    });
+    stack.replaceChildren(...order.slice(0, 6).map(createCard));
   }
 
   function showSelection() {
@@ -68,35 +69,56 @@ export function initRandomDiscovery({ songs, playSong }) {
     section.classList.add('is-shuffling');
     result.textContent = 'Đang tìm giai điệu tiếp theo cho bạn…';
     const chosen = pickRandomIndex(songs.length, selected);
-    const cards = [...stack.children];
-    if (!motion.matches) {
-      const travel = Math.min(130, deck.clientWidth * .25);
-      const animations = cards.map((card, slot) => {
-        const rest = card.style.transform;
-        const direction = slot % 2 ? -1 : 1;
-        const [x, y, angle] = poses[slot];
-        const finish = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + (angle + direction * 360) + 'deg)';
-        return card.animate([
-          { transform: rest, zIndex: 6 - slot, offset: 0 },
-          { transform: 'translate3d(' + direction * travel + 'px,-65px,25px) rotate(' + direction * 35 + 'deg)', zIndex: 8, offset: .24 },
-          { transform: 'translate3d(' + -direction * travel * .7 + 'px,30px,0) rotate(' + direction * 185 + 'deg)', zIndex: slot + 1, offset: .55 },
-          { transform: 'translate3d(' + direction * 25 + 'px,12px,0) rotate(' + direction * 330 + 'deg)', zIndex: slot + 1, offset: .8 },
-          { transform: finish, zIndex: 6 - slot, offset: 1 }
-        ], { duration: 1400, delay: slot * 45, easing: 'cubic-bezier(.45,0,.2,1)' });
-      });
-      await Promise.allSettled(animations.map((animation) => animation.finished));
-    }
-    selected = chosen;
-    const others = songs.map((_, index) => index).filter((index) => index !== selected);
+    const others = songs.map((_, index) => index).filter((index) => index !== chosen);
     for (let i = others.length - 1; i > 0; i--) {
       const other = Math.floor(Math.random() * (i + 1));
       [others[i], others[other]] = [others[other], others[i]];
     }
-    draw([selected, ...others]);
-    if (!motion.matches) stack.firstElementChild.animate([
-      { transform: 'translate3d(0,-16px,0) rotate(-7deg) scale(1.04)' },
-      { transform: stack.firstElementChild.style.transform }
-    ], { duration: 280, easing: 'ease-out' });
+    const order = [chosen, ...others].slice(0, poses.length);
+    const existing = new Map([...stack.children].map((card) => [Number(card.dataset.song), card]));
+    const finalCards = order.map((index) => {
+      if (existing.has(index)) return existing.get(index);
+      const card = createCard(index, poses.length - 1);
+      card.style.zIndex = '0';
+      card.style.opacity = '0';
+      stack.append(card);
+      return card;
+    });
+    // Decode incoming covers before the shuffle rather than swapping artwork
+    // after the animation. Existing cards, including the winner, keep their nodes.
+    await Promise.allSettled(finalCards.map((card) => card.querySelector('img').decode?.()));
+    const cards = [...stack.children];
+    const travel = Math.min(130, deck.clientWidth * .25);
+    const animations = [];
+    cards.forEach((card, slot) => {
+      const finalSlot = finalCards.indexOf(card);
+      const direction = slot % 2 ? -1 : 1;
+      const [x, y, angle] = finalSlot >= 0 ? poses[finalSlot] : [direction * travel * 2.5, -30, direction * 45];
+      const layer = finalSlot >= 0 ? poses.length - finalSlot : 0;
+      const opacity = finalSlot >= 0 ? 1 : 0;
+      const finish = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + angle + 'deg)';
+      if (!motion.matches) {
+        const rest = card.style.transform;
+        const delay = slot * 30;
+        animations.push(card.animate([
+          { transform: rest, zIndex: Number(card.style.zIndex), opacity: Number(card.style.opacity || 1), offset: 0 },
+          { transform: 'translate3d(' + direction * travel + 'px,-65px,25px) rotate(' + direction * 35 + 'deg)', zIndex: 8, opacity: 1, offset: .24 },
+          { transform: 'translate3d(' + -direction * travel * .7 + 'px,30px,0) rotate(' + direction * 185 + 'deg)', zIndex: slot + 1, opacity: 1, offset: .5 },
+          { transform: 'translate3d(' + (x + direction * 24) + 'px,' + (y - 12) + 'px,0) rotate(' + (angle + direction * 345) + 'deg)', zIndex: layer, opacity, offset: .78 },
+          { transform: 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + (angle + direction * 360) + 'deg)', zIndex: layer, opacity, offset: 1 }
+        ], { duration: 1600 - delay, delay, fill: 'both', easing: 'cubic-bezier(.45,0,.2,1)' }));
+      }
+      // Install the same resting state beneath the animation. Removing its
+      // fill, or enabling reduced motion, cannot reveal the previous top card.
+      card.style.transform = finish;
+      card.style.zIndex = String(layer);
+      card.style.opacity = String(opacity);
+    });
+    await Promise.allSettled(animations.map((animation) => animation.finished));
+    animations.forEach((animation) => animation.cancel());
+    cards.filter((card) => !finalCards.includes(card)).forEach((card) => card.remove());
+    stack.append(...finalCards);
+    selected = chosen;
     showSelection();
     replay.hidden = false;
     replay.setAttribute('aria-label', 'Nghe thử ' + songs[selected].title);

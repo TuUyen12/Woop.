@@ -284,6 +284,12 @@ The compact listening charts use a green line and pill period controls inspired 
 
 The Discover navigation item opens a stack of up to six square cover cards. Start shuffles the deck, reveals a random song, and plays its official preview. Consecutive selections avoid repeating the same song. The button is disabled during shuffling; reduced-motion users get an immediate reveal. If delayed playback is blocked, the revealed cover remains a direct retry button. Artist browsing stays under the existing Explore section.
 
+The cards settle directly into the selected order, keeping the winning cover's
+existing image and node through the end of the animation. All cards finish
+together, including when reduced motion cancels a shuffle. Run
+`node scripts/check-random-discovery.mjs` to check result continuity, matching
+playback, repeated clicks, cancellation and different catalog sizes.
+
 ## Playlists
 
 The Playlists section has Your playlists and Discover tabs. Personal playlists are private to the current browser; users can create, edit, delete and play an ordered selection of catalog previews. The player next/previous/ended controls respect the selected playlist queue. Public discovery is a curated catalog of six Spotify playlists verified via public Spotify pages and oEmbed on 30 November 2026, including community curators. Only entries explicitly marked public are shown; there is no arbitrary URL importer or access to private Spotify playlists.
