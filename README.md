@@ -126,6 +126,13 @@ reference and is not used by this deployment.
 
 Favorites are stored in browser local storage. Audio streams and fonts require access to their existing external providers.
 
+### Vercel
+
+Import `TuUyen12/Woop.` into a Vercel account with the repository root as the
+project root. `vercel.json` selects the Other framework preset, runs
+`npm run build`, and publishes `dist/`. No environment variables or third-party
+packages are required. The public Vercel URL is assigned after deployment.
+
 ## Appearance
 
 ### Welcome turntable
