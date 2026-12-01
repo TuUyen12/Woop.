@@ -171,3 +171,44 @@
 :root[data-theme='light'] .player:not(.is-active) {
   position: relative;
 }
+
+/* Match the cinematic song canvas to the warm paper of the light interface. */
+:root[data-theme='light'] .site-shell:has(.hero.has-track) > .topbar {
+  --header-glass: #fff8f2b8;
+  --mobile-nav-bg: #fff8f2f2;
+  --mobile-nav-border: #c9b3a080;
+  --mobile-nav-highlight: #a3556514;
+  --mobile-nav-shadow: 0 16px 36px #674b3326, inset 0 1px 0 #ffffffc9;
+  color: #241c24;
+  text-shadow: none;
+  border-color: #ffffffb3;
+  box-shadow: 0 16px 40px #674b3321, 0 3px 8px #674b3312,
+    inset 0 1px 1px #fff, inset 1px 0 1px #ffffffa6,
+    inset 0 -1px 1px #ffffff80, inset -1px 0 1px #ffffff66;
+}
+
+:root[data-theme='light'] .hero-media { background: var(--bg); color: var(--ink); }
+:root[data-theme='light'] .hero-backdrop { filter: blur(50px) brightness(1.05) saturate(.85); }
+:root[data-theme='light'] .hero-media::after {
+  background: linear-gradient(90deg, #fcf1e7f5, #fcf1e7e0 30%, #fcf1e780 58%, #fcf1e714 82%),
+    linear-gradient(0deg, #fcf1e7c9, transparent 60%);
+}
+:root[data-theme='light'] .hero.has-track .hero-track-title { color: var(--ink); text-shadow: none; }
+:root[data-theme='light'] .hero-track-kicker { color: #9c5865; }
+:root[data-theme='light'] .hero-track-artist { color: #473c43; }
+:root[data-theme='light'] .hero-track-album { color: #66565f; }
+:root[data-theme='light'] :is(.hero-visual-kind, .hero-preview-badge) { color: #57434f; border-color: #8e6c7452; background: #fff9; }
+:root[data-theme='light'] :is(.hero-visual-discover, .hero-visual-toggle) { background: #241c24; border-color: #241c24; color: #fff8f2; }
+:root[data-theme='light'] :is(.hero-visual-discover, .hero-visual-toggle):hover { background: #4a3040; border-color: #4a3040; }
+:root[data-theme='light'] .hero-visual-source { background: #fff9; border-color: #8e6c746b; color: #473c43; }
+:root[data-theme='light'] .hero-visual-source:hover { background: #fffc; }
+:root[data-theme='light'] :is(.hero-visual-toggle, .hero-visual-source, .hero-visual-discover, .hero-queue-next):focus-visible { outline-color: #8a4e82; }
+:root[data-theme='light'] .hero-poster { background: #fff8f1; box-shadow: 0 22px 44px -20px #674b3366, 0 6px 14px -8px #674b3352; }
+:root[data-theme='light'] .hero-queue-next { color: #241c24; }
+:root[data-theme='light'] .hero-queue-next svg { background: #fff8f2c9; border-color: #ffffffc9; box-shadow: 0 8px 26px #674b3333, inset 0 1px 0 #fff; }
+
+@media (max-width: 620px) {
+  :root[data-theme='light'] .hero-media::after {
+    background: linear-gradient(#fcf1e726, #fcf1e714 18%, #fcf1e7b8 43%, #fcf1e7f5 72%, #fcf1e7);
+  }
+}
