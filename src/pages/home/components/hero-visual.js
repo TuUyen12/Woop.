@@ -158,13 +158,13 @@ export function initHeroVisual({ audio, toggle, playTrack, initialSongs = [], vi
     else playTrack?.(following.id)?.catch(() => {});
   });
 
-  // Reserve the actual header and audio dock heights, including wrapped menus,
-  // font loading, mobile safe areas and browser zoom.
+  // Use layout offsets: a fixed header's visual bounds change while it hides,
+  // and the hero's viewport position changes as the page scrolls.
   const header = document.querySelector('.topbar');
   const dock = document.querySelector('.player');
   function measureLayout() {
     if (!header || !dock) return;
-    const headerSpace = Math.max(0, header.getBoundingClientRect().bottom - hero.getBoundingClientRect().top) + 12;
+    const headerSpace = header.offsetTop + header.offsetHeight + 12;
     hero.style.setProperty('--hero-header-space', `${Math.ceil(headerSpace)}px`);
     hero.style.setProperty('--hero-player-height', `${Math.ceil(dock.getBoundingClientRect().height)}px`);
   }

@@ -1,6 +1,7 @@
 import { albumCollection, albumSongs } from '../../data/albums.js';
 import { songs as chartSongs } from '../../data/songs.js';
-import { initThemeToggle } from '../../theme/theme.js';
+import { initSiteHeader } from '../../components/site-header.js';
+import { initSearch } from '../../components/search.js';
 import { initAlbums } from '../home/components/albums.js';
 import { loadFavorites, saveFavorites } from '../../utils/favorites.js';
 import { formatTime } from '../../utils/format-time.js';
@@ -11,6 +12,7 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
 })[character]);
 const normalize = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLocaleLowerCase('vi');
 const audio = $('#audio');
+const catalog = [...chartSongs, ...albumSongs];
 const favorites = loadFavorites([...chartSongs, ...albumSongs]);
 const grid = $('.collection-grid');
 const detail = $('.album-detail-view');
@@ -19,7 +21,12 @@ let current = null;
 let trigger = null;
 let playbackRequest = 0;
 
-initThemeToggle();
+initSiteHeader();
+initSearch({ songs: catalog, playSong: (index) => {
+  const song = catalog[index];
+  queue = song.albumId ? albumSongs.filter((track) => track.albumId === song.albumId) : chartSongs;
+  return playSong(song);
+} });
 
 function updateFavorite() {
   const liked = Boolean(current && favorites.has(current.id));
@@ -72,7 +79,7 @@ function advance(step) {
   playSong(queue[next]).catch(() => {});
 }
 
-const viewer = initAlbums({ playPlaylist, audio, collection: albumCollection, scroll: false });
+const viewer = initAlbums({ playPlaylist, audio, collection: albumCollection, autoplay: false });
 
 function renderCollection() {
   const query = normalize($('#albumSearch').value.trim());

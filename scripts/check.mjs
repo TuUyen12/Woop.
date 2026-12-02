@@ -13,3 +13,9 @@ for (const directory of ['src', 'scripts']) {
   }
 }
 console.log('JavaScript syntax checks passed.');
+const checks = (await readdir(join(root, 'scripts'))).filter((name) => /^check-.+\.mjs$/.test(name)).sort();
+for (const check of checks) {
+  const result = spawnSync(process.execPath, [join(root, 'scripts', check)], { stdio: 'inherit', cwd: root });
+  if (result.error) throw result.error;
+  if (result.status !== 0) process.exit(result.status ?? 1);
+}

@@ -17,7 +17,7 @@ Run `npm run dev` and open http://127.0.0.1:5173. Refresh the browser after edit
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Serve source files from `src/` locally. |
-| `npm run check` | Check JavaScript syntax. |
+| `npm run check` | Check syntax, local assets/imports, page anchors and all regression checks. |
 | `npm run build` | Recreate `dist/` from source. |
 | `npm run preview` | Serve the built website from `dist/` locally. |
 
@@ -44,9 +44,9 @@ between modes, preview playback and navigation back to the top.
 
 ## Album collection
 
-The Album menu opens a CD shelf inspired by
+The homepage album section opens a CD shelf inspired by
 [Discography](https://dmtrbrl.github.io/discography/). Choose a case with the
-buttons, thumbnails, arrow keys or a horizontal swipe; open it, turn it over,
+side arrows, thumbnails or arrow keys; open it, turn it over,
 read its booklet or play the tracks on the CD player. The booklet is a WOOP
 reading view built from the album metadata and tracklist.
 
@@ -58,11 +58,24 @@ The homepage shows four featured albums. Its **Xem thêm** button opens
 viewer and preview playback. The album page shares stored favorites with the
 homepage. Refresh the collection with `node scripts/update-albums.mjs`.
 
-The shelf stays pinned while page scrolling moves through the albums, then
-releases after the last one. Scrolling upward reverses the collection. Opening a
-case temporarily releases the shelf so the tracklist stays directly underneath.
-Short screens use the normal layout when the controls cannot fit in the viewport.
-Run `node scripts/check-album-scroll.mjs` to check the scrolling lifecycle.
+Opening **Xem thêm** records Home's scroll position on its history entry.
+Using the browser's Back button restores that position after fonts and the
+page layout settles, including Back/Forward cache visits. Ctrl/Cmd-clicks
+keep their normal new-tab behavior.
+
+The homepage shelf automatically advances every five seconds in an infinite
+loop, with neighbouring artwork copies keeping the last-to-first slide smooth.
+Ordinary page scrolling reaches the content below; neither scrolling nor dragging
+selects albums. Arrow buttons sit on the two edges, vertically centered on the
+covers. Hover or keyboard focus reveals a glass **Mở hộp** pill; touching or
+clicking any visible cover selects and opens it. The compact shelf brings the
+title, controls and thumbnails directly beneath the artwork.
+
+Autoplay pauses during hover, keyboard focus, open cases, booklet reading,
+offscreen sections and hidden tabs. Its pause button sits beside **Xem thêm**;
+reduced motion disables automatic movement. The collection-page dialog uses
+manual browsing. No automatic action starts audio.
+Run `node scripts/check-album-autoplay.mjs` to check the autoplay lifecycle.
 Run `node scripts/check-album-collection.mjs` to check the collection, local
 page links and album viewer playback integration.
 
@@ -71,38 +84,22 @@ page links and album viewer playback integration.
 ```text
 woop-site/
   src/
-    index.html
-    main.js
-    pages/home/
-      home.js
-      home.css
-      trending.css
-      components/
-        discovery.js
-        library.js
-        search.js
-        trending.js
-    data/
-      songs.js
-      trending-songs.js
-      trending-source.json
-    utils/
-      dom.js
-      format-time.js
-    theme/
-      theme-init.js
-      theme.js
-    styles/
-      base.css
-      themes.css
-    assets/images/
-  scripts/
-    build.mjs
-    serve.mjs
-    check.mjs
-  .github/workflows/pages.yml # Automatic public GitHub Pages deployment
-  woop/hosting.json      # Original configuration retained for reference
-  dist/                 # Generated deployment files
+    index.html                  # Home
+    albums.html                 # Album collection
+    main.js                     # Home entry point
+    components/                 # Shared header and catalog search
+    pages/
+      home/                     # Home orchestration, styles and components
+      albums/                   # Collection entry point and styles
+    data/                       # Song/album catalogs and source snapshots
+    utils/                      # Favorites, playlists, formatting and charts
+    theme/theme-init.js         # Initial saved appearance
+    styles/                     # Shared tokens, header, search, themes and mobile
+    assets/images/              # Referenced album, song and playlist artwork
+  scripts/                      # Build, dev server, checks and snapshot refreshes
+  .github/workflows/pages.yml   # GitHub Pages deployment
+  vercel.json                   # Vercel build configuration
+  dist/                         # Generated, ignored deployment output
   package.json
   README.md
 ```
@@ -119,8 +116,7 @@ builds the site on every push to `main`, then publishes only `dist/`. It can als
 be run manually from the Actions tab. Visitors do not need to sign in.
 
 All local asset and page links are relative, so the site also works under the
-repository's `/Woop./` path. The original `woop/hosting.json` is retained for
-reference and is not used by this deployment.
+repository's `/Woop./` path.
 
 `dist/` is generated and excluded from version control. Build it from `src/` before deployment; commit source files and project tooling instead of generated output.
 
@@ -137,7 +133,7 @@ packages are required. The public Vercel URL is assigned after deployment.
 
 ### Phone layout
 
-Phones use a compact glass header with an expandable navigation menu. Trending
+Phones use a compact glass header with the logo and Login above the centered navigation and search field. Trending
 and album galleries keep their swipe and button controls without pinning the
 page or adding extra vertical scrolling; desktop scroll galleries remain active.
 The phone player shows the track name, previous/play/next controls, and a seek
@@ -207,9 +203,7 @@ An optional `images` array on a visual entry supplies additional song photos;
 these crossfade every six seconds and repeat while playing. Video and slideshow
 behavior live in `src/pages/home/components/hero-visual.js`, with separate
 responsive styles in `hero-visual.css`.
-The header uses liquid glass with blur, highlighted edges, layered
-shadows and bright text; narrow screens keep its navigation in one horizontally
-scrollable row. The hero fills the viewport. Both artwork and YouTube video
+The shared header uses glass with blur and theme-aware text; Home, New and the search field sit in the center, with Login on the right. The hero fills the viewport. Both artwork and YouTube video
 cover that entire area in their original aspect ratios, cropping their edges as
 needed, with the header and song details overlaid. A subtle gradient keeps text
 readable over either type of background. Song title, artist, album position and
@@ -238,21 +232,13 @@ the album refresh script preserves these fields.
 Run `node scripts/check-hero-visual.mjs` to check playback lifecycle, short loops,
 stale callbacks, image cycling and fallback behavior with a fake YouTube API.
 
-Home starts in light mode for a first-time visitor. Click the purple planet button in the top-right corner to switch between light and dark. The choice is saved under `woop-theme` in browser local storage and restored before styles load. Both modes remain switchable when local storage is restricted.
+Home starts in light mode for a first-time visitor. A previously saved `woop-theme` preference is still restored before styles load. The simplified header has no theme or menu buttons.
 
-Light mode uses `src/styles/themes.css`; the original `dreamscape-light.png` artwork remains available for other existing decorative surfaces. The audio dock stays hidden until listening starts, then remains available while scrolling.
-
-### Light artwork
-
-The light background was edited with the built-in ImageGen tool using the supplied reference image. The final project asset is `src/assets/images/dreamscape-light.png`.
-
-Final prompt:
-
-> Edit the supplied reference image into a clean website hero BACKGROUND ONLY. Preserve the original image's wide 1672:941 composition and every aspect of the surreal peach-orange and lavender scenery exactly: warm ivory paper textured sky, lavender planet near x=920 y=220, peach stone arch on right, tilted black vinyl record with orange center at right-center, flowing translucent lavender ribbon, orange clouds, lavender mountains and reflective water at bottom. Remove ALL overlaid website UI and ALL text: the WOOP logo upper left, DISCOVER EXPLORE LIBRARY navigation at top, search icon and small circular profile avatar upper right, the 01 / THE DAILY EDIT label and horizontal rule, the huge SOUND LIKE YOU. headline on left, the two-line subtitle, black LISTEN NOW button and its white play icon, right-side vertical 01 02 03 04 pagination and line, lower-left arrow and SCROLL TO EXPLORE text. Seamlessly reconstruct the scenery/ivory background behind all removed elements. Keep the large left side mostly open ivory/peach sky for live HTML text. No lettering, no logos, no icons, no buttons, no UI, no watermark. This is an edit of the supplied image, not a redesign; maintain the original objects, lighting, material, color, placement, and framing.
+Light mode uses `src/styles/themes.css`. The audio dock stays hidden until listening starts, then remains available while scrolling.
 
 ## Home page organization
 
-`src/index.html` is the static document served at `/`. `src/main.js` initializes shared appearance controls and the Home page. Home-specific styles and orchestration live in `src/pages/home/`. Its components render discovery cards, the favorites library, and search results, receiving the shared catalog and playback callback explicitly. Playback state stays inside `initHome()` rather than module globals. Shared data, utilities, and theme behavior live outside the page.
+`src/index.html` is the static document served at `/`. `src/main.js` initializes the shared header and the Home page. Home-specific styles and orchestration live in `src/pages/home/`. Its components render discovery cards, the favorites library, and search results, receiving the shared catalog and playback callback explicitly. Playback state stays inside `initHome()` rather than module globals. Shared data, utilities, and theme behavior live outside the page.
 
 ## Trending artwork and playback
 
@@ -282,7 +268,7 @@ The compact listening charts use a green line and pill period controls inspired 
 
 ## Random discovery deck
 
-The Discover navigation item opens a stack of up to six square cover cards. Start shuffles the deck, reveals a random song, and plays its official preview. Consecutive selections avoid repeating the same song. The button is disabled during shuffling; reduced-motion users get an immediate reveal. If delayed playback is blocked, the revealed cover remains a direct retry button. Artist browsing stays under the existing Explore section.
+The Discover section contains a stack of up to six square cover cards. Start shuffles the deck, reveals a random song, and plays its official preview. Consecutive selections avoid repeating the same song. The button is disabled during shuffling; reduced-motion users get an immediate reveal. If delayed playback is blocked, the revealed cover remains a direct retry button. Artist browsing stays under the existing Explore section.
 
 The cards settle directly into the selected order, keeping the winning cover's
 existing image and node through the end of the animation. All cards finish
@@ -295,3 +281,34 @@ playback, repeated clicks, cancellation and different catalog sizes.
 The Playlists section has Your playlists and Discover tabs. Personal playlists are private to the current browser; users can create, edit, delete and play an ordered selection of catalog previews. The player next/previous/ended controls respect the selected playlist queue. Public discovery is a curated catalog of six Spotify playlists verified via public Spotify pages and oEmbed on 30 November 2026, including community curators. Only entries explicitly marked public are shown; there is no arbitrary URL importer or access to private Spotify playlists.
 
 Saving or liking a Spotify playlist stores a reference in WOOP, without editing the Spotify account or copying its tracks. The detail dialog loads the official Spotify embed only when opened and removes it on close. Playlist privacy and playback availability remain controlled by Spotify. The catalog is a verified snapshot, not a global Spotify search API. Metadata is in `src/data/public-playlists.js`, artwork in `src/assets/images/playlists/`, and private collection state in browser storage under `woop-playlists-v1`.
+
+## Shared navigation and cleanup
+
+Both documents mount the same header from `src/components/site-header.js`,
+with **WOOP.** on the left, **Home**, **New** and a search field centered, and
+**Login** on the right. Home links to the homepage;
+New links to its existing Trending section (the saved chart snapshot).
+The fixed header hides after scrolling down, reappears when scrolling up or
+moving a mouse to the top 28 pixels, and stays visible during hover or keyboard
+interaction. Small scroll reversals are ignored; reduced motion removes the
+slide transition. Styles live in `src/styles/site-header.css`.
+
+`src/components/search.js` provides the same native search dialog on both pages,
+including all chart and album previews, Vietnamese accent-insensitive matching,
+keyboard focus handling and phone keyboard viewport sizing. Submit the header
+field with Enter or its magnifier to open matching results; the query stays in
+sync when edited in the dialog. Selecting a result
+plays it in the current page's player with the corresponding chart or album queue.
+
+Login is currently a UI button; this static project has no authentication service.
+
+`npm run check` runs all `scripts/check-*.mjs` checks after syntax validation.
+The asset check traverses both HTML entry points, local module imports, CSS
+URLs, runtime JSON and catalog artwork. It rejects missing paths, wrong filename
+case, broken page anchors, duplicate IDs and unreferenced source files.
+`src/data/trending-source.json` is explicitly retained as chart provenance.
+
+The old mobile-menu/theme-toggle modules, duplicated page headers, unused hero
+styles, two obsolete dreamscape backgrounds (4.30 MiB total) and unused
+`woop/hosting.json` hosting reference have been removed. Current album, chart
+and playlist artwork and the catalog refresh scripts remain in use.

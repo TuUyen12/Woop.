@@ -74,7 +74,7 @@ function setup({ api = true, reduced = false, layout = false, initialSongs = [] 
   });
   const bounds = { headerBottom: 126, playerHeight: 96 };
   if (layout) {
-    document.queries['.topbar'] = { getBoundingClientRect: () => ({ bottom: bounds.headerBottom }) };
+    document.queries['.topbar'] = { offsetTop: 0, get offsetHeight() { return bounds.headerBottom; } };
     document.queries['.player'] = { getBoundingClientRect: () => ({ height: bounds.playerHeight }) };
   }
   globalThis.IntersectionObserver = class {
@@ -276,6 +276,9 @@ album.bounds.playerHeight = 82;
 window.dispatchEvent(new Event('resize'));
 assert.equal(album.hero.style['--hero-header-space'], '126px', 'Resizing reserves the actual header height');
 assert.equal(album.hero.style['--hero-player-height'], '82px', 'Resizing reserves the mobile player height');
+album.hero.getBoundingClientRect = () => ({ top: -2400 });
+window.dispatchEvent(new Event('resize'));
+assert.equal(album.hero.style['--hero-header-space'], '126px', 'Resizing below the hero does not inflate fixed-header spacing');
 album.select('single');
 assert.equal(album.media.queries['.hero-track-album'].hidden, true, 'Returning to a single clears the album context');
 assert.equal(album.media.queries['.hero-track-album'].textContent, '');

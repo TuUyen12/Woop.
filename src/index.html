@@ -9,7 +9,9 @@
 <link rel="stylesheet" href="./pages/home/hero-visual.css">
 <link rel="stylesheet" href="./styles/typography.css">
 <link rel="stylesheet" href="./pages/home/welcome-intro.css">
+<link rel="stylesheet" href="./styles/search.css">
 <link rel="stylesheet" href="./styles/mobile.css">
+<link rel="stylesheet" href="./styles/site-header.css">
 <script type="module" src="./pages/home/components/welcome-intro.js"></script>
 </head>
 
@@ -66,19 +68,7 @@
   </div>
 </div>
 <div class="site-shell">
-<header class="topbar">
-<a class="logo" href="#home" aria-label="WOOP trang chủ">WOOP<span>.</span></a>
-<nav id="mainNavigation" class="main-nav" aria-label="Điều hướng chính">
-<a href="#discover" class="active" aria-current="location">Khám phá</a>
-<a href="#trending">Thịnh hành</a>
-<a href="#charts">Bảng xếp hạng</a>
-<a href="#explore">Thể loại</a>
-<a href="#albums">Album</a>
-<a href="#playlists">Danh sách phát</a>
-<a href="#library">Thư viện</a>
-</nav>
-<div class="header-actions"><button id="searchBtn" class="icon-btn" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.1"/><path d="m16.1 16.1 5 5"/></svg></button><button id="themeToggle" class="theme-toggle" type="button" aria-label="Chuyển sang chế độ tối" aria-pressed="false" title="Chuyển sang chế độ tối"><span class="profile-moon" aria-hidden="true"></span></button><button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mainNavigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-lines" d="M4 6h16M4 12h16M4 18h16"/><path class="menu-close" d="m6 6 12 12M6 18 18 6"/></svg></button></div>
-</header>
+<header class="topbar" data-site-header></header>
 
 <main id="home">
 
@@ -168,9 +158,11 @@
 <section class="albums" id="albums" aria-labelledby="albumsTitle">
   <div class="section-head albums-heading"><div><span class="kicker">MỘT CHIẾC ĐĨA. MỘT THẾ GIỚI.</span><h2 id="albumsTitle">Chạm vào <em>album.</em></h2></div><p>Mở một chiếc hộp, chọn một bài hát. Dành thời gian cho cả một album.</p></div>
   <div class="album-shelf">
-    <div class="album-shelf-top"><span>WOOP / CD COLLECTION</span><a class="album-more" href="./albums.html">Xem thêm</a></div>
-    <div class="album-stage" tabindex="0" role="group" aria-label="Bộ sưu tập album CD. Dùng phím trái, phải hoặc vuốt ngang để chọn album.">
+    <div class="album-shelf-top"><span>WOOP / CD COLLECTION</span><div class="album-shelf-tools"><button type="button" class="album-autoplay" data-album-autoplay aria-label="Tạm dừng tự chuyển album" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="album-auto-pause" d="M9 5v14M15 5v14"/><path class="album-auto-play" d="m9 5 10 7-10 7Z"/></svg></button><a class="album-more" href="./albums.html">Xem thêm</a></div></div>
+    <div class="album-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Bộ sưu tập album CD. Dùng phím trái, phải để chọn; nhấn vào bìa để mở hộp.">
       <div class="album-cases"></div>
+      <button type="button" class="album-nav" data-album-prev aria-label="Album trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+      <button type="button" class="album-nav" data-album-next aria-label="Album tiếp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
       <div class="album-machine" hidden>
         <div class="album-machine-brand">WOOP<span>COMPACT DISC PLAYER</span></div>
         <div class="album-machine-disc"><img alt="" width="600" height="600"><span></span></div>
@@ -178,8 +170,7 @@
         <span class="album-machine-display">Sẵn sàng nghe thử</span>
       </div>
     </div>
-    <p class="album-gesture">Vuốt để chọn · Chạm để mở hộp</p>
-    <div class="album-caption-row"><button type="button" class="album-nav" data-album-prev aria-label="Album trước">Trước</button><div class="album-caption"><p class="album-byline"></p><h3 class="album-title"></h3></div><button type="button" class="album-nav" data-album-next aria-label="Album tiếp">Tiếp</button></div>
+    <div class="album-caption-row"><div class="album-caption"><p class="album-byline"></p><h3 class="album-title"></h3></div></div>
     <div class="album-actions"><button type="button" data-album-open aria-expanded="false" aria-controls="albumTrackPanel">Mở hộp</button><button type="button" data-album-flip aria-pressed="false">Lật mặt sau</button><button type="button" data-album-booklet>Booklet</button><button type="button" data-album-listen>Nghe album</button></div>
     <div class="album-picker" role="group" aria-label="Chọn album"></div>
   </div>
@@ -231,7 +222,7 @@
 <footer class="player">
 <div class="now-playing"><div id="miniArt" class="mini-art"></div><div class="song-meta"><strong id="songTitle">Chọn một bản nhạc</strong><span id="songArtist">WOOP Radio</span></div><button id="likeBtn" class="like-btn" aria-label="Yêu thích bài hát">♡</button></div><div class="play-center"><div class="transport"><button id="prevBtn" aria-label="Bài trước">⏮</button><button id="playBtn" class="play-main" aria-label="Phát">▶</button><button id="nextBtn" aria-label="Bài tiếp">⏭</button></div><div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Tua bài hát"><span id="duration">0:00</span></div></div><div class="volume"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg><input id="volume" type="range" min="0" max="100" value="70" aria-label="Âm lượng"></div><audio id="audio" preload="none"></audio>
 </footer>
-<div id="searchOverlay" class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="searchTitle" hidden><div class="search-box"><button id="closeSearch" aria-label="Đóng tìm kiếm">×</button><label id="searchTitle" for="searchInput">Tìm âm thanh của bạn</label><input id="searchInput" placeholder="Tên bài hát, nghệ sĩ..." autocomplete="off"><div id="searchResults"></div></div></div></div><script type="module" src="./main.js"></script>
+</div><script type="module" src="./main.js"></script>
 </body>
 
 </html>

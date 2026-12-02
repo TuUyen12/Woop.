@@ -1,7 +1,6 @@
 export function initBackToTop() {
   const button = document.querySelector('.back-to-top');
-  const firstLink = document.querySelector('.main-nav a[href^="#"]');
-  const target = firstLink && document.getElementById(firstLink.hash.slice(1));
+  const target = document.querySelector('main');
   if (!button || !target) return;
   const player = document.querySelector('.player');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -9,7 +8,7 @@ export function initBackToTop() {
 
   function update() {
     frame = 0;
-    button.hidden = target.getBoundingClientRect().top > 0;
+    button.hidden = window.scrollY < window.innerHeight / 2;
     const bounds = player?.getBoundingClientRect();
     const overlap = bounds && bounds.top < window.innerHeight && bounds.bottom > 0
       ? window.innerHeight - bounds.top

@@ -12,7 +12,7 @@ import { formatTime } from '../../utils/format-time.js';
 import { $ } from '../../utils/dom.js';
 import { createDiscovery } from './components/discovery.js';
 import { createLibrary } from './components/library.js';
-import { createSearch } from './components/search.js';
+import { initSearch } from '../../components/search.js';
 
 export function initHome() {
   const audio = $('#audio');
@@ -25,7 +25,7 @@ export function initHome() {
 
   const renderCards = createDiscovery({ songs, playSong });
   const renderFavorites = createLibrary({ songs: catalog, playSong, favorites });
-  const search = createSearch({ songs: catalog, playSong, onSelect: closeSearch });
+  initSearch({ songs: catalog, playSong });
   const heroVisual = initHeroVisual({ audio, toggle, initialSongs: chartQueue.map((position) => catalog[position]), playTrack: (id) => {
     const index = catalog.findIndex((song) => song.id === id);
     if (index >= 0) return playSong(index, false);
@@ -45,11 +45,15 @@ export function initHome() {
     if (current !== index) {
       current = index;
       audio.src = song.src;
+      $('#elapsed').textContent = '0:00';
+      $('#duration').textContent = '0:00';
+      $('#seek').value = 0;
       $('#songTitle').textContent = song.title;
       $('#songArtist').textContent = song.artist + (song.preview ? ' · Nghe thử' : '');
       $('#miniArt').style.background = song.artwork ? 'center / cover no-repeat url("' + song.artwork + '")' : song.color;
       $('#likeBtn').classList.toggle('liked', favorites.has(song.id));
       $('#likeBtn').textContent = favorites.has(song.id) ? '♥' : '♡';
+      $('#likeBtn').setAttribute('aria-pressed', String(favorites.has(song.id)));
     }
 
     heroVisual.select(song, playQueue.map((position) => catalog[position]));
@@ -94,15 +98,6 @@ export function initHome() {
   initTrending({ songs, playSong, audio });
   initCharts({ songs, playSong });
   initRandomDiscovery({ songs, playSong });
-
-  const navigation = [...document.querySelectorAll('.main-nav a')];
-  navigation.forEach((link) => link.addEventListener('click', () => {
-    navigation.forEach((item) => {
-      item.classList.toggle('active', item === link);
-      if (item === link) item.setAttribute('aria-current', 'location');
-      else item.removeAttribute('aria-current');
-    });
-  }));
 
   // Discovery and playback controls.
   renderCards();
@@ -156,50 +151,7 @@ export function initHome() {
     saveFavorites(favorites);
     $('#likeBtn').classList.toggle('liked', favorites.has(catalog[current].id));
     $('#likeBtn').textContent = favorites.has(catalog[current].id) ? '♥' : '♡';
+    $('#likeBtn').setAttribute('aria-pressed', String(favorites.has(id)));
     renderFavorites();
   };
-
-  // Search overlay.
-  let searchTrigger;
-  function measureSearchViewport() {
-    if ($('#searchOverlay').hidden) return;
-    const viewport = window.visualViewport;
-    $('#searchOverlay').style.setProperty('--search-height', `${viewport?.height || window.innerHeight}px`);
-    $('#searchOverlay').style.setProperty('--search-top', `${viewport?.offsetTop || 0}px`);
-  }
-  window.visualViewport?.addEventListener('resize', measureSearchViewport);
-  window.visualViewport?.addEventListener('scroll', measureSearchViewport);
-  function closeSearch() {
-    if ($('#searchOverlay').hidden) return;
-    $('#searchOverlay').hidden = true;
-    document.documentElement.classList.remove('has-search');
-    searchTrigger?.focus({ preventScroll: true });
-  }
-  $('#searchBtn').onclick = () => {
-    searchTrigger = document.activeElement;
-    $('#searchOverlay').hidden = false;
-    document.documentElement.classList.add('has-search');
-    measureSearchViewport();
-    $('#searchInput').focus();
-    search('');
-  };
-  $('#closeSearch').onclick = closeSearch;
-  $('#searchOverlay').onclick = (event) => {
-    if (event.target.id === 'searchOverlay') closeSearch();
-  };
-  $('#searchOverlay').addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeSearch();
-    if (event.key !== 'Tab') return;
-    const controls = [...$('#searchOverlay').querySelectorAll('button, input')];
-    const first = controls[0];
-    const last = controls.at(-1);
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
-  $('#searchInput').oninput = (event) => search(event.target.value);
 }

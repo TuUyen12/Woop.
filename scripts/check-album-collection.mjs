@@ -86,7 +86,7 @@ function setup(includeTotal) {
 const collection = setup(true);
 let played;
 const viewer = initAlbums({
-  collection: albumCollection, scroll: false, audio: collection.audio,
+  collection: albumCollection, autoplay: false, audio: collection.audio,
   playPlaylist(ids, start) {
     played = { ids, start };
     collection.audio.src = albumSongs.find((song) => song.id === start).src;
@@ -95,7 +95,7 @@ const viewer = initAlbums({
     return Promise.resolve();
   }
 });
-assert.equal(collection.cases.length, albumCollection.length);
+assert.equal(collection.cases.length, albumCollection.length * 3);
 const extra = albumCollection.at(-1);
 viewer.openAlbum(extra.id, true);
 await Promise.resolve();
@@ -107,7 +107,50 @@ assert.equal(collection.element('[data-album-open]').attributes.get('aria-expand
 viewer.close();
 assert.equal(collection.element('.album-shelf').classList.contains('is-open'), false);
 assert.equal(collection.audio.paused, false, 'Closing the viewer keeps preview playback running');
+window.scrollY = 4273;
+window.scrollTo = () => { throw new Error('Album navigation must never scroll the page'); };
+collection.element('[data-album-next]').onclick();
+assert.equal(collection.element('.album-title').textContent, albumCollection[0].title, 'Next wraps from the final album to the first');
+collection.element('[data-album-prev]').onclick();
+assert.equal(collection.element('.album-title').textContent, extra.title, 'Previous wraps back to the final album');
+assert.equal(window.scrollY, 4273);
+assert.equal(collection.element('[data-album-prev]').disabled, false);
+assert.equal(collection.element('[data-album-next]').disabled, false);
+assert.equal(collection.cases.filter((node) => node.classList.contains('is-selected')).length, 1, 'Only one loop copy is active');
+assert.equal(collection.cases.filter((node) => node.tabIndex === 0).length, 1, 'Loop copies do not create duplicate tab stops');
+const side = collection.cases.find((node) => node.dataset.album === '0');
+side.dispatchEvent(new Event('click'));
+assert.equal(collection.element('.album-title').textContent, albumCollection[0].title);
+assert.equal(collection.element('.album-shelf').classList.contains('is-open'), true, 'Clicking another cover selects and opens it');
+viewer.close();
 const featured = setup(false);
-initAlbums({ audio: featured.audio, scroll: false, playPlaylist: () => Promise.resolve() });
-assert.equal(featured.cases.length, 4, 'Homepage stays at four albums without a count label');
+initAlbums({ audio: featured.audio, autoplay: false, playPlaylist: () => Promise.resolve() });
+assert.equal(featured.cases.length, 12, 'Homepage loops four unique albums with three neighbouring copies');
+// Exercise animated wrap positions before/after their cleanup timer as well.
+const animated = setup(false);
+window.matchMedia = () => ({ matches: false });
+const timers = new Map();
+let timerId = 0;
+globalThis.setTimeout = (callback) => { timers.set(++timerId, callback); return timerId; };
+globalThis.clearTimeout = (id) => timers.delete(id);
+const animatedViewer = initAlbums({ audio: animated.audio, autoplay: false, playPlaylist: () => Promise.resolve() });
+const activeSlot = () => animated.cases.findIndex((node) => node.classList.contains('is-selected'));
+for (let i = 0; i < 4; i++) animated.element('[data-album-next]').onclick();
+assert.equal(activeSlot(), 8, 'The final-to-first animation moves forward into the neighbouring run');
+assert.equal(animated.element('.album-title').textContent, albums[0].title);
+for (const callback of [...timers.values()]) callback();
+assert.equal(activeSlot(), 4, 'The identical first cover is re-centered after the transition');
+animated.element('[data-album-prev]').onclick();
+assert.equal(activeSlot(), 3, 'Previous animates left across the first-to-final boundary');
+for (const callback of [...timers.values()]) callback();
+assert.equal(activeSlot(), 7);
+animated.element('[data-album-next]').onclick();
+animatedViewer.openAlbum(albums[0].id);
+assert.equal(activeSlot(), 4, 'Opening during a wrap uses the centered copy');
+assert.equal(timers.size, 0, 'Opening cancels pending wrap cleanup');
+assert.equal(animated.element('.album-shelf').classList.contains('is-open'), true);
+animatedViewer.close();
+for (let i = 0; i < 20; i++) animated.element('[data-album-next]').onclick();
+assert.equal(animated.element('.album-title').textContent, albums[0].title, 'Rapid navigation stays in the loop');
+assert.equal(animated.cases.filter((node) => node.tabIndex === 0).length, 1);
 console.log(`Album collection checks passed: ${albumCollection.length} albums, ${albumSongs.length} previews, local links, viewer selection/playback and four homepage albums.`);

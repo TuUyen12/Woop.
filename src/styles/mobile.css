@@ -1,5 +1,4 @@
-/* Shared phone layout, loaded after the page components on both documents. */
-.menu-toggle { display: none; }
+
 .has-search { overflow: hidden; }
 .search-overlay { top: var(--search-top, 0px); bottom: auto; height: var(--search-height, 100dvh); overflow: hidden; }
 .search-box { display: flex; flex-direction: column; min-height: 0; max-height: 100%; }
@@ -15,46 +14,6 @@
   :root:has(.player.is-active) body { padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
   input:not([type='range']), select, textarea { font-size: 1rem; }
   button, a, input { -webkit-tap-highlight-color: transparent; }
-
-  :root .site-shell:has(.hero.has-track) > .topbar.is-menu-ready {
-    top: max(10px, env(safe-area-inset-top));
-    left: max(12px, env(safe-area-inset-left));
-    width: calc(100% - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)));
-    height: 64px;
-    padding: 8px 12px;
-    gap: 8px;
-    grid-template-columns: minmax(0, 1fr) auto;
-    border-radius: 22px;
-  }
-  .topbar.is-menu-ready .logo { font-size: 2rem; }
-  :root .site-shell:has(.hero.has-track) > .topbar .header-actions { gap: 2px; }
-  .header-actions .icon-btn, .menu-toggle { flex: none; width: 44px; height: 44px; padding: 11px; }
-  .topbar.is-menu-ready .menu-toggle { display: grid; place-items: center; border: 0; border-radius: 50%; color: inherit; background: var(--mobile-nav-highlight, #ffffff12); }
-  .menu-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-  .menu-toggle .menu-close { display: none; }
-  .is-menu-open .menu-toggle .menu-lines { display: none; }
-  .is-menu-open .menu-toggle .menu-close { display: block; }
-  :root .site-shell:has(.hero.has-track) > .topbar.is-menu-ready .main-nav { display: none; }
-  :root .site-shell:has(.hero.has-track) > .topbar.is-menu-open .main-nav {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    right: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
-    max-height: calc(100dvh - 110px - env(safe-area-inset-top, 0px));
-    overflow-y: auto;
-    padding: 10px;
-    border: 1px solid var(--mobile-nav-border, #ffffff4d);
-    border-radius: 20px;
-    background: var(--mobile-nav-bg, #191522ed);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
-    box-shadow: var(--mobile-nav-shadow, 0 16px 36px #0005, inset 0 1px 0 #ffffff40);
-  }
-  :root .site-shell:has(.hero.has-track) > .topbar.is-menu-open .main-nav a { display: flex; align-items: center; min-height: 48px; padding: 10px; border-radius: 10px; white-space: normal; font-size: .875rem; letter-spacing: .025em; }
-  .is-menu-open .main-nav a:hover, .is-menu-open .main-nav a:focus-visible, .is-menu-open .main-nav a[aria-current] { background: var(--mobile-nav-highlight, #ffffff14); }
 
   .hero-presentation { left: max(20px, env(safe-area-inset-left)); right: max(20px, env(safe-area-inset-right)); bottom: calc(var(--hero-player-height, 0px) + max(16px, env(safe-area-inset-bottom))); }
   .hero-now-playing, .hero-track-info, .hero-visual-actions { width: 100%; }
@@ -105,7 +64,6 @@
   .card-play { width: 44px; height: 44px; }
   .charts-song strong { white-space: normal; line-height: 1.35; }
   .charts-row { min-height: 80px; }
-  .album-shelf:not(.is-open) .album-stage { height: clamp(280px, 90vw, 400px); }
   .album-shelf-top { align-items: center; gap: 8px; letter-spacing: .03em; }
   .album-shelf-top > span { min-width: 0; }
   .album-more { flex: none; padding-inline: 12px; }
@@ -119,9 +77,6 @@
   .playlist-detail-header { grid-template-columns: 72px minmax(0, 1fr); }
   .playlist-detail-description, .playlist-detail-byline { overflow-wrap: anywhere; }
   .collection-toolbar select { font-size: 1rem; }
-  .collection-header { padding-inline: max(16px, env(safe-area-inset-left)); gap: 10px; }
-  .collection-header nav { gap: 12px; font-size: .875rem; }
-  .collection-header nav a { display: flex; align-items: center; min-height: 44px; }
   .collection-player-status { bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
 }
 

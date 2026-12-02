@@ -5,7 +5,7 @@
     const saved = localStorage.getItem('woop-theme');
     if (saved === 'light' || saved === 'dark') theme = saved;
   } catch {
-    // The appearance switch still works when browser storage is unavailable.
+    // Use the default appearance when browser storage is unavailable.
   }
   document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]').content = theme === 'light'

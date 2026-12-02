@@ -1,8 +1,4 @@
 /* Appearance is kept separate from the shared layout and player styles. */
-:root {
-  --hero-image: url('../assets/images/dreamscape-dark.png');
-}
-
 :root[data-theme='light'] {
   color-scheme: light;
   color: #171717;
@@ -15,60 +11,14 @@
   --card: #f1ded3;
   --player: #fcf3ed;
   --accent: #a35565;
-  --hero-image: url('../assets/images/dreamscape-light.png');
-}
-
-.theme-toggle {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: inherit;
-  flex: none;
-}
-
-.theme-toggle .profile-moon {
-  width: 46px;
-  height: 46px;
-  background-image: url('../assets/images/dreamscape-light.png');
-  background-size: 360px auto;
-  background-position: 55% 15%;
-  box-shadow: inset -5px -4px 10px #72598426;
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-.theme-toggle:hover .profile-moon {
-  transform: rotate(-12deg) scale(1.06);
-  box-shadow: 0 0 0 4px #a183b623;
-}
-
-:root[data-theme='dark'] .theme-toggle .profile-moon {
-  box-shadow: inset -12px -4px 8px #261b3caa, 0 0 18px #a183b623;
 }
 
 :root[data-theme='light'] .hero {
   background: #f9e9dc;
 }
 
-:root[data-theme='light'] .hero-art {
-  background-image: var(--hero-image);
-}
-
-:root[data-theme='light'] .hero-art::after,
 :root[data-theme='light'] .hero::after {
   opacity: 0;
-}
-
-:root[data-theme='light'] .topbar,
-:root[data-theme='light'] .hero-copy,
-:root[data-theme='light'] .scroll-cue,
-:root[data-theme='light'] .hero-side {
-  color: #171717;
-  text-shadow: none;
 }
 
 :root[data-theme='light'] .hero h1 {
@@ -76,22 +26,6 @@
   font-weight: 800;
   letter-spacing: -.045em;
   line-height: .86;
-}
-
-:root[data-theme='light'] .listen-btn {
-  min-width: 16rem;
-  justify-content: flex-start;
-  background: #1b1b1b;
-  color: #fff9f4;
-  box-shadow: 0 8px 24px #6a44300b;
-}
-
-:root[data-theme='light'] .hero-side small {
-  color: #988d89;
-}
-
-:root[data-theme='light'] .cover {
-  background-image: var(--hero-image) !important;
 }
 
 :root[data-theme='light'] .kicker {
@@ -120,13 +54,6 @@
   :root[data-theme='light'] .hero h1 {
     margin: 2vw 0 1.2vw;
   }
-
-  :root[data-theme='light'] .hero-copy p {
-    margin-bottom: 2.9vw;
-    font-size: clamp(1.35rem, 1.9vw, 2rem);
-    font-family: Georgia, 'Times New Roman', serif;
-    line-height: 1.1;
-  }
 }
 
 @media (max-width: 900px) {
@@ -136,55 +63,15 @@
 }
 
 @media (max-width: 620px) {
-  .theme-toggle {
-    width: 44px;
-    height: 44px;
-  }
-
-  .theme-toggle .profile-moon {
-    width: 34px;
-    height: 34px;
-    background-size: 260px auto;
-  }
 
   :root[data-theme='light'] .hero h1 {
     font-size: 16vw;
-  }
-
-  :root[data-theme='light'] .hero-art::after {
-    opacity: 1;
-    background: linear-gradient(90deg, #f9e9dcdd, #f9e9dc30 68%, transparent);
-  }
-
-  :root[data-theme='light'] .listen-btn {
-    min-width: 13rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .theme-toggle .profile-moon {
-    transition: none;
   }
 }
 
 /* Keep the full artwork visible until a track is selected. */
 :root[data-theme='light'] .player:not(.is-active) {
   position: relative;
-}
-
-/* Match the cinematic song canvas to the warm paper of the light interface. */
-:root[data-theme='light'] .site-shell:has(.hero.has-track) > .topbar {
-  --header-glass: #fff8f2b8;
-  --mobile-nav-bg: #fff8f2f2;
-  --mobile-nav-border: #c9b3a080;
-  --mobile-nav-highlight: #a3556514;
-  --mobile-nav-shadow: 0 16px 36px #674b3326, inset 0 1px 0 #ffffffc9;
-  color: #241c24;
-  text-shadow: none;
-  border-color: #ffffffb3;
-  box-shadow: 0 16px 40px #674b3321, 0 3px 8px #674b3312,
-    inset 0 1px 1px #fff, inset 1px 0 1px #ffffffa6,
-    inset 0 -1px 1px #ffffff80, inset -1px 0 1px #ffffff66;
 }
 
 :root[data-theme='light'] .hero-media { background: var(--bg); color: var(--ink); }

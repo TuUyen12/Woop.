@@ -16,14 +16,12 @@
   <link rel="stylesheet" href="./pages/home/albums.css">
   <link rel="stylesheet" href="./pages/albums/albums-page.css">
   <link rel="stylesheet" href="./styles/typography.css">
-  <link rel="stylesheet" href="./styles/mobile.css">
+  <link rel="stylesheet" href="./styles/search.css">
+<link rel="stylesheet" href="./styles/mobile.css">
+<link rel="stylesheet" href="./styles/site-header.css">
 </head>
 <body class="collection-page">
-  <header class="collection-header">
-    <a class="logo" href="./index.html" aria-label="WOOP trang chủ">WOOP<span>.</span></a>
-    <nav aria-label="Điều hướng chính"><a href="./index.html#albums">Trang chủ</a><a href="./albums.html" aria-current="page">Album</a></nav>
-    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Chuyển sang chế độ tối" aria-pressed="false"><span class="profile-moon" aria-hidden="true"></span></button>
-  </header>
+  <header class="topbar" data-site-header></header>
   <main class="collection-main">
     <div class="collection-intro"><span class="kicker">WOOP / THE ALBUM COLLECTION</span><h1>Mỗi album.<br><em>Một thế giới.</em></h1><p>Những chiếc đĩa đáng để bạn dừng lại. Chọn một album, mở hộp và để âm nhạc kể câu chuyện của mình.</p></div>
     <div class="collection-toolbar">
@@ -44,6 +42,8 @@
         <div class="album-shelf-top"><span>WOOP / CD COLLECTION</span><span class="album-total"></span></div>
         <div class="album-stage" tabindex="0" role="group" aria-label="Album CD. Dùng phím trái, phải để chọn album.">
           <div class="album-cases"></div>
+          <button type="button" class="album-nav" data-album-prev aria-label="Album trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+          <button type="button" class="album-nav" data-album-next aria-label="Album tiếp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
           <div class="album-machine" hidden>
             <div class="album-machine-brand">WOOP<span>COMPACT DISC PLAYER</span></div>
             <div class="album-machine-disc"><img alt="" width="600" height="600"><span></span></div>
@@ -51,8 +51,7 @@
             <span class="album-machine-display">Sẵn sàng nghe thử</span>
           </div>
         </div>
-        <p class="album-gesture">Chạm để mở hộp</p>
-        <div class="album-caption-row"><button type="button" class="album-nav" data-album-prev aria-label="Album trước">Trước</button><div class="album-caption"><p class="album-byline"></p><h3 class="album-title"></h3></div><button type="button" class="album-nav" data-album-next aria-label="Album tiếp">Tiếp</button></div>
+        <div class="album-caption-row"><div class="album-caption"><p class="album-byline"></p><h3 class="album-title"></h3></div></div>
         <div class="album-actions"><button type="button" data-album-open aria-expanded="false" aria-controls="albumTrackPanel">Mở hộp</button><button type="button" data-album-flip aria-pressed="false">Lật mặt sau</button><button type="button" data-album-booklet>Booklet</button><button type="button" data-album-listen>Nghe album</button></div>
         <div class="album-picker" role="group" aria-label="Chọn album"></div>
       </div>

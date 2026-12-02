@@ -1,8 +1,4 @@
 .collection-page { min-height: 100svh; display: flex; flex-direction: column; }
-.collection-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 100px; padding: 20px 5%; border-bottom: 1px solid var(--line); }
-.collection-header nav { display: flex; gap: 28px; font: 500 .875rem 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .08em; }
-.collection-header nav a { padding: 8px 0; color: var(--muted); }
-.collection-header nav a[aria-current] { color: var(--ink); border-bottom: 1px solid currentColor; }
 .collection-main { flex: 1; padding: 70px 5% 90px; }
 .collection-intro { position: relative; margin-bottom: 60px; }
 .collection-intro h1 { margin: 24px 0; font: 500 clamp(3.5rem, 7.5vw, 7rem)/1.05 'Playfair Display', serif; letter-spacing: -.055em; }
@@ -43,8 +39,7 @@
 .album-detail-top button { flex: none; }
 .album-detail-view #albums { padding: 24px; }
 .album-detail-view .album-shelf:not(.is-open) { --case-size: clamp(220px, 27vw, 340px); }
-.album-detail-view .album-shelf .album-stage { height: clamp(350px, 45vh, 500px); }
-.album-detail-view .album-shelf .album-gesture { margin: 16px 20px 26px; }
+.album-detail-view .album-shelf .album-stage { height: clamp(340px, 40vh, 400px); }
 .album-detail-view .album-picker { display: none; }
 .album-detail-view .album-status { margin-bottom: 0; }
 @media (min-width: 1000px) {
@@ -54,9 +49,6 @@
   .collection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 22px; }
 }
 @media (max-width: 700px) {
-  .collection-header { min-height: 82px; gap: 16px; }
-  .collection-header .logo { font-size: 2rem; }
-  .collection-header nav { gap: 18px; letter-spacing: .03em; }
   .collection-main { padding-top: 45px; }
   .collection-intro { margin-bottom: 36px; }
   .collection-intro h1 { font-size: clamp(3rem, 10vw, 4.5rem); }

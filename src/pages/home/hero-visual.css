@@ -1,63 +1,4 @@
-/* The introductory artwork becomes a song's own moving canvas on selection. */
-:root .site-shell:has(.hero.has-track) > .topbar {
-  --header-glass: #14121f2b;
-  color: #fff8f2;
-  text-shadow: 0 1px 3px #000b, 0 2px 14px #0006;
-  top: max(12px, env(safe-area-inset-top));
-  left: clamp(12px, 1.6vw, 28px);
-  width: calc(100% - clamp(24px, 3.2vw, 56px));
-  height: 72px;
-  padding: 0 clamp(16px, 2vw, 32px);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 20px;
-  border: 1px solid #ffffff2b;
-  border-radius: 28px;
-  background: linear-gradient(135deg, #ffffff1c, #ffffff03 42%, #dcd1ff0d 72%, #ffffff14), var(--header-glass);
-  -webkit-backdrop-filter: blur(12px) saturate(180%) contrast(1.06);
-  backdrop-filter: blur(12px) saturate(180%) contrast(1.06);
-  box-shadow: 0 16px 40px #08041033, 0 3px 8px #0804101f,
-    inset 0 1px 1px #ffffffa6, inset 1px 0 1px #ffffff40,
-    inset 0 -1px 1px #ffffff59, inset -1px 0 1px #ffffff26,
-    inset 0 0 18px #ffffff0a;
-  isolation: isolate;
-}
 
-:root .site-shell:has(.hero.has-track) > .topbar::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(ellipse at 12% 0%, #ffffff38, transparent 48%),
-    radial-gradient(ellipse at 95% 100%, #e8dfff26, transparent 42%),
-    linear-gradient(112deg, #ffffff12, transparent 30%, transparent 70%, #ffffff0d);
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* A separate reflective rim keeps the glass edge crisp over moving imagery. */
-:root .site-shell:has(.hero.has-track) > .topbar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(130deg, #fffefae6, #ffffff14 25%, #d5c6ff66 52%, #ffffff14 70%, #fff0dde6);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: -1;
-}
-:root .site-shell:has(.hero.has-track) > .topbar .main-nav {
-  position: static;
-  min-width: 0;
-  margin: 0;
-  justify-content: center;
-  gap: clamp(12px, 1.4vw, 24px);
-}
-:root .site-shell:has(.hero.has-track) > .topbar .header-actions { gap: 14px; }
 
 /* Images and video fill the viewport, with the header and details overlaid. */
 :root .hero.has-track {
@@ -328,27 +269,6 @@
 @keyframes hero-image-drift { from { transform: scale(1); } to { transform: scale(1.06); } }
 @keyframes hero-equalizer { to { transform: scaleY(.9); } }
 
-@media (max-width: 1100px) {
-  :root .site-shell:has(.hero.has-track) > .topbar {
-    height: auto;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px;
-    padding: 10px 16px 12px;
-  }
-  :root .site-shell:has(.hero.has-track) > .topbar .main-nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-    padding: 2px 0 4px;
-    gap: 22px;
-  }
-  :root .site-shell:has(.hero.has-track) > .topbar .main-nav a { flex: none; font-size: .875rem; }
-}
-
 @media (max-width: 620px) {
   :root .site-shell > .player.is-active {
     height: calc(82px + env(safe-area-inset-bottom, 0px));
@@ -385,16 +305,6 @@
 }
 
 @media (max-height: 560px) and (min-width: 621px) {
-  :root .site-shell:has(.hero.has-track) > .topbar {
-    top: max(8px, env(safe-area-inset-top));
-    height: 64px;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    padding: 8px 16px;
-    gap: 18px;
-    border-radius: 16px;
-  }
-  :root .site-shell:has(.hero.has-track) > .topbar .main-nav { grid-column: 2; grid-row: 1; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
-  :root .site-shell:has(.hero.has-track) > .topbar .logo { font-size: 2rem; }
   .hero-presentation { top: var(--hero-header-space, 84px); bottom: calc(var(--hero-player-height, 96px) + 12px); gap: 24px; }
   .hero-now-playing { gap: 12px; }
   :root .hero.has-track .hero-track-title { font-size: 1.75rem; }
