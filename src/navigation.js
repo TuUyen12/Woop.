@@ -17,7 +17,7 @@ export function initNavigation(mount) {
   const makeEntry = () => `${entryPrefix}-${++nextEntry}`;
   let entry = history.state?.woopEntry || makeEntry();
   let revision = 0;
-  const pages = new Map([[page.dataset.page, { node: page, title: document.title }]]);
+  const pages = new Map([[page.dataset.page, page]]);
   const positions = new Map();
   const recordScroll = () => {
     const previous = positions.get(entry);
@@ -38,7 +38,7 @@ export function initNavigation(mount) {
     const incoming = new DOMParser().parseFromString(await response.text(), 'text/html');
     const node = incoming.querySelector(`[data-page="${name}"]`);
     if (!node) throw new Error('Trang không có nội dung.');
-    return { node: document.importNode(node, true), title: incoming.title };
+    return document.importNode(node, true);
   }
 
   async function navigate(url, fromHistory = false) {
@@ -61,10 +61,9 @@ export function initNavigation(mount) {
         for (const dialog of [...page.querySelectorAll('dialog[open]')].reverse()) dialog.close();
         document.querySelector('.search-overlay[open]')?.close();
         document.body.classList.remove('has-album-detail');
-        page.replaceWith(next.node);
-        page = next.node;
+        page.replaceWith(next);
+        page = next;
         document.body.classList.toggle('collection-page', name === 'albums');
-        document.title = next.title;
         if (!pages.has(name)) {
           pages.set(name, next);
           mount(name);

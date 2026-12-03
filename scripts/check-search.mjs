@@ -23,12 +23,11 @@ class Element extends EventTarget {
   showModal() { this.open = true; }
   close() { this.open = false; this.dispatchEvent(new Event('close')); }
 }
-const headerForm = new Element('form');
-const headerInput = new Element('input');
+const searchButton = new Element('button');
 const classes = new Set();
 globalThis.document = {
   body: new Element('body'), createElement: (tag) => new Element(tag),
-  querySelector: (selector) => selector === '#headerSearchForm' ? headerForm : headerInput,
+  querySelector: (selector) => selector === '#searchBtn' ? searchButton : null,
   documentElement: { classList: { add: (name) => classes.add(name), remove: (name) => classes.delete(name) } }
 };
 globalThis.window = Object.assign(new EventTarget(), {
@@ -62,9 +61,7 @@ function query(value) {
 }
 function firstResult() { return results.children[0].children[1].children[0]; }
 
-const submit = new Event('submit', { cancelable: true });
-headerForm.dispatchEvent(submit);
-assert.equal(submit.defaultPrevented, true);
+searchButton.dispatchEvent(new Event('click'));
 assert.equal(dialog.open, true);
 assert.equal(classes.has('has-search'), true);
 assert.equal(document.activeElement, input);
@@ -99,13 +96,12 @@ firstResult().dispatchEvent(new Event('click'));
 await Promise.resolve();
 assert.equal(played, 'hoa-ra');
 assert.equal(dialog.open, false);
-assert.equal(document.activeElement, headerInput);
+assert.equal(document.activeElement, searchButton);
 
-headerInput.value = '';
-headerForm.dispatchEvent(new Event('submit', { cancelable: true }));
+searchButton.dispatchEvent(new Event('click'));
 assert.equal(results.children[0].textContent, 'Tìm kiếm gần đây');
 results.children[1].children[0].dispatchEvent(new Event('click'));
-assert.equal(headerInput.value, 'hoa ra');
+assert.equal(input.value, 'hoa ra');
 window.visualViewport.height = 320;
 window.visualViewport.dispatchEvent(new Event('resize'));
 assert.equal(dialog.style['--search-height'], '320px');

@@ -68,7 +68,14 @@
 .album-picker span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .album-track-panel { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 7%; padding: 28px 2% 0; }
 .album-track-panel[hidden], .album-machine[hidden] { display: none; }
-.album-note { max-width: 320px; margin: 20px 0; font-size: 1.15rem; line-height: 1.65; }
+.album-note { max-width: 415px; margin: 12px 0; font-size: 1.05rem; line-height: 1.55; }
+.album-facts { margin: 0 0 6px; color: var(--muted); font-size: .875rem; }
+.album-credits { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: .875rem; }
+.album-artist-profile { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); }
+.album-artist-profile:hover { border-color: var(--ink); }
+.album-pick { margin: 16px 0; padding-left: 12px; border-left: 2px solid var(--heading-accent); }
+.album-pick h4 { margin: 0 0 5px; font-size: 1rem; }
+.album-pick-note { margin: 0; font-size: .9rem; color: var(--muted); line-height: 1.55; }
 .album-source { display: inline-block; text-decoration: underline; text-underline-offset: 5px; font-size: .875rem; line-height: 1.7; }
 .album-preview-note { max-width: 280px; color: var(--muted); font-size: .875rem; line-height: 1.6; }
 .album-tracks { max-height: 355px; overflow-y: auto; overscroll-behavior: contain; list-style: none; padding: 0 10px 0 0; margin: 0; scrollbar-width: thin; }

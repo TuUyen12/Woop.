@@ -1,4 +1,5 @@
 import { albums as featuredAlbums } from '../../../data/albums.js';
+import { albumPicks } from '../../../data/editorial.js';
 import { formatTime } from '../../../utils/format-time.js';
 import { initAlbumAutoplay } from './album-autoplay.js';
 
@@ -6,7 +7,7 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[character]);
 
-export function initAlbums({ playPlaylist, audio, enqueue, toggle, onOpenAlbum, collection = featuredAlbums, autoplay = true }) {
+export function initAlbums({ playPlaylist, audio, enqueue, toggle, onOpenAlbum, openArtist, collection = featuredAlbums, autoplay = true }) {
   const albums = collection;
   const section = document.querySelector('#albums');
   if (!section || !albums.length) return;
@@ -80,6 +81,14 @@ export function initAlbums({ playPlaylist, audio, enqueue, toggle, onOpenAlbum, 
     $('.album-byline').textContent = `${album.artist} / ${album.year}`;
     $('.album-title').textContent = album.title;
     $('.album-note').textContent = album.note;
+    $('.album-facts').textContent = `${album.year} · ${album.genre} · ${album.tracks.length} bài hát`;
+    const pick = $('.album-pick');
+    pick.hidden = !albumPicks[album.id];
+    $('.album-pick-note').textContent = albumPicks[album.id] || '';
+    const artist = $('.album-artist-profile');
+    artist.hidden = !openArtist;
+    artist.textContent = album.artist;
+    artist.setAttribute('aria-label', `Xem nghệ sĩ ${album.artist}`);
     $('.album-source').href = album.url;
     $('[data-album-open]').textContent = opened ? 'Đóng hộp' : 'Mở hộp';
     $('[data-album-open]').setAttribute('aria-expanded', String(opened));
@@ -207,6 +216,7 @@ export function initAlbums({ playPlaylist, audio, enqueue, toggle, onOpenAlbum, 
   $('[data-album-prev]').onclick = () => choose(selected - 1);
   $('[data-album-next]').onclick = () => choose(selected + 1);
   $('[data-album-open]').onclick = toggleCase;
+  $('.album-artist-profile').onclick = (event) => openArtist?.(activeAlbum().artist, event.currentTarget);
   $('[data-album-flip]').onclick = () => {
     flipped = !flipped;
     normalizePosition();

@@ -2,7 +2,7 @@
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const revealSelector = [
   '.discovery-deck', '.discovery-copy', '.trending-heading', '.trending-stage',
-  '.section-head', '.charts-period-caption', '.charts-list > li', '.cards > .card',
+  '.section-head', '.charts-period-caption', '.charts-list > li', '.editorial-card',
   '.playlists-heading', '.playlist-grid > .playlist-card', '.library-section > div'
 ].join(',');
 
@@ -153,12 +153,12 @@ export function initScrollMotion() {
   });
   preference.addEventListener('change', configureMotion);
 
-  // Filters, playlist tabs and asynchronously rendered charts can replace cards.
+  // Playlist tabs and asynchronously rendered charts can replace cards.
   const mutations = new MutationObserver(() => {
     registerReveals();
     invalidate();
   });
-  ['#cards', '.playlist-grid', '.charts-list', '#favorites'].forEach((selector) => {
+  ['.playlist-grid', '.charts-list', '#favorites'].forEach((selector) => {
     const container = main.querySelector(selector);
     if (container) mutations.observe(container, { childList: true });
   });

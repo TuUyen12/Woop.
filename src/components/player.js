@@ -113,7 +113,9 @@ export function initPlayer({ catalog, chartSongs, favorites, toggleFavorite }) {
       renderedSong = song;
       $('#songTitle').textContent = song?.title || 'Chọn một bản nhạc';
       $('#songArtist').textContent = song ? `${song.artist} · Nghe thử` : '';
-      $('#miniArt').style.background = song?.artwork ? `center / cover no-repeat url("${song.artwork}")` : song?.color || '';
+      $('#miniArt').style.background = song?.artwork
+        ? `${song.color || 'transparent'} center / ${song.artworkFit || 'cover'} no-repeat url("${song.artwork}")`
+        : song?.color || '';
       $('.player-queue-current').textContent = song ? `Bản nghe thử đã chọn: ${song.title} — ${song.artist}` : 'Chưa chọn bài để nghe';
       for (const link of dock.querySelectorAll('.player-source, .player-source-compact, .player-queue-source')) {
         link.hidden = !song?.url;

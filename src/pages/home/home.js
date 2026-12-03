@@ -6,14 +6,14 @@ import { initAlbums } from './components/albums.js';
 import { initTrending } from './components/trending.js';
 import { songs } from '../../data/songs.js';
 import { albumCollection } from '../../data/albums.js';
-import { createDiscovery } from './components/discovery.js';
+import { initEditorial } from './components/editorial.js';
 import { createLibrary } from './components/library.js';
 
-export function initHome({ playback, favorites, activity, playlists, onOpenAlbum }) {
+export function initHome({ playback, favorites, activity, playlists, onOpenAlbum, discovery, openArtist }) {
   const { audio, catalog, chartSongs, enqueue, playPlaylist, toggle } = playback;
   const playSong = (index) => playback.playSong(songs[index]?.id);
-  const renderCards = createDiscovery({ songs, playSong });
   const renderFavorites = createLibrary({ songs: catalog, albums: albumCollection, playSong: playback.playSong, favorites, activity, playlists });
+  const renderSuggestions = initEditorial({ discovery, playback, activity, favorites });
   const hero = document.querySelector('#hero');
   const heroVisual = initHeroVisual({
     audio, toggle, initialSongs: chartSongs,
@@ -38,34 +38,13 @@ export function initHome({ playback, favorites, activity, playlists, onOpenAlbum
   syncHero();
 
   initPlaylists({ songs: catalog, playPlaylist, audio, store: playlists, activity });
-  initAlbums({ playPlaylist, audio, enqueue, toggle, onOpenAlbum });
+  initAlbums({ playPlaylist, audio, enqueue, toggle, onOpenAlbum, openArtist });
   initTrending({ songs, playSong, audio });
   initCharts({ songs, playSong });
-  initRandomDiscovery({ songs, playSong });
+  initRandomDiscovery({ songs: catalog, discovery, playSong: (index, pool) => pool
+    ? playPlaylist(pool.map((position) => catalog[position].id), catalog[index].id)
+    : playback.playSong(catalog[index].id) });
 
-  // Discovery and artist filters.
-  renderCards();
   renderFavorites();
-
-  const filters = document.querySelector('.filter-row');
-  filters.replaceChildren();
-  for (const artist of ['all', ...new Set(songs.map((song) => song.artist))]) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = artist === 'all' ? 'chip selected' : 'chip';
-    button.dataset.filter = artist;
-    button.textContent = artist === 'all' ? 'Tất cả' : artist;
-    button.setAttribute('aria-pressed', String(artist === 'all'));
-    button.onclick = () => {
-      filters.querySelectorAll('.chip').forEach((chip) => {
-        const selected = chip === button;
-        chip.classList.toggle('selected', selected);
-        chip.setAttribute('aria-pressed', String(selected));
-      });
-      renderCards(artist);
-    };
-    filters.append(button);
-  }
-
-  return renderFavorites;
+  return () => { renderFavorites(); renderSuggestions(); };
 }

@@ -1,8 +1,7 @@
 import { searchGroups } from './search-catalog.js';
 
-export function initSearch({ find, playSong, enqueue, activity }) {
-  const headerForm = document.querySelector('#headerSearchForm');
-  const headerInput = document.querySelector('#headerSearchInput');
+export function initSearch({ find, playSong, enqueue, activity, openArtist }) {
+  const trigger = document.querySelector('#searchBtn');
   const dialog = document.createElement('dialog');
   dialog.id = 'searchOverlay';
   dialog.className = 'search-overlay';
@@ -10,7 +9,7 @@ export function initSearch({ find, playSong, enqueue, activity }) {
   dialog.innerHTML = `<div class="search-box">
     <button id="closeSearch" type="button" aria-label="Đóng tìm kiếm">×</button>
     <label id="searchTitle" for="searchInput">Tìm kiếm</label>
-    <input id="searchInput" type="search" placeholder="Bài hát, nghệ sĩ, album, playlist…" autocomplete="off">
+    <input id="searchInput" type="search" placeholder="Bài hát, nghệ sĩ, album, playlist…" autocomplete="off" enterkeyhint="search">
     <div id="searchFilters" class="search-filters" role="group" aria-label="Loại kết quả"></div>
     <p id="searchCount" role="status"></p>
     <p id="searchQueueStatus" class="search-queue-status" role="status"></p>
@@ -41,7 +40,7 @@ export function initSearch({ find, playSong, enqueue, activity }) {
   });
 
   function updateQuery(value) {
-    headerInput.value = input.value = value;
+    input.value = value;
     group = 'all';
     search();
     input.focus();
@@ -76,7 +75,11 @@ export function initSearch({ find, playSong, enqueue, activity }) {
     main.addEventListener('click', (event) => {
       recordSearch();
       if (kind === 'artists') {
-        updateQuery(item.title);
+        if (openArtist) {
+          followLink = true;
+          dialog.close();
+          openArtist(item.title, trigger);
+        } else updateQuery(item.title);
       } else if (kind === 'songs') {
         dialog.close();
         Promise.resolve(playSong(item.id)).catch(() => {});
@@ -156,25 +159,23 @@ export function initSearch({ find, playSong, enqueue, activity }) {
     dialog.style.setProperty('--search-top', `${viewport?.offsetTop || 0}px`);
   }
 
-  headerForm.addEventListener('submit', (event) => {
-    event.preventDefault();
+  trigger.addEventListener('click', () => {
     if (dialog.open) return;
     group = 'all';
-    input.value = headerInput.value;
-    recordSearch();
+    input.value = '';
     search();
     dialog.showModal();
     document.documentElement.classList.add('has-search');
     measureViewport();
     input.focus();
   });
-  input.addEventListener('input', () => { headerInput.value = input.value; search(); });
+  input.addEventListener('input', search);
   input.addEventListener('keydown', (event) => { if (event.key === 'Enter') recordSearch(); });
   dialog.querySelector('#closeSearch').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
     document.documentElement.classList.remove('has-search');
-    if (!followLink) headerInput.focus({ preventScroll: true });
+    if (!followLink) trigger.focus({ preventScroll: true });
     followLink = false;
   });
   window.addEventListener('resize', measureViewport, { passive: true });

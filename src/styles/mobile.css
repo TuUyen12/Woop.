@@ -59,8 +59,7 @@
   .search-result strong { font-size: 1rem; }
   .search-result span { font-size: .875rem; }
 
-  .chip, .card-play, .playlist-primary, .playlist-button, .album-more, .album-nav, .album-actions button, .album-booklet button, .collection-card-bottom button, .album-detail-top button { min-height: 44px; }
-  .card-play { width: 44px; height: 44px; }
+  .playlist-primary, .playlist-button, .album-more, .album-nav, .album-actions button, .album-booklet button, .collection-card-bottom button, .album-detail-top button { min-height: 44px; }
   .charts-song strong { white-space: normal; line-height: 1.35; }
   .charts-row { min-height: 80px; }
   .album-shelf-top { align-items: center; gap: 8px; letter-spacing: .03em; }
@@ -99,6 +98,5 @@
 }
 
 @media (hover: none) {
-  .card-play { opacity: 1; transform: none; }
   .card:hover, .playlist-card:hover { transform: none; }
 }

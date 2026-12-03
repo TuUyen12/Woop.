@@ -1,0 +1,28 @@
+.editorial { padding: clamp(54px, 8vw, 108px) 5%; background: var(--bg); scroll-margin-top: 24px; }
+.editorial .section-head h2 { margin: 0; }
+.editorial-mixes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 18px; margin-top: 26px; }
+.editorial-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.editorial-cover { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); aspect-ratio: 3.8; overflow: hidden; border-radius: 8px; background: var(--card); }
+.editorial-cover img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.editorial-info { padding: 12px 2px 0; }
+.editorial-info h3, .editorial-personal h3 { margin: 0; font-size: clamp(1.35rem, 2.7vw, 2rem); }
+.editorial-info p, .editorial-suggestions > p { margin: 8px 0 16px; color: var(--muted); line-height: 1.6; }
+.editorial-info > button { min-height: 44px; border: 1px solid var(--ink); border-radius: 999px; padding: 8px 14px; background: var(--ink); color: var(--bg); font-weight: 600; }
+.editorial-info > button:hover { opacity: .85; }
+.editorial-tracklist { margin-top: 12px; border-top: 1px solid var(--line); }
+.editorial-tracklist summary { padding: 12px 2px; cursor: pointer; }
+.editorial-tracklist ol { padding-left: 24px; margin: 0; }
+.editorial-tracklist button, .editorial-suggestions button { border: 0; background: transparent; color: var(--ink); text-align: left; overflow-wrap: anywhere; }
+.editorial-tracklist button { width: 100%; min-height: 44px; padding: 5px 8px; border-radius: 6px; }
+.editorial-tracklist button:hover { background: var(--bg); }
+.editorial-tracklist small, .editorial-suggestions small { display: block; margin-top: 3px; color: var(--muted); }
+.editorial-personal { margin-top: 38px; padding-top: 25px; border-top: 1px solid var(--line); }
+.editorial-suggestions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.editorial-suggestions > p { grid-column: 1 / -1; margin: 0; }
+.editorial-suggestions button { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.editorial-suggestions button:hover { border-color: var(--ink); }
+.editorial-suggestions img { border-radius: 6px; object-fit: cover; }
+.editorial-reason { display: block; margin-top: 5px; color: var(--muted); font-size: .8125rem; line-height: 1.4; }
+
+@media (max-width: 920px) { .editorial-mixes, .editorial-suggestions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 570px) { .editorial-mixes, .editorial-suggestions { grid-template-columns: minmax(0, 1fr); } }

@@ -110,10 +110,6 @@
 
 /* Discovery */
 
-.content {
-  padding: 100px 4% 115px;
-  background: var(--bg);
-}
 
 .section-head {
   display: flex;
@@ -126,112 +122,6 @@
   max-width: 260px;
   color: var(--muted);
   line-height: 1.5;
-}
-
-.filter-row {
-  display: flex;
-  gap: 10px;
-  margin: 45px 0 28px;
-  overflow-x: auto;
-}
-
-.chip {
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  color: var(--ink);
-  background: transparent;
-  padding: 11px 19px;
-  white-space: nowrap;
-}
-
-.chip.selected {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
-}
-
-.chip:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 22px;
-}
-
-.card {
-  min-width: 0;
-  cursor: pointer;
-}
-
-.cover {
-  aspect-ratio: 1;
-  border-radius: 12px;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: var(--card);
-  background-size: 240%;
-  background-position: 76% 57%;
-}
-
-.cover:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 30% 30%,#ffffff70,transparent 40%);
-}
-
-.cover-disc {
-  display: none;
-}
-
-.card-info {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 17px 2px;
-}
-
-.card-info strong {
-  display: block;
-  font-size: 1.05rem;
-}
-
-.card-info span {
-  display: block;
-  color: var(--muted);
-  margin-top: 5px;
-  font-size: .85rem;
-}
-
-.card-play {
-  border: 0;
-  background: var(--ink);
-  color: var(--bg);
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  flex: none;
-}
-
-.cover.orbit {
-  background-position: 60% 20%;
-  background-size: 310%;
-}
-
-.cover.wave {
-  background-position: 48% 85%;
-  background-size: 260%;
-}
-
-.cover.sun {
-  background-position: 84% 13%;
-  background-size: 280%;
 }
 
 /* Player */
@@ -359,9 +249,6 @@
     font-size: 11vw;
   }
 
-  .cards {
-    grid-template-columns: repeat(2,1fr);
-  }
 
   .hero {
     min-height: 740px;
@@ -383,9 +270,6 @@
     font-size: 16vw;
   }
 
-  .content {
-    padding: 70px 5% 85px;
-  }
 
   .section-head {
     display: block;
@@ -395,9 +279,6 @@
     font-size: .9rem;
   }
 
-  .cards {
-    gap: 14px;
-  }
 
   .card-info strong {
     font-size: .9rem;
@@ -407,10 +288,6 @@
     font-size: .75rem;
   }
 
-  .card-play {
-    width: 32px;
-    height: 32px;
-  }
 
 
   .player {

@@ -1,6 +1,8 @@
 import { initSiteHeader } from './components/site-header.js';
+import { initSiteFooter } from './components/site-footer.js';
 import { initSearch } from './components/search.js';
-import { createSearchCatalog } from './components/search-catalog.js';
+import { createArtistDirectory, createSearchCatalog } from './components/search-catalog.js';
+import { initArtistProfile } from './components/artist-profile.js';
 import { initPlayer } from './components/player.js';
 import { albumCollection, albumSongs } from './data/albums.js';
 import { publicPlaylists } from './data/public-playlists.js';
@@ -8,6 +10,7 @@ import { songs } from './data/songs.js';
 import { loadFavorites, saveFavorites } from './utils/favorites.js';
 import { createPlaylistStore } from './utils/playlists.js';
 import { createRecentActivity } from './utils/recent-activity.js';
+import { createDiscoveryCatalog } from './utils/discovery-catalog.js';
 import { initCollection } from './pages/albums/albums-page.js';
 import { initHome } from './pages/home/home.js';
 import { initScrollMotion } from './pages/home/scroll-motion.js';
@@ -19,7 +22,9 @@ const catalog = [...new Map([...songs, ...albumSongs].map((song) => [song.id, so
 const favorites = loadFavorites(catalog);
 const playlists = createPlaylistStore(catalog, publicPlaylists);
 const activity = createRecentActivity();
-const find = createSearchCatalog({ songs: catalog, albums: albumCollection, getPlaylists: () => [
+const artists = createArtistDirectory(catalog, albumCollection);
+const discovery = createDiscoveryCatalog(catalog, albumCollection);
+const find = createSearchCatalog({ songs: catalog, albums: albumCollection, artists, getPlaylists: () => [
   ...playlists.library().filter((item) => item.source === 'local'), ...playlists.publicItems
 ] });
 let renderFavorites;
@@ -31,19 +36,21 @@ const playback = initPlayer({ catalog, chartSongs: songs, favorites, toggleFavor
 } });
 playback.audio.addEventListener('playing', () => activity.remember('songs', playback.current()?.id));
 const onOpenAlbum = (id) => activity.remember('albums', id);
+const openArtist = initArtistProfile({ artists, playPlaylist: playback.playPlaylist });
 
 function mount(name) {
   if (name === 'home') {
-    renderFavorites = initHome({ playback, favorites, activity, playlists, onOpenAlbum });
+    renderFavorites = initHome({ playback, favorites, activity, playlists, onOpenAlbum, discovery, openArtist });
     initScrollMotion();
     initBackToTop();
     initAlbumNavigation();
   } else {
-    initCollection({ playback, onOpenAlbum });
+    initCollection({ playback, onOpenAlbum, openArtist });
   }
 }
 
 initSiteHeader();
-initSearch({ find, playSong: playback.playSong, enqueue: playback.enqueue, activity });
+initSiteFooter();
+initSearch({ find, playSong: playback.playSong, enqueue: playback.enqueue, activity, openArtist });
 mount(document.querySelector('[data-page]').dataset.page);
 initNavigation(mount);

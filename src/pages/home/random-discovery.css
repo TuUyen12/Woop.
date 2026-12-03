@@ -72,11 +72,14 @@
 }
 .discovery-title-arrow { display: inline-block; margin-left: .08em; font-size: 1.1em; font-weight: 600; }
 :root .discovery-copy > .kicker { color: var(--heading-accent); font-size: .875rem; }
-.discovery-description { max-width: 390px; margin: 0; color: var(--muted); line-height: 1.8; }
-.discovery-start { display: inline-flex; justify-content: center; align-items: center; min-width: 170px; min-height: 52px; margin-top: 30px; padding: 14px 28px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; transition: transform 180ms ease, opacity 180ms ease; }
+.discovery-filter { display: grid; gap: 8px; max-width: 300px; font-weight: 600; }
+.discovery-filter select { min-height: 48px; width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--paper); font: inherit; }
+.discovery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 16px; }
+.discovery-actions a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.discovery-start { display: inline-flex; justify-content: center; align-items: center; min-width: 142px; min-height: 52px; padding: 14px 24px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; transition: transform 180ms ease, opacity 180ms ease; }
 .discovery-start:hover:not(:disabled) { transform: translateY(-2px); }
 .discovery-start:disabled { opacity: .55; cursor: wait; }
-.discovery-result { display: grid; gap: 6px; min-height: 65px; margin: 24px 0 0; font-size: .875rem; color: var(--muted); line-height: 1.6; }
+.discovery-result { display: grid; gap: 6px; min-height: 48px; margin: 16px 0 0; font-size: .875rem; color: var(--muted); line-height: 1.6; }
 .discovery-result strong { color: var(--ink); font-size: 1rem; }
 :root[data-theme='light'] .random-discovery { --deck-shadow: 102 63 57; }
 :root[data-theme='dark'] .discovery-deck-card { box-shadow: 0 24px 42px -25px #d1bfff55, 0 5px 18px -12px #d1bfff55; }

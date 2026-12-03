@@ -14,13 +14,41 @@ export function initSiteHeader() {
       <a href="${home}#discover" data-nav="discover">Khám phá</a>
       <a href="./albums.html" data-nav="albums">Album</a>
       <a href="${home}#library" data-nav="library">Thư viện</a>
+      <button id="searchBtn" type="button" aria-haspopup="dialog" aria-controls="searchOverlay">Tìm kiếm</button>
     </nav>
-    <form id="headerSearchForm" class="header-search" role="search" aria-label="Tìm nhạc">
-      <input id="headerSearchInput" type="search" placeholder="Tìm nhạc…" aria-label="Bài hát, nghệ sĩ, album hoặc playlist" autocomplete="off" enterkeyhint="search">
-      <button id="searchBtn" type="submit" aria-label="Tìm kiếm" aria-haspopup="dialog" aria-controls="searchOverlay">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.1"/><path d="m16.1 16.1 5 5"/></svg>
+    <div class="header-actions">
+      <button type="button" class="login-button" aria-haspopup="dialog" aria-controls="woopLogin">Đăng nhập</button>
+      <button type="button" class="theme-button">
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
       </button>
-    </form>`;
+    </div>
+    <dialog class="login-dialog" id="woopLogin" aria-labelledby="woopLoginTitle">
+      <h2 id="woopLoginTitle">Đăng nhập</h2>
+      <p>Woop chưa hỗ trợ tài khoản. Bài yêu thích và danh sách phát của bạn được lưu trên trình duyệt này.</p>
+      <form method="dialog"><button type="submit" autofocus>Đóng</button></form>
+    </dialog>`;
+
+  const login = header.querySelector('#woopLogin');
+  header.querySelector('.login-button').addEventListener('click', () => login.showModal());
+
+  const root = document.documentElement;
+  const themeButton = header.querySelector('.theme-button');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const updateThemeButton = () => {
+    const label = root.dataset.theme === 'dark' ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối';
+    themeButton.setAttribute('aria-label', label);
+    themeButton.title = label;
+  };
+  updateThemeButton();
+  themeButton.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    if (themeColor) themeColor.content = next === 'dark' ? '#16121d' : '#f9e9dc';
+    updateThemeButton();
+    try { localStorage.setItem('woop-theme', next); }
+    catch { /* The toggle still works when browser storage is unavailable. */ }
+  });
 
   function updateNavigation() {
     const onCollection = document.body.classList.contains('collection-page');

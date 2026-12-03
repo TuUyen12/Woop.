@@ -6,14 +6,14 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
 })[character]);
 const normalize = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLocaleLowerCase('vi');
 
-export function initCollection({ playback, onOpenAlbum }) {
+export function initCollection({ playback, onOpenAlbum, openArtist }) {
   const $ = (selector) => document.querySelector(selector);
   const { audio, playPlaylist, enqueue, toggle } = playback;
   const grid = $('.collection-grid');
   const detail = $('.album-detail-view');
   let trigger = null;
   let routedAlbum;
-  const viewer = initAlbums({ playPlaylist, audio, enqueue, toggle, onOpenAlbum, collection: albumCollection, autoplay: false });
+  const viewer = initAlbums({ playPlaylist, audio, enqueue, toggle, onOpenAlbum, openArtist, collection: albumCollection, autoplay: false });
 
   function openAlbum(id, listen, source) {
     trigger = source;

@@ -3,7 +3,7 @@
 <html lang="vi" data-theme="light">
 
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f9e9dc"><meta name="description" content="WOOP — không gian âm nhạc giữa miền mộng tưởng."><script src="./theme/theme-init.js"></script><title>WOOP. — Sound like you</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Oswald:wght@500&family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="./styles/base.css"><link rel="stylesheet" href="./pages/home/home.css"><link rel="stylesheet" href="./styles/themes.css"><link rel="stylesheet" href="./pages/home/trending.css"><link rel="stylesheet" href="./pages/home/charts.css"><link rel="stylesheet" href="./pages/home/random-discovery.css"><link rel="stylesheet" href="./pages/home/playlists.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f9e9dc"><meta name="description" content="WOOP — không gian âm nhạc giữa miền mộng tưởng."><script src="./theme/theme-init.js"></script><title>WOOP.</title><link rel="icon" href="./assets/woop-mark.svg" type="image/svg+xml" sizes="any"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Oswald:wght@500&family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="./styles/base.css"><link rel="stylesheet" href="./pages/home/home.css"><link rel="stylesheet" href="./styles/themes.css"><link rel="stylesheet" href="./pages/home/trending.css"><link rel="stylesheet" href="./pages/home/charts.css"><link rel="stylesheet" href="./pages/home/random-discovery.css"><link rel="stylesheet" href="./pages/home/playlists.css">
 <link rel="stylesheet" href="./pages/home/scroll-motion.css">
 <link rel="stylesheet" href="./pages/home/albums.css">
 <link rel="stylesheet" href="./pages/home/hero-visual.css">
@@ -13,8 +13,10 @@
 <link rel="stylesheet" href="./styles/mobile.css">
 <link rel="stylesheet" href="./pages/albums/albums-page.css">
 <link rel="stylesheet" href="./styles/site-header.css">
+<link rel="stylesheet" href="./styles/site-footer.css">
 <link rel="stylesheet" href="./styles/player.css">
 <link rel="stylesheet" href="./pages/home/library.css">
+<link rel="stylesheet" href="./pages/home/editorial.css">
 <script type="module" src="./pages/home/components/welcome-intro.js"></script>
 </head>
 
@@ -92,7 +94,7 @@
       <div class="hero-track-tags"><span class="hero-visual-kind">Ảnh bài hát</span><span class="hero-preview-badge" hidden>Bản nghe thử</span></div>
     </div>
     <div class="hero-visual-actions">
-      <a class="hero-visual-discover" href="#trending">Khám phá bài hát</a>
+      <a class="hero-visual-discover" href="#discover">Khám phá bài hát</a>
       <button class="hero-visual-toggle" type="button" aria-label="Phát bài hát" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="hero-icon-play" d="M7 4v16l14-8Z"/><path class="hero-icon-pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg><span>Phát tiếp</span></button>
       <a class="hero-visual-source" target="_blank" rel="noopener noreferrer" hidden>Xem trên YouTube</a>
     </div>
@@ -113,9 +115,11 @@
       <span class="discovery-title-line">ngẫu nhiên.</span>
       <em>những bài hát mới <span class="discovery-title-arrow" aria-hidden="true">↗</span></em>
     </h2>
-    <p class="discovery-description">Để một lần trộn thẻ dẫn bạn đến giai điệu tiếp theo. Mỗi lựa chọn là một bản nghe thử mới.</p>
-    <button type="button" class="discovery-start">Bắt đầu</button>
-    <p class="discovery-result" role="status" aria-live="polite">Một bộ thẻ. Nhiều giai điệu đang chờ bạn.</p>
+    <label class="discovery-filter" for="discoveryFilter">Tâm trạng hoặc thể loại
+      <select id="discoveryFilter"><option value="all">Tất cả bài hát</option></select>
+    </label>
+    <div class="discovery-actions"><button type="button" class="discovery-start">Bắt đầu</button><a href="#explore">Xem tuyển chọn ↗</a></div>
+    <p class="discovery-result" role="status" aria-live="polite"></p>
   </div>
   <div class="discovery-deck" role="group" aria-label="Bộ thẻ ảnh bài hát" aria-busy="false">
     <div class="discovery-stack" aria-hidden="true"></div>
@@ -149,8 +153,13 @@
   <p class="charts-data-note" role="status" aria-live="polite"></p>
 </section>
 
-<section class="content" id="explore">
-<div class="section-head"><div><span class="kicker">TUYỂN CHỌN CHO BẠN</span><h2>Đi theo <em>giai điệu.</em></h2></div><p>Một chút âm nhạc cho mọi khoảnh khắc trong ngày.</p></div><div class="filter-row" role="group" aria-label="Lọc theo nghệ sĩ"></div><div id="cards" class="cards"></div>
+<section class="editorial" id="explore" aria-labelledby="editorialTitle">
+  <div class="section-head"><h2 id="editorialTitle">Woop <em>tuyển chọn.</em></h2></div>
+  <div class="editorial-mixes"></div>
+  <div class="editorial-personal" aria-labelledby="suggestionTitle">
+    <h3 id="suggestionTitle" tabindex="-1">Gợi ý cho bạn</h3>
+    <div class="editorial-suggestions"></div>
+  </div>
 </section>
 
 <section class="albums" id="albums" aria-labelledby="albumsTitle">
@@ -172,7 +181,17 @@
     <div class="album-actions"><button type="button" data-album-open aria-expanded="false" aria-controls="albumTrackPanel">Mở hộp</button><button type="button" data-album-flip aria-pressed="false">Lật mặt sau</button><button type="button" data-album-booklet>Booklet</button><button type="button" data-album-listen>Nghe album</button></div>
     <div class="album-picker" role="group" aria-label="Chọn album"></div>
   </div>
-  <div id="albumTrackPanel" class="album-track-panel" hidden><div class="album-track-intro"><span class="kicker">BÊN TRONG CHIẾC ĐĨA</span><p class="album-note"></p><a class="album-source" target="_blank" rel="noopener noreferrer">Nghe trọn album trên Apple Music</a><p class="album-preview-note">Các bài hát tại WOOP là bản nghe thử từ Apple Music.</p></div><ol class="album-tracks" aria-label="Danh sách bài trong album"></ol></div>
+  <div id="albumTrackPanel" class="album-track-panel" hidden>
+    <div class="album-track-intro">
+      <p class="album-facts"></p>
+      <div class="album-credits"><span>Nghệ sĩ</span><button type="button" class="album-artist-profile" aria-haspopup="dialog" hidden></button></div>
+      <p class="album-note"></p>
+      <div class="album-pick" hidden><h4>Vì sao Woop chọn</h4><p class="album-pick-note"></p></div>
+      <a class="album-source" target="_blank" rel="noopener noreferrer">Nghe trọn album trên Apple Music</a>
+      <p class="album-preview-note">Các bài hát tại WOOP là bản nghe thử từ Apple Music.</p>
+    </div>
+    <ol class="album-tracks" aria-label="Danh sách bài trong album"></ol>
+  </div>
   <p class="album-status" role="status" aria-live="polite"></p>
   <dialog class="album-booklet" aria-labelledby="albumBookletTitle"><div class="album-booklet-top"><h3 id="albumBookletTitle">Booklet</h3><button type="button" data-album-booklet-close>Đóng</button></div><div class="album-booklet-pages"></div><div class="album-booklet-nav"><button type="button" data-booklet-prev>Trang trước</button><span class="album-booklet-page"></span><button type="button" data-booklet-next>Trang tiếp</button></div></dialog>
 </section>
@@ -232,7 +251,8 @@
 <button type="button" class="back-to-top" aria-label="Lên đầu trang" title="Lên đầu trang" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
 
 </div>
-<footer class="player" aria-label="Trình phát Woop"></footer>
+<footer class="site-footer"></footer>
+<section class="player" aria-label="Trình phát Woop"></section>
 </div>
 <script type="module" src="./main.js"></script>
 </body>

@@ -138,7 +138,7 @@ packages are required. The public Vercel URL is assigned after deployment.
 
 ### Phone layout
 
-Phones use a compact glass header with the logo and search above the navigation links. Trending
+Phones use a compact glass header with the logo, sign-in button and theme toggle above the navigation links. Trending
 and album galleries keep their swipe and button controls without pinning the
 page or adding extra vertical scrolling; desktop scroll galleries remain active.
 The phone player shows the track name, previous/play/next controls, and a seek
@@ -237,7 +237,7 @@ the album refresh script preserves these fields.
 Run `node scripts/check-hero-visual.mjs` to check playback lifecycle, short loops,
 stale callbacks, image cycling and fallback behavior with a fake YouTube API.
 
-Home starts in light mode for a first-time visitor. A previously saved `woop-theme` preference is still restored before styles load. The simplified header has no theme or menu buttons.
+Home starts in light mode for a first-time visitor. The sun/moon button switches themes and the `woop-theme` preference is restored before styles load.
 
 Light mode uses `src/styles/themes.css`. The audio dock stays hidden until listening starts, then remains available while scrolling.
 
@@ -250,11 +250,11 @@ styles and orchestration live in `src/pages/home/`.
 
 ## Trending artwork and playback
 
-The Home recommendations carousel follows the supplied video: an oval center cover and smaller side covers. Duplicate runs make the idle loop continuous; each automatic slide lasts 1.1 seconds. Selecting a side cover centers it; selecting the center cover plays or pauses its track through the existing player. The carousel uses six real songs from the Apple Music Vietnam Top Songs snapshot checked on 30 November 2026. Discovery, search, favorites and the player share the real-song catalog. Discovery filters by artist.
+The Home recommendations carousel follows the supplied video: an oval center cover and smaller side covers. Duplicate runs make the idle loop continuous; each automatic slide lasts 1.1 seconds. Selecting a side cover centers it; selecting the center cover plays or pauses its track through the existing player. The carousel uses six real songs from the Apple Music Vietnam Top Songs snapshot checked on 30 November 2026. Search, favorites and discovery use the catalog of chart and album previews.
 
 ### Chart artwork and previews
 
-Official chart metadata, original artwork URLs, song links, and genuine audio preview URLs are preserved in `src/data/trending-source.json`. The UI data is in `src/data/trending-songs.js`; the six 600 × 600 cover images are stored locally under `src/assets/images/trending/`.
+Official chart metadata, original artwork URLs, song links, and genuine audio preview URLs are preserved in `src/data/trending-source.json`. The UI data is in `src/data/trending-songs.js`, with local artwork under `src/assets/images/trending/`. “Như Một Người Rưng” displays the supplied landscape MV artwork.
 
 Source: https://rss.marketingtools.apple.com/api/v2/vn/music/most-played/10/songs.json
 
@@ -276,13 +276,25 @@ The compact listening charts use a green line inspired by Spotify for Artists. H
 
 ## Random discovery deck
 
-The Discover section contains a stack of up to six square cover cards. Start shuffles the deck, reveals a random song, and plays its official preview. Consecutive selections avoid repeating the same song. The button is disabled during shuffling; reduced-motion users get an immediate reveal. If delayed playback is blocked, the revealed cover remains a direct retry button. Artist browsing stays under the existing Explore section.
+The Discover section contains a stack of up to six square cover cards. Start shuffles the deck, reveals a random song, and plays its official preview. Choose a mood or genre to filter the cards and keep the playback queue in that group. Consecutive selections avoid repeating the same song when the group has alternatives. Reduced motion gives an immediate reveal. If delayed playback is blocked, the revealed cover remains a direct retry button.
 
 The cards settle directly into the selected order, keeping the winning cover's
 existing image and node through the end of the animation. All cards finish
 together, including when reduced motion cancels a shuffle. Run
 `node scripts/check-random-discovery.mjs` to check result continuity, matching
 playback, repeated clicks, cancellation and different catalog sizes.
+
+## WOOP picks and related music
+
+`src/data/editorial.js` holds the mood selections, three WOOP mixes, and notes
+on the albums and artists. The original chart order and catalog are retained.
+Recommendations use favorite and recent songs to match an artist, genre, or
+editorial mood. They explain the match and skip tracks already present in those
+lists. The inputs are stored on the current browser.
+
+Artist results in search open a profile with albums and playable previews from
+the catalog. The album viewer shows the credited artist, release year, genre,
+and why WOOP selected each album. The Apple Music link opens the official release.
 
 ## Playlists
 
@@ -294,6 +306,8 @@ Saving or liking a Spotify playlist stores a reference in WOOP, without editing 
 
 Both documents mount the same header from `src/components/site-header.js`.
 The links lead to Trang chủ, Thịnh hành, Khám phá, Album and Thư viện.
+The Tìm kiếm button follows Thư viện and opens the search dialog. Đăng nhập
+explains the current browser-only library while account support is unavailable.
 The fixed header hides after scrolling down, reappears when scrolling up or
 moving a mouse to the top 28 pixels, and stays visible during hover or keyboard
 interaction. Small scroll reversals are ignored; reduced motion removes the

@@ -24,17 +24,24 @@ class Element extends EventTarget {
       link.dataset.nav = name;
       return link;
     });
+    this.controls = new Map(['.logo', '#woopLogin', '.login-button', '.theme-button'].map((selector) => [selector, new Element()]));
+    this.controls.get('#woopLogin').showModal = function () { this.open = true; };
   }
   querySelectorAll() { return this.links; }
+  querySelector(selector) { return this.controls.get(selector); }
 }
 
 const fire = (target, type, values = {}) => target.dispatchEvent(Object.assign(new Event(type), values));
 function setup(collection = false) {
   const header = new Element();
+  const meta = { content: '#f9e9dc' };
+  const stored = new Map();
+  globalThis.localStorage = { setItem: (key, value) => stored.set(key, value) };
   globalThis.document = Object.assign(new EventTarget(), {
     documentElement: Object.assign(new Element(), { scrollHeight: 6000 }),
-    body: new Element(), querySelector: () => header
+    body: new Element(), querySelector: (selector) => selector === '[data-site-header]' ? header : meta
   });
+  document.documentElement.dataset.theme = 'light';
   if (collection) document.body.classList.add('collection-page');
   globalThis.window = Object.assign(new EventTarget(), { scrollY: 0, innerHeight: 800 });
   globalThis.location = { hash: '' };
@@ -48,7 +55,7 @@ function setup(collection = false) {
     callback = null;
     fn?.();
   };
-  return { header, scroll, hidden: () => header.classList.contains('is-hidden') };
+  return { header, scroll, meta, stored, hidden: () => header.classList.contains('is-hidden') };
 }
 
 const home = setup();
@@ -57,6 +64,18 @@ assert.match(home.header.html, /href="#home"/);
 assert.match(home.header.html, /href="#trending"/);
 assert.match(home.header.html, /href="#library"/);
 assert.match(home.header.html, /href="\.\/albums.html"/);
+assert.match(home.header.html, /data-nav="library"[^>]*>Thư viện<\/a>\s*<button id="searchBtn"[^>]*>Tìm kiếm<\/button>/);
+const theme = home.header.querySelector('.theme-button');
+assert.equal(theme.attributes.get('aria-label'), 'Chuyển sang chế độ tối');
+fire(theme, 'click');
+assert.equal(document.documentElement.dataset.theme, 'dark');
+assert.equal(home.stored.get('woop-theme'), 'dark');
+assert.equal(home.meta.content, '#16121d');
+assert.equal(theme.attributes.get('aria-label'), 'Chuyển sang chế độ sáng');
+fire(theme, 'click');
+assert.equal(document.documentElement.dataset.theme, 'light');
+fire(home.header.querySelector('.login-button'), 'click');
+assert.ok(home.header.querySelector('#woopLogin').open);
 assert.equal(home.header.links[0].attributes.get('aria-current'), 'location');
 const originalLinks = home.header.links;
 initSiteHeader();

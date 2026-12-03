@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>WOOP. — biểu tượng w.</title>
+  <rect width="64" height="64" rx="15" fill="#241c24"/>
+  <path d="M10.5 24.5 16.5 41.5 23.75 28.5 30.5 41.5 39.5 23.5" fill="none" stroke="#fff4e9" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50.5" cy="40.5" r="4.25" fill="#eca586"/>
+</svg>

@@ -43,6 +43,12 @@ a {
   text-decoration: none;
 }
 
+/* Keep the landscape MV poster intact in square artwork slots. */
+:root img[src$='/6827404203-mv.png']:not(.hero-backdrop, .hero-image, .trending-art img) {
+  object-fit: contain;
+  background-color: #102a30;
+}
+
 input[type=range] {
   accent-color: var(--ink);
   cursor: pointer;

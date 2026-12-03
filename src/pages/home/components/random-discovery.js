@@ -5,16 +5,21 @@ export function pickRandomIndex(count, previous = -1, random = Math.random) {
   return choices[Math.floor(random() * choices.length)];
 }
 
-export function initRandomDiscovery({ songs, playSong }) {
+export function initRandomDiscovery({ songs, playSong, discovery }) {
   const section = document.querySelector('#discover');
   const deck = section.querySelector('.discovery-deck');
   const stack = section.querySelector('.discovery-stack');
   const start = section.querySelector('.discovery-start');
   const replay = section.querySelector('.discovery-replay');
   const result = section.querySelector('.discovery-result');
+  const filter = section.querySelector('#discoveryFilter');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const poses = [[0, 0, -3], [-18, -7, -10], [20, -12, 8], [-32, -14, -16], [34, -18, 14], [8, -28, 2]];
   let selected = -1;
+  let previous = -1;
+  const all = songs.map((_, index) => index);
+  const indexById = new Map(songs.map((song, index) => [song.id, index]));
+  let pool = all;
   let busy = false;
   let revision = 0;
 
@@ -49,7 +54,7 @@ export function initRandomDiscovery({ songs, playSong }) {
 
   async function playSelected(token) {
     try {
-      await playSong(selected);
+      await playSong(selected, pool === all ? null : pool);
     } catch {
       if (revision !== token) return;
       const hint = document.createElement('span');
@@ -59,17 +64,18 @@ export function initRandomDiscovery({ songs, playSong }) {
   }
 
   async function shuffle() {
-    if (busy || !songs.length) return;
+    if (busy || !pool.length) return;
     busy = true;
     const token = ++revision;
     start.disabled = true;
+    if (filter) filter.disabled = true;
     start.textContent = 'Đang trộn…';
     replay.hidden = true;
     deck.setAttribute('aria-busy', 'true');
     section.classList.add('is-shuffling');
     result.textContent = 'Đang tìm giai điệu tiếp theo cho bạn…';
-    const chosen = pickRandomIndex(songs.length, selected);
-    const others = songs.map((_, index) => index).filter((index) => index !== chosen);
+    const chosen = pool[pickRandomIndex(pool.length, pool.indexOf(previous))];
+    const others = pool.filter((index) => index !== chosen);
     for (let i = others.length - 1; i > 0; i--) {
       const other = Math.floor(Math.random() * (i + 1));
       [others[i], others[other]] = [others[other], others[i]];
@@ -119,6 +125,7 @@ export function initRandomDiscovery({ songs, playSong }) {
     cards.filter((card) => !finalCards.includes(card)).forEach((card) => card.remove());
     stack.append(...finalCards);
     selected = chosen;
+    previous = chosen;
     showSelection();
     replay.hidden = false;
     replay.setAttribute('aria-label', 'Nghe thử ' + songs[selected].title);
@@ -127,12 +134,41 @@ export function initRandomDiscovery({ songs, playSong }) {
     section.classList.remove('is-shuffling');
     busy = false;
     start.disabled = false;
+    if (filter) filter.disabled = false;
     start.textContent = 'Khám phá tiếp';
-    void playSelected(token);
+    if (section.isConnected !== false) void playSelected(token);
   }
 
-  draw(songs.map((_, index) => index));
+  const seeds = discovery?.moodGroups.map(({ trackIds }) => indexById.get(trackIds[0])).filter(Number.isInteger) || [];
+  draw([...new Set([...seeds, ...all])]);
   if (!songs.length) { start.disabled = true; result.textContent = 'Chưa có bài hát để khám phá.'; }
+  if (filter && discovery) {
+    for (const [label, groups] of [['Tâm trạng', discovery.moodGroups], ['Thể loại', discovery.genreGroups]]) {
+      const category = document.createElement('optgroup');
+      category.label = label;
+      for (const { id, title } of groups) {
+        if (!discovery.inGroup(id).length) continue;
+        const option = document.createElement('option');
+        option.value = id;
+        option.textContent = title;
+        category.append(option);
+      }
+      filter.append(category);
+    }
+    filter.addEventListener('change', () => {
+      if (busy) return;
+      const type = filter.value;
+      pool = type === 'all' ? all : discovery.inGroup(type).map((song) => indexById.get(song.id)).filter(Number.isInteger);
+      revision++;
+      selected = -1;
+      replay.hidden = true;
+      deck.setAttribute('aria-label', 'Bộ thẻ ảnh bài hát');
+      draw(type === 'all' ? [...new Set([...seeds, ...all])] : pool);
+      start.disabled = !pool.length;
+      start.textContent = 'Bắt đầu';
+      result.textContent = pool.length ? `${pool.length} bản nghe thử trong bộ thẻ này.` : 'Chưa có bản nghe thử trong nhóm này.';
+    });
+  }
   start.addEventListener('click', shuffle);
   replay.addEventListener('click', () => { if (selected >= 0 && !busy) { showSelection(); void playSelected(revision); } });
   motion.addEventListener('change', () => {

@@ -64,6 +64,10 @@
 
 .hero-image.is-visible { opacity: 1; }
 
+@media (max-aspect-ratio: 4/5) {
+  .hero-image[src$='/6827404203-mv.png'] { object-fit: contain; animation: none; }
+}
+
 /* Keep GREY D's face left of the deck on laptop layouts. The blurred canvas
    fills the exposed sky at the right, with a soft join. Match the image itself
    so its position stays consistent while songs crossfade. */
