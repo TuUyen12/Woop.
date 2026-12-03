@@ -215,7 +215,8 @@
       <label class="playlist-field">Tên danh sách<input name="title" required maxlength="80" autocomplete="off" placeholder="Ví dụ: Một chiều bình yên"></label>
       <label class="playlist-field">Mô tả<textarea name="description" maxlength="240" rows="2" placeholder="Một vài lời về playlist của bạn…"></textarea></label>
       <fieldset class="playlist-track-fieldset"><legend>Chọn bài hát</legend><div class="playlist-track-choices"></div></fieldset>
-      <p class="playlist-dialog-note">Danh sách riêng tư, lưu trên thiết bị này. Không đăng lên Spotify.</p>
+      <p class="playlist-dialog-note"></p>
+      <p class="playlist-write-status" role="status"></p>
       <button type="submit" class="playlist-primary">Lưu danh sách</button>
     </form>
   </dialog>
@@ -225,6 +226,7 @@
     <div class="playlist-detail-actions"></div>
     <div class="playlist-delete-confirm" hidden><p>Xóa danh sách này khỏi thiết bị? Các bài hát vẫn được giữ trong WOOP.</p><button type="button" class="playlist-button" data-confirm-playlist-delete>Xóa danh sách</button><button type="button" class="playlist-button" data-cancel-playlist-delete>Hủy</button></div>
     <div class="playlist-detail-content"></div>
+    <p class="playlist-write-status" role="status"></p>
   </dialog>
 </section>
 

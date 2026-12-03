@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-for (const directory of ['src', 'scripts']) {
+for (const directory of ['src', 'scripts', 'server']) {
   const files = await readdir(join(root, directory), { recursive: true });
   for (const file of files.filter((name) => /\.(?:js|mjs)$/.test(name))) {
     const result = spawnSync(process.execPath, ['--check', join(root, directory, file)], { stdio: 'inherit' });

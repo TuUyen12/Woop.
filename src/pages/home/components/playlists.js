@@ -23,9 +23,19 @@ export function initPlaylists({ songs, playPlaylist, audio, store, activity }) {
   let editing = null;
   let selected = null;
   let routedPlaylist;
+  let writing = false;
+  let scope = store.userId;
 
   function announce(message, persisted = true) {
-    status.textContent = message + (persisted ? '' : ' Chỉ giữ trong phiên này vì trình duyệt không cho lưu.');
+    const output = editor.open ? editor.querySelector('.playlist-write-status') : detail.open ? detail.querySelector('.playlist-write-status') : status;
+    output.textContent = message + (persisted ? '' : ' Chỉ giữ trong phiên này vì trình duyệt không cho lưu.');
+  }
+  async function write(action) {
+    if (writing) return;
+    writing = true;
+    try { await action(); }
+    catch (error) { announce(error.message || 'Chưa lưu được. Hãy thử lại.'); }
+    finally { writing = false; }
   }
   function cover(item) {
     const artwork = node('div', 'playlist-cover');
@@ -47,11 +57,11 @@ export function initPlaylists({ songs, playPlaylist, audio, store, activity }) {
     return button;
   }
   function toggle(item, kind) {
-    const persisted = kind === 'save' ? store.toggleSave(item.id) : store.toggleLike(item.key);
-    const active = kind === 'save' ? store.isSaved(item.id) : store.isLiked(item.key);
-    announce((active ? (kind === 'save' ? 'Đã lưu ' : 'Đã yêu thích ') : (kind === 'save' ? 'Đã bỏ lưu ' : 'Đã bỏ yêu thích ')) + item.title + '.', persisted);
-    render();
-    if (detail.open && selected === item.key) renderDetailActions(item);
+    void write(async () => {
+      const persisted = await (kind === 'save' ? store.toggleSave(item.id) : store.toggleLike(item.key));
+      const active = kind === 'save' ? store.isSaved(item.id) : store.isLiked(item.key);
+      announce((active ? (kind === 'save' ? 'Đã lưu ' : 'Đã yêu thích ') : (kind === 'save' ? 'Đã bỏ lưu ' : 'Đã bỏ yêu thích ')) + item.title + '.', persisted);
+    });
   }
   function render() {
     const focusKey = document.activeElement?.dataset.focusKey;
@@ -62,7 +72,7 @@ export function initPlaylists({ songs, playPlaylist, audio, store, activity }) {
     const activeTab = tabs.find((button) => button.dataset.playlistTab === tab);
     grid.parentElement.setAttribute('aria-labelledby', activeTab.id);
     filter.hidden = tab === 'discover';
-    help.textContent = tab === 'discover' ? 'Playlist công khai trên Spotify, tuyển chọn từ Spotify và cộng đồng. Mở playlist để nghe trên Spotify.' : 'Playlist tự tạo và đã lưu của bạn. Bộ sưu tập được giữ trên thiết bị này.';
+    help.textContent = tab === 'discover' ? 'Playlist công khai trên Spotify, tuyển chọn từ Spotify và cộng đồng. Mở playlist để nghe trên Spotify.' : store.userId ? 'Playlist riêng được lưu trong tài khoản Woop của bạn.' : 'Playlist tự tạo và đã lưu của bạn. Bộ sưu tập được giữ trên thiết bị này.';
     let items = tab === 'discover' ? store.publicItems : store.library();
     if (tab === 'mine') items = items.filter((item) => filter.value === 'all' || (filter.value === 'own' && item.source === 'local') || (filter.value === 'saved' && item.source === 'spotify' && store.isSaved(item.id)) || (filter.value === 'liked' && store.isLiked(item.key)));
     const query = search.value.trim().toLocaleLowerCase('vi');
@@ -103,6 +113,8 @@ export function initPlaylists({ songs, playPlaylist, audio, store, activity }) {
     if (detail.open) detail.close();
     form.reset(); name.value = item?.title || ''; description.value = item?.description || '';
     editor.querySelector('h3').textContent = item ? 'Sửa danh sách phát' : 'Tạo danh sách phát';
+    editor.querySelector('.playlist-dialog-note').textContent = store.userId ? 'Danh sách riêng trong tài khoản Woop của bạn.' : 'Danh sách riêng tư, lưu trên thiết bị này.';
+    editor.querySelector('.playlist-write-status').textContent = '';
     trackChoices.replaceChildren();
     songs.forEach((song) => {
       const label = node('label', 'playlist-track-choice');
@@ -118,8 +130,12 @@ export function initPlaylists({ songs, playPlaylist, audio, store, activity }) {
     event.preventDefault();
     if (!name.value.trim()) { name.setCustomValidity('Vui lòng nhập tên danh sách.'); name.reportValidity(); return; }
     const trackIds = [...form.querySelectorAll('[name="track"]:checked')].map((input) => input.value);
-    const result = store.saveOwn({ title: name.value, description: description.value, trackIds }, editing);
-    editor.close(); setTab('mine'); announce('Đã lưu ' + result.playlist.title + '.', result.persisted); openDetail(result.playlist);
+    const owner = store.userId;
+    void write(async () => {
+      const result = await store.saveOwn({ title: name.value, description: description.value, trackIds }, editing);
+      if (store.userId !== owner) return;
+      editor.close(); setTab('mine'); openDetail(result.playlist); announce('Đã lưu ' + result.playlist.title + '.', result.persisted);
+    });
   });
   name.addEventListener('input', () => name.setCustomValidity(''));
   section.querySelectorAll('[data-close-playlist-dialog]').forEach((button) => button.addEventListener('click', () => button.closest('dialog').close()));
@@ -143,10 +159,11 @@ export function initPlaylists({ songs, playPlaylist, audio, store, activity }) {
   }
   function openDetail(item) {
     selected = item.key;
+    detail.querySelector('.playlist-write-status').textContent = '';
     detail.querySelector('.playlist-delete-confirm').hidden = true;
     detail.querySelector('h3').textContent = item.title;
     detail.querySelector('.playlist-detail-byline').textContent = item.source === 'spotify' ? item.owner + ' · Công khai trên Spotify' : 'Của bạn · Riêng tư · ' + item.trackIds.length + ' bài';
-    detail.querySelector('.playlist-detail-description').textContent = item.description || (item.source === 'spotify' ? 'Nghe qua Spotify. Lưu và yêu thích tại đây chỉ áp dụng cho bộ sưu tập WOOP của bạn.' : 'Danh sách riêng trên thiết bị này.');
+    detail.querySelector('.playlist-detail-description').textContent = item.description || (item.source === 'spotify' ? 'Nghe qua Spotify. Lưu và yêu thích tại đây chỉ áp dụng cho bộ sưu tập WOOP của bạn.' : store.userId ? 'Danh sách riêng trong tài khoản Woop của bạn.' : 'Danh sách riêng trên thiết bị này.');
     const art = detail.querySelector('.playlist-detail-cover'); art.replaceChildren(cover(item));
     const content = detail.querySelector('.playlist-detail-content'); content.replaceChildren();
     renderDetailActions(item);
@@ -187,7 +204,25 @@ export function initPlaylists({ songs, playPlaylist, audio, store, activity }) {
   detail.querySelector('[data-cancel-playlist-delete]').addEventListener('click', () => { detail.querySelector('.playlist-delete-confirm').hidden = true; });
   detail.querySelector('[data-confirm-playlist-delete]').addEventListener('click', () => {
     const item = store.find(selected); if (!item || item.source !== 'local') return;
-    const persisted = store.removeOwn(item.key); detail.close(); render(); announce('Đã xóa ' + item.title + '.', persisted);
+    void write(async () => {
+      const persisted = await store.removeOwn(item.key);
+      detail.close(); announce('Đã xóa ' + item.title + '.', persisted);
+    });
+  });
+  store.subscribe(() => {
+    if (scope !== store.userId) {
+      scope = store.userId;
+      if (editor.open) editor.close();
+      if (detail.open) detail.close();
+      selected = routedPlaylist = null;
+    }
+    if (!section.isConnected) return;
+    render();
+    if (detail.open) {
+      const current = store.find(selected);
+      if (!current) detail.close();
+      else renderDetailActions(current);
+    } else if (!editor.open && !writing) syncRoute();
   });
   render();
   syncRoute();

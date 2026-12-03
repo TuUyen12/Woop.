@@ -52,6 +52,8 @@ export function initPlayer({ catalog, chartSongs, favorites, toggleFavorite }) {
   const close = $('[data-close-queue]');
   let renderedSong;
   let renderedUpcoming = [];
+  let savingFavorite = false;
+  let favoriteError = '';
 
   const playback = createPlayback(audio, catalog, chartSongs);
   playback.subscribe(render);
@@ -105,12 +107,13 @@ export function initPlayer({ catalog, chartSongs, favorites, toggleFavorite }) {
     play.textContent = playing ? '❚❚' : '▶';
     play.setAttribute('aria-label', playing ? 'Tạm dừng' : 'Phát');
     const liked = Boolean(song && favorites.has(song.id));
-    like.disabled = !song;
+    like.disabled = !song || savingFavorite;
     like.classList.toggle('liked', liked);
     like.setAttribute('aria-pressed', String(liked));
     like.textContent = liked ? '♥' : '♡';
     if (renderedSong !== song) {
       renderedSong = song;
+      favoriteError = '';
       $('#songTitle').textContent = song?.title || 'Chọn một bản nhạc';
       $('#songArtist').textContent = song ? `${song.artist} · Nghe thử` : '';
       $('#miniArt').style.background = song?.artwork
@@ -124,9 +127,9 @@ export function initPlayer({ catalog, chartSongs, favorites, toggleFavorite }) {
       }
       updateTime();
     }
-    feedback.hidden = !playback.status;
+    feedback.hidden = !playback.status && !favoriteError;
     retry.hidden = playback.status !== 'error';
-    const statusText = { loading: 'Đang tải bản nghe thử…', error: 'Chưa phát được bản nghe thử.' }[playback.status] || '';
+    const statusText = { loading: 'Đang tải bản nghe thử…', error: 'Chưa phát được bản nghe thử.' }[playback.status] || favoriteError;
     if (message.textContent !== statusText) message.textContent = statusText;
     $('[data-shuffle]').setAttribute('aria-pressed', String(playback.shuffle));
     $('[data-repeat]').textContent = { all: 'Lặp: Tất cả', one: 'Lặp: Một bài', off: 'Lặp: Tắt' }[playback.repeat];
@@ -148,10 +151,15 @@ export function initPlayer({ catalog, chartSongs, favorites, toggleFavorite }) {
   play.onclick = playback.toggle;
   $('#prevBtn').onclick = () => playback.step(-1);
   $('#nextBtn').onclick = () => playback.step(1);
-  like.onclick = () => {
+  like.onclick = async () => {
     const song = playback.current();
-    if (song) toggleFavorite(song.id);
+    if (!song || savingFavorite) return;
+    savingFavorite = true;
+    favoriteError = '';
     render();
+    try { await toggleFavorite(song.id); }
+    catch (error) { favoriteError = error.message || 'Chưa lưu được bài hát. Hãy thử lại.'; }
+    finally { savingFavorite = false; render(); }
   };
   seek.oninput = () => { if (!seek.disabled) audio.currentTime = audio.duration * Number(seek.value) / 100; };
   $('#volume').oninput = (event) => { audio.volume = Number(event.target.value) / 100; };
@@ -162,5 +170,6 @@ export function initPlayer({ catalog, chartSongs, favorites, toggleFavorite }) {
   $('[data-repeat]').onclick = playback.cycleRepeat;
   render();
   updateTime();
+  playback.refreshFavorites = render;
   return playback;
 }

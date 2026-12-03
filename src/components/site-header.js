@@ -25,7 +25,6 @@ export function initSiteHeader() {
     </div>
     <dialog class="login-dialog" id="woopLogin" aria-labelledby="woopLoginTitle">
       <h2 id="woopLoginTitle">Đăng nhập</h2>
-      <p>Woop chưa hỗ trợ tài khoản. Bài yêu thích và danh sách phát của bạn được lưu trên trình duyệt này.</p>
       <form method="dialog"><button type="submit" autofocus>Đóng</button></form>
     </dialog>`;
 

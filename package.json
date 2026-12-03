@@ -5,12 +5,14 @@
   "description": "WOOP music discovery website",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13 <25"
   },
   "scripts": {
-    "dev": "node scripts/serve.mjs src",
+    "dev": "node server/start.mjs src",
+    "start": "node server/start.mjs dist",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs dist",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "test:accounts": "node scripts/test-accounts.mjs"
   }
 }

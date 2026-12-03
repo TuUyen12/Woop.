@@ -81,6 +81,14 @@ html { scroll-padding-top: calc(104px + env(safe-area-inset-top, 0px)); }
 .login-dialog h2 { margin: 0; }
 .login-dialog p { color: var(--muted); line-height: 1.55; }
 .login-dialog form { display: flex; justify-content: flex-end; }
+.login-dialog .account-form { display: grid; gap: 12px; margin: 14px 0; }
+.login-dialog [hidden] { display: none; }
+.account-form label { display: grid; gap: 6px; color: var(--ink); font-size: .9rem; }
+.account-form input { min-width: 0; width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--bg); }
+.account-modes, .account-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.login-dialog .account-submit, .login-dialog [aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.login-dialog button:disabled { opacity: .55; cursor: default; }
+.account-message:empty { margin: 0; }
 .collection-main { padding-top: calc(140px + env(safe-area-inset-top, 0px)); }
 @media (max-width: 880px) {
   html { scroll-padding-top: calc(136px + env(safe-area-inset-top, 0px)); }

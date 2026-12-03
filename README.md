@@ -6,20 +6,22 @@ A static music discovery website built with HTML, CSS, and native JavaScript mod
 
 ## Requirements
 
-Node.js 22 or newer and npm. No third-party packages are required.
+Node.js 22.13 or newer and npm. No third-party packages are required.
 
 ## Development
 
-Run `npm run dev` and open http://127.0.0.1:5173. Refresh the browser after editing source files. Set the `PORT` environment variable to use another port.
+Run `npm run dev` and open http://127.0.0.1:5173. Refresh the browser after editing source files. Set the `PORT` environment variable to use another port. This runs the account server with local SQLite by default. Its data is stored in the ignored `.woop/` directory.
 
 ## Commands
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Serve source files from `src/` locally. |
+| `npm run dev` | Serve `src/` and the account API locally. |
 | `npm run check` | Check syntax, local assets/imports, page anchors and all regression checks. |
+| `npm run test:accounts` | Test the real account API with a temporary SQLite database. |
 | `npm run build` | Recreate `dist/` from source. |
 | `npm run preview` | Serve the built website from `dist/` locally. |
+| `npm start` | Serve `dist/` and the account API. |
 
 ## Scroll motion
 
@@ -125,7 +127,27 @@ repository's `/Woop./` path.
 
 `dist/` is generated and excluded from version control. Build it from `src/` before deployment; commit source files and project tooling instead of generated output.
 
-Favorites are stored in browser local storage. Audio streams and fonts require access to their existing external providers.
+The GitHub Pages build runs without an account API. Guests keep favorites and playlists in browser storage. Audio streams and fonts require access to their existing external providers.
+
+### Accounts on Render and Turso
+
+The account server uses a username, a password of at least 12 characters, and
+an HTTP-only session cookie. Favorites, personal playlists, and Spotify save/like
+references sync with the account. Listening history stays in the browser under
+the active account. The account panel can copy an existing guest library into the
+account without deleting the guest copy.
+
+1. Create a **separate** Turso database for Woop in your Free organization. Copy
+   its database URL and create a database-scoped token with write access.
+2. Create a **separate** Render Web Service on the **Free** plan from this repository,
+   or use `render.yaml`. The build command is `npm run build`, the start command
+   is `npm start`, and the health check uses `/api/health`.
+3. In the Render service's Environment settings, set `TURSO_DATABASE_URL` and
+   `TURSO_AUTH_TOKEN`. The server creates its own `woop_` tables on startup.
+   Render supplies the public origin. Set `WOOP_ORIGIN` only if the canonical
+   HTTPS URL is different. Keep tokens out of Git and client-side files.
+4. Use the Render URL to register or sign in. GitHub Pages remains the static
+   guest version. Render's free service may take time to wake after inactivity.
 
 ### Vercel
 
@@ -307,7 +329,7 @@ Saving or liking a Spotify playlist stores a reference in WOOP, without editing 
 Both documents mount the same header from `src/components/site-header.js`.
 The links lead to Trang chủ, Thịnh hành, Khám phá, Album and Thư viện.
 The Tìm kiếm button follows Thư viện and opens the search dialog. Đăng nhập
-explains the current browser-only library while account support is unavailable.
+opens the account panel, with registration and sign-in on the account server.
 The fixed header hides after scrolling down, reappears when scrolling up or
 moving a mouse to the top 28 pixels, and stays visible during hover or keyboard
 interaction. Small scroll reversals are ignored; reduced motion removes the
