@@ -13,15 +13,25 @@
   <link rel="stylesheet" href="./styles/base.css">
   <link rel="stylesheet" href="./pages/home/home.css">
   <link rel="stylesheet" href="./styles/themes.css">
+  <link rel="stylesheet" href="./pages/home/trending.css">
+  <link rel="stylesheet" href="./pages/home/charts.css">
+  <link rel="stylesheet" href="./pages/home/random-discovery.css">
+  <link rel="stylesheet" href="./pages/home/playlists.css">
+  <link rel="stylesheet" href="./pages/home/scroll-motion.css">
   <link rel="stylesheet" href="./pages/home/albums.css">
-  <link rel="stylesheet" href="./pages/albums/albums-page.css">
+  <link rel="stylesheet" href="./pages/home/hero-visual.css">
   <link rel="stylesheet" href="./styles/typography.css">
+  <link rel="stylesheet" href="./pages/home/welcome-intro.css">
   <link rel="stylesheet" href="./styles/search.css">
-<link rel="stylesheet" href="./styles/mobile.css">
-<link rel="stylesheet" href="./styles/site-header.css">
+  <link rel="stylesheet" href="./styles/mobile.css">
+  <link rel="stylesheet" href="./pages/albums/albums-page.css">
+  <link rel="stylesheet" href="./styles/site-header.css">
+  <link rel="stylesheet" href="./styles/player.css">
 </head>
 <body class="collection-page">
+<div class="site-shell">
   <header class="topbar" data-site-header></header>
+  <div data-page="albums">
   <main class="collection-main">
     <div class="collection-intro"><span class="kicker">WOOP / THE ALBUM COLLECTION</span><h1>Mỗi album.<br><em>Một thế giới.</em></h1><p>Những chiếc đĩa đáng để bạn dừng lại. Chọn một album, mở hộp và để âm nhạc kể câu chuyện của mình.</p></div>
     <div class="collection-toolbar">
@@ -61,13 +71,9 @@
     </section>
   </dialog>
 
-  <footer class="player">
-    <div class="now-playing"><div id="miniArt" class="mini-art"></div><div class="song-meta"><strong id="songTitle">Chọn một album để nghe</strong><span id="songArtist">WOOP Collection</span></div><button id="likeBtn" class="like-btn" aria-label="Yêu thích bài hát" aria-pressed="false">♡</button></div>
-    <div class="play-center"><div class="transport"><button id="prevBtn" aria-label="Bài trước">⏮</button><button id="playBtn" class="play-main" aria-label="Phát">▶</button><button id="nextBtn" aria-label="Bài tiếp">⏭</button></div><div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Tua bài hát"><span id="duration">0:00</span></div></div>
-    <div class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg><input id="volume" type="range" min="0" max="100" value="70" aria-label="Âm lượng"></div>
-    <audio id="audio" preload="none"></audio>
-  </footer>
-  <p class="collection-player-status" role="status" aria-live="polite"></p>
-  <script type="module" src="./pages/albums/albums-page.js"></script>
+</div>
+<footer class="player" aria-label="Trình phát Woop"></footer>
+</div>
+<script type="module" src="./main.js"></script>
 </body>
 </html>

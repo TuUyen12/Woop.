@@ -2,7 +2,7 @@
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const revealSelector = [
   '.discovery-deck', '.discovery-copy', '.trending-heading', '.trending-stage',
-  '.section-head', '.charts-toolbar', '.charts-list > li', '.cards > .card',
+  '.section-head', '.charts-period-caption', '.charts-list > li', '.cards > .card',
   '.playlists-heading', '.playlist-grid > .playlist-card', '.library-section > div'
 ].join(',');
 
@@ -59,7 +59,7 @@ export function initScrollMotion() {
   }
 
   function schedule() {
-    if (!frame && !preference.matches && !document.hidden) frame = requestAnimationFrame(render);
+    if (!frame && main.isConnected && !preference.matches && !document.hidden) frame = requestAnimationFrame(render);
   }
 
   function invalidate() {
@@ -131,6 +131,10 @@ export function initScrollMotion() {
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', invalidate, { passive: true });
   window.addEventListener('pageshow', invalidate);
+  window.addEventListener('woop:navigate', () => {
+    lastY = window.scrollY;
+    invalidate();
+  });
   // Keyboard focus must never land on a visually hidden control.
   main.addEventListener('focusin', (event) => {
     const target = event.target.closest('.paper-reveal');

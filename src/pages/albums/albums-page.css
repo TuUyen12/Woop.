@@ -29,8 +29,6 @@
 .collection-empty h2 { font: 500 2rem 'Playfair Display', serif; }
 .collection-empty p, .collection-footnote { color: var(--muted); font-size: .875rem; line-height: 1.7; }
 .collection-footnote { max-width: 620px; margin: 50px 0 0; }
-.collection-player-status { position: fixed; bottom: 110px; left: 5%; right: 5%; z-index: 25; margin: 0; color: var(--ink); background: var(--paper); border-radius: 10px; font-size: .875rem; text-align: center; }
-.collection-player-status:not(:empty) { padding: 14px; border: 1px solid var(--line); }
 .has-album-detail { overflow: hidden; }
 .album-detail-view { width: min(1080px, calc(100% - 32px)); max-height: 90dvh; padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
 .album-detail-view::backdrop { background: #100d19bb; backdrop-filter: blur(8px); }
@@ -66,7 +64,6 @@
   .album-detail-view #albums { padding: 12px; }
   .album-detail-view .album-shelf:not(.is-open) { --case-size: 57vw; }
   .album-detail-view .album-shelf .album-stage { height: 330px; }
-  .collection-player-status { bottom: 96px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .collection-cover, .collection-cover-label { transition: none; }

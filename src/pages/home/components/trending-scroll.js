@@ -33,6 +33,7 @@ export function initTrendingScroll({ section, count, onProgress, onScrollActivit
 
   function update() {
     frame = 0;
+    if (section.isConnected === false) return;
     const measured = measuring;
     if (measured) measure();
     let y = window.scrollY;
@@ -73,12 +74,18 @@ export function initTrendingScroll({ section, count, onProgress, onScrollActivit
   function invalidate() { measuring = true; schedule(); }
 
   window.addEventListener('scroll', () => {
+    if (section.isConnected === false) return;
     // Cancel the idle animation before its next frame can race a wheel/touch scroll.
     if (window.scrollY !== lastY) onScrollActivity(navigating);
     schedule();
   }, { passive: true });
   window.addEventListener('resize', invalidate, { passive: true });
   window.addEventListener('pageshow', invalidate);
+  window.addEventListener('woop:navigate', () => {
+    lastY = window.scrollY;
+    autoplayPosition = null;
+    invalidate();
+  });
   document.addEventListener('click', (event) => {
     if (event.target.closest?.('a[href^="#"], .back-to-top')) {
       navigating = true;

@@ -58,10 +58,15 @@ The homepage shows four featured albums. Its **Xem thêm** button opens
 viewer and preview playback. The album page shares stored favorites with the
 homepage. Refresh the collection with `node scripts/update-albums.mjs`.
 
-Opening **Xem thêm** records Home's scroll position on its history entry.
-Using the browser's Back button restores that position after fonts and the
-page layout settles, including Back/Forward cache visits. Ctrl/Cmd-clicks
-keep their normal new-tab behavior.
+Opening **Xem thêm** swaps the page content in the current tab while retaining
+the same audio element and playback queue. Both URLs can also be opened directly.
+Back and Forward restore the previous scroll position in the current tab, and
+Ctrl/Cmd-clicks keep their normal new-tab behavior.
+
+Use **Hàng đợi phát** in the player to see upcoming previews, change their
+order, remove tracks, or set shuffle and repeat. Search results can queue a song
+next or at the end. Album track lists also let you add to the queue. If a
+preview fails, the player offers a retry and links to the full track on Apple Music.
 
 The homepage shelf automatically advances every five seconds in an infinite
 loop, with neighbouring artwork copies keeping the last-to-first slide smooth.
@@ -238,7 +243,10 @@ Light mode uses `src/styles/themes.css`. The audio dock stays hidden until liste
 
 ## Home page organization
 
-`src/index.html` is the static document served at `/`. `src/main.js` initializes the shared header and the Home page. Home-specific styles and orchestration live in `src/pages/home/`. Its components render discovery cards, the favorites library, and search results, receiving the shared catalog and playback callback explicitly. Playback state stays inside `initHome()` rather than module globals. Shared data, utilities, and theme behavior live outside the page.
+`src/index.html` is the static document served at `/`. Both HTML pages use
+`src/main.js` to initialize the header, search and shared player. The navigation
+module swaps the page content while the player stays mounted. Home-specific
+styles and orchestration live in `src/pages/home/`.
 
 ## Trending artwork and playback
 
@@ -254,7 +262,7 @@ The section shows its source and snapshot date; it does not claim to update auto
 
 ## Daily listening curves
 
-The ranking list defaults to the last 7 calendar days in Asia/Ho_Chi_Minh; Month shows 30 days. Each sparkline is independently scaled and displays only a smooth line, with missing dates left as gaps. Source chart ranks are independent of the selected listening-history period.
+The ranking list displays a rolling 30-day listening window in Asia/Ho_Chi_Minh. Each sparkline is independently scaled and displays only a smooth line, with missing dates left as gaps. Source chart ranks are independent of the listening history.
 
 Real observations load from `src/data/listening-history.json`. Its `tracks` array contains genuine daily Spotify Vietnam chart stream observations from public Kworb history pages, with per-track source URLs and Spotify IDs. Each entry has `songId` matching the catalog and `daily` entries with an ISO `date` and nonnegative numeric `listens`. Optional root fields `source` and `updatedAt` record provenance. No historical counts are synthesized from chart ranks.
 
@@ -264,7 +272,7 @@ The snapshot contains 31 reported daily observations per song, through 28 Novemb
 
 Run `pwsh -File scripts/update-listening-history.ps1` to refresh the saved snapshot, then `npm run build`. This is an explicit manual refresh; browser visits do not scrape either service.
 
-The compact listening charts use a green line and pill period controls inspired by Spotify for Artists. Hovering a date position shows the actual daily stream count (or a missing-data message); keyboard focus shows the latest reported observation. The line remains unfilled with no axes or bars. Reference: https://support.spotify.com/id-en/artists/article/understanding-your-listener-and-follower-stats/
+The compact listening charts use a green line inspired by Spotify for Artists. Hovering a date position shows the actual daily stream count (or a missing-data message); keyboard focus shows the latest reported observation. The line remains unfilled with no axes or bars. Reference: https://support.spotify.com/id-en/artists/article/understanding-your-listener-and-follower-stats/
 
 ## Random discovery deck
 

@@ -178,9 +178,9 @@ export function initHeroVisual({ audio, toggle, playTrack, initialSongs = [], vi
     document.fonts?.ready.then(measureLayout);
   }
 
-  const running = () => song && !browsingOnly && !audio.paused && !audio.ended && !audio.error && !document.hidden && visible;
+  const running = () => song && !browsingOnly && !audio.paused && !audio.ended && !audio.error && !document.hidden && visible && hero.isConnected !== false;
   const moving = () => running() && !motion.matches;
-  const artworkMoving = () => song && (browsingOnly || running()) && !document.hidden && visible && !motion.matches;
+  const artworkMoving = () => song && (browsingOnly || running()) && !document.hidden && visible && !motion.matches && hero.isConnected !== false;
 
   function stopTimers() {
     clearInterval(slideshow);

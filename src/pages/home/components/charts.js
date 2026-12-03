@@ -4,10 +4,9 @@ import { sparklinePath } from '../../../utils/sparkline.js';
 export function initCharts({ songs, playSong }) {
   const section = document.querySelector('#charts');
   const list = section.querySelector('.charts-list');
-  const periodButtons = [...section.querySelectorAll('[data-chart-period]')];
   const caption = section.querySelector('.charts-period-caption');
   const note = section.querySelector('.charts-data-note');
-  let days = 7;
+  const days = 30;
   let history = { tracks: new Map() };
   const rows = [];
   const ranked = songs.map((song, index) => ({ song, index }))
@@ -51,11 +50,6 @@ export function initCharts({ songs, playSong }) {
     const dates = periodDates(days);
     const format = (date) => date.slice(8, 10) + '/' + date.slice(5, 7);
     caption.textContent = days + ' ngày qua · ' + format(dates[0]) + ' – ' + format(dates[dates.length - 1]);
-    periodButtons.forEach((button) => {
-      const selected = Number(button.dataset.chartPeriod) === days;
-      button.classList.toggle('selected', selected);
-      button.setAttribute('aria-pressed', String(selected));
-    });
     let rendered = 0;
     for (const { song, container } of rows) {
       const points = historyPoints(history.tracks.get(song.id), dates);
@@ -123,13 +117,9 @@ export function initCharts({ songs, playSong }) {
     if (updated) note.append(' · Dữ liệu đến ' + updated + (history.timeZone ? ' (' + history.timeZone + ')' : ''));
     note.append(rendered
       ? '. Ngày chưa có số liệu được để trống.'
-      : '. Chưa có số liệu trong khoảng thời gian đã chọn.');
+      : '. Chưa có số liệu trong 30 ngày qua.');
   }
 
-  periodButtons.forEach((button) => button.addEventListener('click', () => {
-    days = Number(button.dataset.chartPeriod);
-    renderHistory();
-  }));
   renderHistory();
   loadListeningHistory().then((data) => { history = data; renderHistory(); }).catch(() => {
     note.textContent = 'Chưa tải được dữ liệu lượt nghe. Vui lòng thử lại sau.';

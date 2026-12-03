@@ -11,7 +11,9 @@
 <link rel="stylesheet" href="./pages/home/welcome-intro.css">
 <link rel="stylesheet" href="./styles/search.css">
 <link rel="stylesheet" href="./styles/mobile.css">
+<link rel="stylesheet" href="./pages/albums/albums-page.css">
 <link rel="stylesheet" href="./styles/site-header.css">
+<link rel="stylesheet" href="./styles/player.css">
 <script type="module" src="./pages/home/components/welcome-intro.js"></script>
 </head>
 
@@ -70,6 +72,7 @@
 <div class="site-shell">
 <header class="topbar" data-site-header></header>
 
+<div data-page="home">
 <main id="home">
 
 <section class="hero has-track is-browsing" id="hero" aria-label="Khám phá bài hát">
@@ -140,13 +143,7 @@
     <div><span class="kicker">APPLE MUSIC · VIỆT NAM</span><h2 id="chartsTitle">Bảng <em>xếp hạng.</em></h2></div>
     <p>Thứ hạng Apple Music · 30/11/2026. Đường cong lượt nghe Spotify tại Việt Nam.</p>
   </div>
-  <div class="charts-toolbar">
-    <p class="charts-period-caption"></p>
-    <div class="charts-period" role="group" aria-label="Khoảng thời gian lượt nghe">
-      <button type="button" data-chart-period="7" class="selected" aria-pressed="true">Tuần</button>
-      <button type="button" data-chart-period="30" aria-pressed="false">Tháng</button>
-    </div>
-  </div>
+  <p class="charts-period-caption">Lượt nghe trong 30 ngày qua</p>
   <ol class="charts-list" aria-label="Bài hát theo thứ hạng"></ol>
   <p class="charts-data-note" role="status" aria-live="polite"></p>
 </section>
@@ -219,10 +216,9 @@
 
 <button type="button" class="back-to-top" aria-label="Lên đầu trang" title="Lên đầu trang" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
 
-<footer class="player">
-<div class="now-playing"><div id="miniArt" class="mini-art"></div><div class="song-meta"><strong id="songTitle">Chọn một bản nhạc</strong><span id="songArtist">WOOP Radio</span></div><button id="likeBtn" class="like-btn" aria-label="Yêu thích bài hát">♡</button></div><div class="play-center"><div class="transport"><button id="prevBtn" aria-label="Bài trước">⏮</button><button id="playBtn" class="play-main" aria-label="Phát">▶</button><button id="nextBtn" aria-label="Bài tiếp">⏭</button></div><div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Tua bài hát"><span id="duration">0:00</span></div></div><div class="volume"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg><input id="volume" type="range" min="0" max="100" value="70" aria-label="Âm lượng"></div><audio id="audio" preload="none"></audio>
-</footer>
-</div><script type="module" src="./main.js"></script>
+</div>
+<footer class="player" aria-label="Trình phát Woop"></footer>
+</div>
+<script type="module" src="./main.js"></script>
 </body>
-
 </html>

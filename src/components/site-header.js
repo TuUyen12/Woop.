@@ -21,7 +21,8 @@ export function initSiteHeader() {
     <button class="login-button" type="button">Login</button>`;
 
   function updateNavigation() {
-    const active = home ? null : location.hash === '#trending' ? 'new' : location.hash === '' || location.hash === '#home' ? 'home' : null;
+    const onCollection = document.body.classList.contains('collection-page');
+    const active = onCollection ? null : location.hash === '#trending' ? 'new' : location.hash === '' || location.hash === '#home' ? 'home' : null;
     for (const link of header.querySelectorAll('[data-nav]')) {
       if (link.dataset.nav === active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -29,6 +30,17 @@ export function initSiteHeader() {
   }
   updateNavigation();
   window.addEventListener('hashchange', updateNavigation);
+  window.addEventListener('woop:navigate', () => {
+    const prefix = document.body.classList.contains('collection-page') ? './index.html' : '';
+    header.querySelector('.logo').href = `${prefix}#home`;
+    for (const link of header.querySelectorAll('[data-nav]')) {
+      link.href = `${prefix}#${link.dataset.nav === 'new' ? 'trending' : 'home'}`;
+    }
+    updateNavigation();
+    lastY = Math.max(0, window.scrollY);
+    distance = 0;
+    show();
+  });
 
   let lastY = Math.max(0, window.scrollY);
   let direction = 0;

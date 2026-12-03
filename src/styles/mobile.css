@@ -34,7 +34,6 @@
     grid-template-rows: 44px 44px;
     gap: 4px;
   }
-  .collection-page > .player:not(.is-active) { display: none; }
   .player .now-playing { gap: 10px; }
   .player .mini-art { width: 40px; height: 40px; }
   .player .song-meta { flex: 1; }
@@ -60,7 +59,7 @@
   .search-result strong { font-size: 1rem; }
   .search-result span { font-size: .875rem; }
 
-  .chip, .card-play, .playlist-primary, .playlist-button, .album-more, .album-nav, .album-actions button, .album-booklet button, .collection-card-bottom button, .album-detail-top button, .charts-period button { min-height: 44px; }
+  .chip, .card-play, .playlist-primary, .playlist-button, .album-more, .album-nav, .album-actions button, .album-booklet button, .collection-card-bottom button, .album-detail-top button { min-height: 44px; }
   .card-play { width: 44px; height: 44px; }
   .charts-song strong { white-space: normal; line-height: 1.35; }
   .charts-row { min-height: 80px; }
@@ -77,7 +76,6 @@
   .playlist-detail-header { grid-template-columns: 72px minmax(0, 1fr); }
   .playlist-detail-description, .playlist-detail-byline { overflow-wrap: anywhere; }
   .collection-toolbar select { font-size: 1rem; }
-  .collection-player-status { bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
 }
 
 @media (max-width: 620px) and (max-height: 700px) {

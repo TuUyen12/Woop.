@@ -6,7 +6,7 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[character]);
 
-export function initAlbums({ playPlaylist, audio, collection = featuredAlbums, autoplay = true }) {
+export function initAlbums({ playPlaylist, audio, enqueue, toggle, collection = featuredAlbums, autoplay = true }) {
   const albums = collection;
   const section = document.querySelector('#albums');
   if (!section || !albums.length) return;
@@ -92,7 +92,12 @@ export function initAlbums({ playPlaylist, audio, collection = featuredAlbums, a
     machine.hidden = !listening;
     $('.album-machine-disc img').src = album.artwork;
     section.querySelectorAll('[data-pick-album]').forEach((button, index) => button.setAttribute('aria-pressed', String(index === selected)));
-    $('.album-tracks').innerHTML = album.tracks.map((track) => `<li><button type="button" data-album-track="${escapeHtml(track.id)}" ${track.src ? '' : 'disabled'}><span class="album-track-number">${String(track.number).padStart(2, '0')}</span><span class="album-track-name">${escapeHtml(track.title)}${track.src ? '' : '<small>Chưa có bản nghe thử</small>'}</span><span class="album-track-time">${formatTime(track.duration)}</span><span class="album-track-icon" aria-hidden="true">▶</span></button></li>`).join('');
+    $('.album-tracks').innerHTML = album.tracks.map((track) => {
+      const id = escapeHtml(track.id);
+      const title = escapeHtml(track.title);
+      const queueButton = enqueue && track.src ? `<button type="button" class="album-track-queue" data-album-enqueue="${id}" aria-label="Thêm ${title} vào hàng đợi" title="Thêm vào hàng đợi">＋</button>` : '';
+      return `<li><button type="button" data-album-track="${id}" ${track.src ? '' : 'disabled'}><span class="album-track-number">${String(track.number).padStart(2, '0')}</span><span class="album-track-name">${title}${track.src ? '' : '<small>Chưa có bản nghe thử</small>'}</span><span class="album-track-time">${formatTime(track.duration)}</span><span class="album-track-icon" aria-hidden="true">▶</span></button>${queueButton}</li>`;
+    }).join('');
     syncPlayback();
     autoplayController?.refresh();
   }
@@ -218,6 +223,11 @@ export function initAlbums({ playPlaylist, audio, collection = featuredAlbums, a
   $('[data-album-toggle]').onclick = async () => {
     const current = activeAlbum().tracks.find((track) => track.src && audio.src === track.src);
     if (!current) { stepTrack(1); return; }
+    if (toggle) {
+      try { await toggle(); }
+      catch { $('.album-status').textContent = 'Chưa phát được bản nghe thử. Hãy thử lại.'; }
+      return;
+    }
     if (!audio.paused) audio.pause();
     else {
       try { await audio.play(); }
@@ -243,6 +253,12 @@ export function initAlbums({ playPlaylist, audio, collection = featuredAlbums, a
     if (button) choose(Number(button.dataset.pickAlbum));
   });
   $('.album-tracks').addEventListener('click', (event) => {
+    const queueButton = event.target.closest('[data-album-enqueue]');
+    if (queueButton && enqueue) {
+      const track = activeAlbum().tracks.find((item) => item.id === queueButton.dataset.albumEnqueue);
+      if (track && enqueue(track.id)) $('.album-status').textContent = `Đã thêm ${track.title} vào cuối hàng đợi.`;
+      return;
+    }
     const button = event.target.closest('[data-album-track]');
     if (button && !button.disabled) playTrack(button.dataset.albumTrack);
   });
