@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./pages/albums/albums-page.css">
 <link rel="stylesheet" href="./styles/site-header.css">
 <link rel="stylesheet" href="./styles/player.css">
+<link rel="stylesheet" href="./pages/home/library.css">
 <script type="module" src="./pages/home/components/welcome-intro.js"></script>
 </head>
 
@@ -208,8 +209,22 @@
   </dialog>
 </section>
 
-<section class="library-section" id="library">
-<div><span class="kicker">GÓC NHẠC CỦA BẠN</span><h2>Thư viện <em>yêu thích.</em></h2><p>Nhấn trái tim ở mỗi bản nhạc để lưu vào đây. Lựa chọn của bạn được giữ trên thiết bị này.</p></div><div id="favorites" class="favorites"><span>Chưa có bài hát yêu thích nào.</span></div>
+<section class="library-section" id="library" aria-labelledby="libraryTitle">
+  <div class="library-heading">
+    <h2 id="libraryTitle">Thư viện <em>của bạn.</em></h2>
+    <a href="#playlists">Mở danh sách phát <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="library-group">
+    <div class="library-heading">
+      <h3 id="recentTitle" tabindex="-1">Nghe gần đây</h3>
+      <button type="button" data-clear-listening hidden>Xóa lịch sử nghe</button>
+    </div>
+    <div id="recentSongs" class="library-items"></div>
+    <p id="recentStatus" role="status"></p>
+  </div>
+  <div class="library-group" data-recent-albums hidden><h3>Album đã mở</h3><div class="library-items"></div></div>
+  <div class="library-group" data-recent-playlists hidden><h3>Playlist đã mở</h3><div class="library-items"></div></div>
+  <div class="library-group"><h3>Bài hát yêu thích</h3><div id="favorites" class="library-items"></div></div>
 </section>
 
 </main>

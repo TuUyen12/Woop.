@@ -138,7 +138,7 @@ packages are required. The public Vercel URL is assigned after deployment.
 
 ### Phone layout
 
-Phones use a compact glass header with the logo and Login above the centered navigation and search field. Trending
+Phones use a compact glass header with the logo and search above the navigation links. Trending
 and album galleries keep their swipe and button controls without pinning the
 page or adding extra vertical scrolling; desktop scroll galleries remain active.
 The phone player shows the track name, previous/play/next controls, and a seek
@@ -208,7 +208,7 @@ An optional `images` array on a visual entry supplies additional song photos;
 these crossfade every six seconds and repeat while playing. Video and slideshow
 behavior live in `src/pages/home/components/hero-visual.js`, with separate
 responsive styles in `hero-visual.css`.
-The shared header uses glass with blur and theme-aware text; Home, New and the search field sit in the center, with Login on the right. The hero fills the viewport. Both artwork and YouTube video
+The shared header uses glass with blur and theme-aware text. The hero fills the viewport. Both artwork and YouTube video
 cover that entire area in their original aspect ratios, cropping their edges as
 needed, with the header and song details overlaid. A subtle gradient keeps text
 readable over either type of background. Song title, artist, album position and
@@ -292,23 +292,21 @@ Saving or liking a Spotify playlist stores a reference in WOOP, without editing 
 
 ## Shared navigation and cleanup
 
-Both documents mount the same header from `src/components/site-header.js`,
-with **WOOP.** on the left, **Home**, **New** and a search field centered, and
-**Login** on the right. Home links to the homepage;
-New links to its existing Trending section (the saved chart snapshot).
+Both documents mount the same header from `src/components/site-header.js`.
+The links lead to Trang chủ, Thịnh hành, Khám phá, Album and Thư viện.
 The fixed header hides after scrolling down, reappears when scrolling up or
 moving a mouse to the top 28 pixels, and stays visible during hover or keyboard
 interaction. Small scroll reversals are ignored; reduced motion removes the
 slide transition. Styles live in `src/styles/site-header.css`.
 
-`src/components/search.js` provides the same native search dialog on both pages,
-including all chart and album previews, Vietnamese accent-insensitive matching,
-keyboard focus handling and phone keyboard viewport sizing. Submit the header
-field with Enter or its magnifier to open matching results; the query stays in
-sync when edited in the dialog. Selecting a result
-plays it in the current page's player with the corresponding chart or album queue.
+The shared search dialog groups results into songs, artists, albums and playlists.
+Vietnamese queries match with or without accents. Song results can play a preview
+or add it to the queue. Album and playlist results open their details directly.
+Recent queries appear when the search field is empty.
 
-Login is currently a UI button; this static project has no authentication service.
+Thư viện shows recently played songs, opened albums and playlists, and favorite
+tracks. Recent activity is kept in browser storage and can be cleared from the
+library. A song is recorded when playback starts successfully.
 
 `npm run check` runs all `scripts/check-*.mjs` checks after syntax validation.
 The asset check traverses both HTML entry points, local module imports, CSS

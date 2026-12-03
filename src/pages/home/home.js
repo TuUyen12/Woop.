@@ -5,14 +5,15 @@ import { initCharts } from './components/charts.js';
 import { initAlbums } from './components/albums.js';
 import { initTrending } from './components/trending.js';
 import { songs } from '../../data/songs.js';
+import { albumCollection } from '../../data/albums.js';
 import { createDiscovery } from './components/discovery.js';
 import { createLibrary } from './components/library.js';
 
-export function initHome({ playback, favorites }) {
+export function initHome({ playback, favorites, activity, playlists, onOpenAlbum }) {
   const { audio, catalog, chartSongs, enqueue, playPlaylist, toggle } = playback;
   const playSong = (index) => playback.playSong(songs[index]?.id);
   const renderCards = createDiscovery({ songs, playSong });
-  const renderFavorites = createLibrary({ songs: catalog, playSong: (index) => playback.playSong(catalog[index]?.id), favorites });
+  const renderFavorites = createLibrary({ songs: catalog, albums: albumCollection, playSong: playback.playSong, favorites, activity, playlists });
   const hero = document.querySelector('#hero');
   const heroVisual = initHeroVisual({
     audio, toggle, initialSongs: chartSongs,
@@ -36,8 +37,8 @@ export function initHome({ playback, favorites }) {
   window.addEventListener('woop:navigate', syncHero);
   syncHero();
 
-  initPlaylists({ songs: catalog, playPlaylist, audio });
-  initAlbums({ playPlaylist, audio, enqueue, toggle });
+  initPlaylists({ songs: catalog, playPlaylist, audio, store: playlists, activity });
+  initAlbums({ playPlaylist, audio, enqueue, toggle, onOpenAlbum });
   initTrending({ songs, playSong, audio });
   initCharts({ songs, playSong });
   initRandomDiscovery({ songs, playSong });

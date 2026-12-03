@@ -1,9 +1,5 @@
 .collection-page { min-height: 100svh; display: flex; flex-direction: column; }
-.collection-main { flex: 1; padding: 70px 5% 90px; }
-.collection-intro { position: relative; margin-bottom: 60px; }
-.collection-intro h1 { margin: 24px 0; font: 500 clamp(3.5rem, 7.5vw, 7rem)/1.05 'Playfair Display', serif; letter-spacing: -.055em; }
-.collection-intro h1 em { color: var(--accent); font-weight: 500; }
-.collection-intro > p { max-width: 410px; color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
+.collection-main { flex: 1; padding: 0 5% 90px; }
 .collection-toolbar { display: flex; align-items: end; gap: 20px; padding: 24px 0; border-block: 1px solid var(--line); }
 .collection-toolbar label { display: grid; gap: 10px; min-width: 170px; font-size: .875rem; }
 .collection-toolbar .collection-search { flex: 1; }
@@ -20,36 +16,30 @@
 .collection-cover-label { position: absolute; right: 12px; bottom: 12px; padding: 8px 14px; border-radius: 999px; background: var(--bg); color: var(--ink); font-size: .875rem; opacity: 0; transition: opacity 180ms ease; }
 .collection-card-open:hover .collection-cover-label, .collection-card-open:focus-visible .collection-cover-label { opacity: 1; }
 .collection-card-year { display: block; margin-top: 22px; font-size: .875rem; color: var(--muted); }
-.collection-card h2 { margin: 10px 0; font: 500 clamp(1.5rem, 2.2vw, 2.25rem)/1.2 'Playfair Display', serif; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.collection-card h2 { margin: 10px 0; font-size: clamp(1.5rem, 2.2vw, 2.25rem); line-height: 1.2; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .collection-card-artist { margin: 0; font-size: 1rem; line-height: 1.6; }
 .collection-card-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
 .collection-card-bottom button, .collection-empty button, .album-detail-top button { min-height: 42px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: .875rem; }
 .collection-card-bottom button:hover, .collection-empty button:hover { background: var(--ink); color: var(--bg); }
 .collection-empty { grid-column: 1 / -1; padding: 55px 20px; text-align: center; border: 1px dashed var(--line); border-radius: 16px; }
-.collection-empty h2 { font: 500 2rem 'Playfair Display', serif; }
+.collection-empty h2 { font-size: 2rem; }
 .collection-empty p, .collection-footnote { color: var(--muted); font-size: .875rem; line-height: 1.7; }
 .collection-footnote { max-width: 620px; margin: 50px 0 0; }
 .has-album-detail { overflow: hidden; }
 .album-detail-view { width: min(1080px, calc(100% - 32px)); max-height: 90dvh; padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
 .album-detail-view::backdrop { background: #100d19bb; backdrop-filter: blur(8px); }
 .album-detail-top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--paper); }
-.album-detail-top h2 { margin: 0; font-size: 1rem; font-weight: 500; }
+.album-detail-top h2 { margin: 0; font-size: 1rem; }
 .album-detail-top button { flex: none; }
 .album-detail-view #albums { padding: 24px; }
 .album-detail-view .album-shelf:not(.is-open) { --case-size: clamp(220px, 27vw, 340px); }
 .album-detail-view .album-shelf .album-stage { height: clamp(340px, 40vh, 400px); }
 .album-detail-view .album-picker { display: none; }
 .album-detail-view .album-status { margin-bottom: 0; }
-@media (min-width: 1000px) {
-  .collection-intro > p { position: absolute; right: 0; bottom: 0; width: 33%; }
-}
 @media (max-width: 1000px) {
   .collection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 22px; }
 }
 @media (max-width: 700px) {
-  .collection-main { padding-top: 45px; }
-  .collection-intro { margin-bottom: 36px; }
-  .collection-intro h1 { font-size: clamp(3rem, 10vw, 4.5rem); }
   .collection-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
   .collection-toolbar label { min-width: 0; }
   .collection-toolbar .collection-search { grid-column: 1 / -1; }

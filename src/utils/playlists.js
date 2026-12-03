@@ -5,6 +5,7 @@ export function createPlaylistStore(songs, catalog) {
   const publicItems = catalog.filter((item) => item.visibility === 'public' && /^[a-zA-Z0-9]{22}$/.test(item.id))
     .map((item) => ({ ...item, key: 'spotify:' + item.id }));
   const allowed = new Set(publicItems.map((item) => item.id));
+  const subscribers = new Set();
   let state = { own: [], saved: [], liked: [] };
   try {
     const value = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -21,6 +22,7 @@ export function createPlaylistStore(songs, catalog) {
   } catch { /* A private session still supports playlists in memory. */ }
 
   function persist() {
+    subscribers.forEach((listener) => listener());
     try { localStorage.setItem(KEY, JSON.stringify({ version: 1, ...state })); return true; }
     catch { return false; }
   }
@@ -28,6 +30,7 @@ export function createPlaylistStore(songs, catalog) {
   return {
     publicItems,
     find,
+    subscribe: (listener) => subscribers.add(listener),
     isSaved: (id) => state.saved.includes(id),
     isLiked: (key) => state.liked.includes(key),
     library: () => [...state.own, ...publicItems.filter((item) => state.saved.includes(item.id) || state.liked.includes(item.key))],

@@ -3,38 +3,42 @@ export function initSiteHeader() {
   const header = document.querySelector('[data-site-header]');
   if (!header || header.dataset.ready) return;
   header.dataset.ready = 'true';
-  const home = document.body.classList.contains('collection-page') ? './index.html' : '';
+  const home = document.body.classList.contains('collection-page') || location.search ? './index.html' : '';
   header.innerHTML = `
     <div class="header-brand">
       <a class="logo" href="${home}#home" aria-label="WOOP trang chủ">WOOP<span>.</span></a>
     </div>
     <nav class="main-nav" aria-label="Điều hướng chính">
-      <a href="${home}#home" data-nav="home">Home</a>
-      <a href="${home}#trending" data-nav="new">New</a>
-      <form id="headerSearchForm" class="header-search" role="search" aria-label="Tìm bài hát">
-        <input id="headerSearchInput" type="search" placeholder="Search…" aria-label="Tên bài hát hoặc nghệ sĩ" autocomplete="off" enterkeyhint="search">
-        <button id="searchBtn" type="submit" aria-label="Tìm kiếm" aria-haspopup="dialog" aria-controls="searchOverlay">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.1"/><path d="m16.1 16.1 5 5"/></svg>
-        </button>
-      </form>
+      <a href="${home}#home" data-nav="home">Trang chủ</a>
+      <a href="${home}#trending" data-nav="trending">Thịnh hành</a>
+      <a href="${home}#discover" data-nav="discover">Khám phá</a>
+      <a href="./albums.html" data-nav="albums">Album</a>
+      <a href="${home}#library" data-nav="library">Thư viện</a>
     </nav>
-    <button class="login-button" type="button">Login</button>`;
+    <form id="headerSearchForm" class="header-search" role="search" aria-label="Tìm nhạc">
+      <input id="headerSearchInput" type="search" placeholder="Tìm nhạc…" aria-label="Bài hát, nghệ sĩ, album hoặc playlist" autocomplete="off" enterkeyhint="search">
+      <button id="searchBtn" type="submit" aria-label="Tìm kiếm" aria-haspopup="dialog" aria-controls="searchOverlay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.1"/><path d="m16.1 16.1 5 5"/></svg>
+      </button>
+    </form>`;
 
   function updateNavigation() {
     const onCollection = document.body.classList.contains('collection-page');
-    const active = onCollection ? null : location.hash === '#trending' ? 'new' : location.hash === '' || location.hash === '#home' ? 'home' : null;
+    const section = location.hash.slice(1) || 'home';
+    const destination = { playlists: 'library', explore: 'discover', charts: 'trending' }[section] || section;
+    const active = onCollection ? 'albums' : destination;
     for (const link of header.querySelectorAll('[data-nav]')) {
-      if (link.dataset.nav === active) link.setAttribute('aria-current', 'location');
+      if (link.dataset.nav === active) link.setAttribute('aria-current', onCollection ? 'page' : 'location');
       else link.removeAttribute('aria-current');
     }
   }
   updateNavigation();
   window.addEventListener('hashchange', updateNavigation);
   window.addEventListener('woop:navigate', () => {
-    const prefix = document.body.classList.contains('collection-page') ? './index.html' : '';
+    const prefix = document.body.classList.contains('collection-page') || location.search ? './index.html' : '';
     header.querySelector('.logo').href = `${prefix}#home`;
     for (const link of header.querySelectorAll('[data-nav]')) {
-      link.href = `${prefix}#${link.dataset.nav === 'new' ? 'trending' : 'home'}`;
+      if (link.dataset.nav !== 'albums') link.href = `${prefix}#${link.dataset.nav}`;
     }
     updateNavigation();
     lastY = Math.max(0, window.scrollY);

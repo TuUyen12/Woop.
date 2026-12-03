@@ -6,13 +6,37 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
 })[character]);
 const normalize = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLocaleLowerCase('vi');
 
-export function initCollection({ playback }) {
+export function initCollection({ playback, onOpenAlbum }) {
   const $ = (selector) => document.querySelector(selector);
   const { audio, playPlaylist, enqueue, toggle } = playback;
   const grid = $('.collection-grid');
   const detail = $('.album-detail-view');
   let trigger = null;
-  const viewer = initAlbums({ playPlaylist, audio, enqueue, toggle, collection: albumCollection, autoplay: false });
+  let routedAlbum;
+  const viewer = initAlbums({ playPlaylist, audio, enqueue, toggle, onOpenAlbum, collection: albumCollection, autoplay: false });
+
+  function openAlbum(id, listen, source) {
+    trigger = source;
+    if (!detail.open) detail.showModal();
+    viewer.openAlbum(id, listen);
+    detail.scrollTop = 0;
+    document.body.classList.add('has-album-detail');
+  }
+
+  function syncRoute() {
+    if (!grid.isConnected) return;
+    const id = new URLSearchParams(location.search).get('album');
+    if (id && albumCollection.some((album) => album.id === id)) {
+      if (id !== routedAlbum || !detail.open) {
+        const source = [...grid.querySelectorAll('[data-open-album]')].find((button) => button.dataset.openAlbum === id);
+        openAlbum(id, false, source);
+      }
+      routedAlbum = id;
+    } else if (routedAlbum && detail.open) {
+      detail.close();
+      routedAlbum = null;
+    }
+  }
 
   function renderCollection() {
     const query = normalize($('#albumSearch').value.trim());
@@ -52,13 +76,8 @@ export function initCollection({ playback }) {
     const button = event.target.closest('[data-open-album], [data-listen-album]');
     if (!button) return;
     const id = button.dataset.openAlbum || button.dataset.listenAlbum;
-    const album = albumCollection.find((item) => item.id === id);
-    if (!album) return;
-    trigger = button;
-    detail.showModal();
-    viewer.openAlbum(id, Boolean(button.dataset.listenAlbum));
-    detail.scrollTop = 0;
-    document.body.classList.add('has-album-detail');
+    if (!albumCollection.some((album) => album.id === id)) return;
+    openAlbum(id, Boolean(button.dataset.listenAlbum), button);
   });
   $('[data-close-album-detail]').onclick = () => detail.close();
   detail.addEventListener('click', (event) => {
@@ -67,10 +86,12 @@ export function initCollection({ playback }) {
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) detail.close();
   });
   detail.addEventListener('close', (event) => {
-    if (event.target !== detail) return;
+    if (event.target !== detail || detail.open) return;
     viewer.close();
     document.body.classList.remove('has-album-detail');
     trigger?.focus({ preventScroll: true });
   });
   renderCollection();
+  syncRoute();
+  window.addEventListener('woop:navigate', syncRoute);
 }

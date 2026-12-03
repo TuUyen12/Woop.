@@ -1,6 +1,3 @@
-import { publicPlaylists } from '../../../data/public-playlists.js';
-import { createPlaylistStore } from '../../../utils/playlists.js';
-
 const node = (tag, className, text) => {
   const result = document.createElement(tag);
   if (className) result.className = className;
@@ -8,7 +5,7 @@ const node = (tag, className, text) => {
   return result;
 };
 
-export function initPlaylists({ songs, playPlaylist, audio }) {
+export function initPlaylists({ songs, playPlaylist, audio, store, activity }) {
   const section = document.querySelector('#playlists');
   const tabs = [...section.querySelectorAll('[role="tab"]')];
   const grid = section.querySelector('.playlist-grid');
@@ -22,10 +19,10 @@ export function initPlaylists({ songs, playPlaylist, audio }) {
   const name = form.querySelector('[name="title"]');
   const description = form.querySelector('[name="description"]');
   const trackChoices = form.querySelector('.playlist-track-choices');
-  const store = createPlaylistStore(songs, publicPlaylists);
   let tab = 'mine';
   let editing = null;
   let selected = null;
+  let routedPlaylist;
 
   function announce(message, persisted = true) {
     status.textContent = message + (persisted ? '' : ' Chỉ giữ trong phiên này vì trình duyệt không cho lưu.');
@@ -170,9 +167,22 @@ export function initPlaylists({ songs, playPlaylist, audio }) {
         li.append(button); tracks.append(li);
       }); content.append(tracks);
     }
-    detail.showModal();
+    if (!detail.open) detail.showModal();
+    activity.remember('playlists', item.key);
   }
-  detail.addEventListener('close', () => detail.querySelectorAll('iframe').forEach((frame) => frame.remove()));
+  function syncRoute() {
+    if (!section.isConnected) return;
+    const key = location.hash === '#playlists' ? new URLSearchParams(location.search).get('playlist') : null;
+    const item = key && store.find(key);
+    if (item) {
+      if (!detail.open || selected !== key) openDetail(item);
+      routedPlaylist = key;
+    } else if (routedPlaylist && detail.open) {
+      detail.close();
+      routedPlaylist = null;
+    }
+  }
+  detail.addEventListener('close', () => { if (!detail.open) detail.querySelectorAll('iframe').forEach((frame) => frame.remove()); });
   audio.addEventListener('play', () => { if (detail.open && store.find(selected)?.source === 'spotify') detail.close(); });
   detail.querySelector('[data-cancel-playlist-delete]').addEventListener('click', () => { detail.querySelector('.playlist-delete-confirm').hidden = true; });
   detail.querySelector('[data-confirm-playlist-delete]').addEventListener('click', () => {
@@ -180,4 +190,6 @@ export function initPlaylists({ songs, playPlaylist, audio }) {
     const persisted = store.removeOwn(item.key); detail.close(); render(); announce('Đã xóa ' + item.title + '.', persisted);
   });
   render();
+  syncRoute();
+  window.addEventListener('woop:navigate', syncRoute);
 }

@@ -6,7 +6,7 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[character]);
 
-export function initAlbums({ playPlaylist, audio, enqueue, toggle, collection = featuredAlbums, autoplay = true }) {
+export function initAlbums({ playPlaylist, audio, enqueue, toggle, onOpenAlbum, collection = featuredAlbums, autoplay = true }) {
   const albums = collection;
   const section = document.querySelector('#albums');
   if (!section || !albums.length) return;
@@ -126,6 +126,7 @@ export function initAlbums({ playPlaylist, audio, enqueue, toggle, collection = 
     normalizePosition();
     flipped = listening = false;
     render();
+    if (opened) onOpenAlbum?.(activeAlbum().id);
   }
 
   async function playTrack(id) {
@@ -134,6 +135,7 @@ export function initAlbums({ playPlaylist, audio, enqueue, toggle, collection = 
     const token = ++request;
     const track = album.tracks.find((item) => item.id === id && item.src);
     if (!track) return;
+    onOpenAlbum?.(album.id);
     opened = listening = true;
     flipped = false;
     // Update the existing nodes so keyboard focus stays on the chosen track.
@@ -299,6 +301,7 @@ export function initAlbums({ playPlaylist, audio, enqueue, toggle, collection = 
       opened = true;
       flipped = listening = false;
       render();
+      onOpenAlbum?.(id);
       if (listen) {
         const track = activeAlbum().tracks.find((item) => item.src);
         if (track) playTrack(track.id);

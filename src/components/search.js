@@ -1,7 +1,6 @@
-const normalize = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLocaleLowerCase('vi');
+import { searchGroups } from './search-catalog.js';
 
-// Native dialogs supply focus trapping, Escape dismissal and background isolation.
-export function initSearch({ songs, playSong, enqueue }) {
+export function initSearch({ find, playSong, enqueue, activity }) {
   const headerForm = document.querySelector('#headerSearchForm');
   const headerInput = document.querySelector('#headerSearchInput');
   const dialog = document.createElement('dialog');
@@ -10,81 +9,173 @@ export function initSearch({ songs, playSong, enqueue }) {
   dialog.setAttribute('aria-labelledby', 'searchTitle');
   dialog.innerHTML = `<div class="search-box">
     <button id="closeSearch" type="button" aria-label="Đóng tìm kiếm">×</button>
-    <label id="searchTitle" for="searchInput">Tìm âm thanh của bạn</label>
-    <input id="searchInput" type="search" placeholder="Tên bài hát, nghệ sĩ…" autocomplete="off">
-    <p id="searchCount" role="status" aria-live="polite"></p>
-    <p class="search-queue-status" role="status"></p>
+    <label id="searchTitle" for="searchInput">Tìm kiếm</label>
+    <input id="searchInput" type="search" placeholder="Bài hát, nghệ sĩ, album, playlist…" autocomplete="off">
+    <div id="searchFilters" class="search-filters" role="group" aria-label="Loại kết quả"></div>
+    <p id="searchCount" role="status"></p>
+    <p id="searchQueueStatus" class="search-queue-status" role="status"></p>
     <div id="searchResults"></div>
   </div>`;
   document.body.append(dialog);
+
   const input = dialog.querySelector('#searchInput');
+  const filters = dialog.querySelector('#searchFilters');
   const results = dialog.querySelector('#searchResults');
   const count = dialog.querySelector('#searchCount');
-  const queueStatus = dialog.querySelector('.search-queue-status');
+  const queueStatus = dialog.querySelector('#searchQueueStatus');
+  let group = 'all';
+  let followLink = false;
 
-  function search() {
-    const query = normalize(input.value.trim());
-    const matches = songs.map((song, index) => ({ song, index }))
-      .filter(({ song }) => normalize(`${song.title} ${song.artist}`).includes(query));
-    results.replaceChildren(...matches.map(({ song, index }) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'search-result';
-      const title = document.createElement('strong');
-      const artist = document.createElement('span');
-      title.textContent = song.title;
-      artist.textContent = song.artist;
-      button.append(title, artist);
-      button.addEventListener('click', () => {
+  function button(label, action) {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.textContent = label;
+    item.addEventListener('click', action);
+    return item;
+  }
+
+  const groupButtons = Object.entries({ all: 'Tất cả', ...searchGroups }).map(([kind, label]) => {
+    const item = button(label, () => { group = kind; search(); });
+    filters.append(item);
+    return [kind, item];
+  });
+
+  function updateQuery(value) {
+    headerInput.value = input.value = value;
+    group = 'all';
+    search();
+    input.focus();
+  }
+
+  function recordSearch() {
+    activity.remember('searches', input.value);
+  }
+
+  function result({ kind, item }) {
+    const row = document.createElement('div');
+    row.className = 'search-queue-row';
+    const main = document.createElement(item.href ? 'a' : 'button');
+    if (item.href) main.href = item.href;
+    else main.type = 'button';
+    main.className = 'search-result';
+    if (item.artwork) {
+      const image = document.createElement('img');
+      image.src = item.artwork;
+      image.alt = '';
+      image.width = image.height = 44;
+      image.loading = 'lazy';
+      main.append(image);
+    }
+    const info = document.createElement('span');
+    const title = document.createElement('strong');
+    const subtitle = document.createElement('small');
+    title.textContent = item.title;
+    subtitle.textContent = item.subtitle;
+    info.append(title, subtitle);
+    main.append(info);
+    main.addEventListener('click', (event) => {
+      recordSearch();
+      if (kind === 'artists') {
+        updateQuery(item.title);
+      } else if (kind === 'songs') {
         dialog.close();
-        Promise.resolve(playSong(index)).catch(() => {});
-      });
-      if (!enqueue) return button;
-      const row = document.createElement('div');
-      row.className = 'search-queue-row';
+        Promise.resolve(playSong(item.id)).catch(() => {});
+      } else if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        followLink = true;
+        dialog.close();
+      }
+    });
+    row.append(main);
+    if (kind === 'songs') {
       const actions = document.createElement('div');
       actions.className = 'search-queue-actions';
-      for (const next of [true, false]) {
-        const action = document.createElement('button');
-        action.type = 'button';
-        action.textContent = next ? 'Phát tiếp theo' : 'Thêm vào hàng đợi';
-        action.setAttribute('aria-label', `${action.textContent}: ${song.title}`);
-        action.addEventListener('click', () => {
-          if (enqueue(song.id, next)) queueStatus.textContent = next
-            ? `${song.title} sẽ phát tiếp theo.` : `Đã thêm ${song.title} vào cuối hàng đợi.`;
+      for (const [next, text] of [[true, 'Phát tiếp theo'], [false, 'Thêm vào hàng đợi']]) {
+        const action = button(text, () => {
+          recordSearch();
+          if (enqueue(item.id, next)) queueStatus.textContent = next
+            ? `${item.title} sẽ phát tiếp theo.` : `Đã thêm ${item.title} vào cuối hàng đợi.`;
         });
+        action.setAttribute('aria-label', `${text}: ${item.title}`);
         actions.append(action);
       }
-      row.append(button, actions);
-      return row;
-    }));
-    count.textContent = matches.length ? `${matches.length} bài hát` : 'Không tìm thấy bài hát.';
+      row.append(actions);
+    }
+    return row;
   }
+
+  function search() {
+    const query = input.value.trim();
+    queueStatus.textContent = '';
+    filters.hidden = !query;
+    for (const [kind, item] of groupButtons) item.setAttribute('aria-pressed', String(kind === group));
+    results.replaceChildren();
+    results.scrollTop = 0;
+    count.textContent = '';
+    if (!query) {
+      const recent = activity.list('searches');
+      if (!recent.length) return;
+      const heading = document.createElement('h3');
+      heading.textContent = 'Tìm kiếm gần đây';
+      const shortcuts = document.createElement('div');
+      shortcuts.className = 'search-filters';
+      for (const value of recent) shortcuts.append(button(value, () => updateQuery(value)));
+      results.append(heading, shortcuts);
+      return;
+    }
+    const groups = find(query, group);
+    if (!groups.length) {
+      count.textContent = 'Không tìm thấy kết quả. Thử từ khóa hoặc bộ lọc khác.';
+      return;
+    }
+    count.textContent = `${groups.reduce((sum, { items }) => sum + items.length, 0)} kết quả`;
+    for (const { kind, items } of groups) {
+      const section = document.createElement('section');
+      section.className = 'search-group';
+      const heading = document.createElement('h3');
+      heading.textContent = searchGroups[kind];
+      const visible = group === 'all' ? items.slice(0, 4) : items;
+      section.append(heading, ...visible.map((item) => result({ kind, item })));
+      if (visible.length < items.length) {
+        const more = button(`Xem tất cả (${items.length})`, () => {
+          group = kind;
+          search();
+          groupButtons.find(([name]) => name === kind)[1].focus();
+        });
+        more.className = 'search-group-more';
+        more.setAttribute('aria-label', `Xem tất cả ${items.length} kết quả cho ${searchGroups[kind]}`);
+        section.append(more);
+      }
+      results.append(section);
+    }
+  }
+
   function measureViewport() {
     if (!dialog.open) return;
     const viewport = window.visualViewport;
     dialog.style.setProperty('--search-height', `${viewport?.height || window.innerHeight}px`);
     dialog.style.setProperty('--search-top', `${viewport?.offsetTop || 0}px`);
   }
+
   headerForm.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (dialog.open) return;
+    group = 'all';
     input.value = headerInput.value;
-    if (queueStatus) queueStatus.textContent = '';
+    recordSearch();
     search();
     dialog.showModal();
     document.documentElement.classList.add('has-search');
     measureViewport();
     input.focus();
   });
-  input.addEventListener('input', () => {
-    headerInput.value = input.value;
-    search();
-  });
+  input.addEventListener('input', () => { headerInput.value = input.value; search(); });
+  input.addEventListener('keydown', (event) => { if (event.key === 'Enter') recordSearch(); });
   dialog.querySelector('#closeSearch').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
     document.documentElement.classList.remove('has-search');
-    headerInput.focus({ preventScroll: true });
+    if (!followLink) headerInput.focus({ preventScroll: true });
+    followLink = false;
   });
   window.addEventListener('resize', measureViewport, { passive: true });
   window.visualViewport?.addEventListener('resize', measureViewport);
