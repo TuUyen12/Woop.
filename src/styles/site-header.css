@@ -58,7 +58,7 @@ html { scroll-padding-top: calc(104px + env(safe-area-inset-top, 0px)); }
 }
 .main-nav [aria-current], .main-nav > :is(a, button):hover { text-decoration: underline; }
 .header-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
-.login-button, .theme-button, .login-dialog button {
+.login-button, .theme-button {
   min-height: 44px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -69,29 +69,13 @@ html { scroll-padding-top: calc(104px + env(safe-area-inset-top, 0px)); }
   font-weight: 600;
   white-space: nowrap;
 }
-.login-button { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.login-button { display: inline-flex; align-items: center; justify-content: center; background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .login-button:hover { opacity: .85; }
 .theme-button { width: 44px; padding: 0; display: grid; place-items: center; }
-.theme-button:hover, .login-dialog button:hover { border-color: var(--ink); }
+.theme-button:hover { border-color: var(--ink); }
 .theme-button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .theme-sun, :root[data-theme='dark'] .theme-moon { display: none; }
 :root[data-theme='dark'] .theme-sun { display: block; }
-.login-dialog { width: min(420px, calc(100% - 24px)); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); color: var(--ink); }
-.login-dialog::backdrop { background: #100d19bb; }
-.login-dialog h2 { margin: 0; }
-.login-dialog p { color: var(--muted); line-height: 1.55; }
-.login-dialog form { display: flex; justify-content: flex-end; }
-.login-dialog .account-form { display: grid; gap: 12px; margin: 14px 0; }
-.login-dialog [hidden] { display: none; }
-.account-form label { display: grid; gap: 6px; color: var(--ink); font-size: .9rem; }
-.account-form input { min-width: 0; width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--bg); }
-.account-form small { margin-top: -6px; color: var(--muted); line-height: 1.5; }
-.login-dialog .account-password-toggle { justify-self: start; padding: 0; border: 0; background: transparent; color: var(--muted); }
-.login-dialog .account-submit { width: 100%; }
-.account-modes, .account-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.login-dialog .account-submit, .login-dialog [aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.login-dialog button:disabled { opacity: .55; cursor: default; }
-.account-message:empty { margin: 0; }
 .collection-main { padding-top: calc(140px + env(safe-area-inset-top, 0px)); }
 @media (max-width: 880px) {
   html { scroll-padding-top: calc(136px + env(safe-area-inset-top, 0px)); }

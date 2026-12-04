@@ -159,7 +159,8 @@ account without deleting the guest copy.
    Do not set a production-only origin for Preview builds. Redeploy after
    changing environment variables. `.env.example` documents the variable names.
 5. Open `/api/health` on the Vercel site and confirm `{"ok":true}`. Use the
-   header's **Đăng nhập → Đăng ký** tab to create an account, then test signing
+   header's **Đăng nhập** link to open `login.html`; choose **Đăng ký** to create
+   an account, then test signing
    out and signing back in. Registering signs in immediately. Duplicate usernames,
    incorrect credentials and mismatched password confirmation have explicit errors.
 
@@ -168,8 +169,13 @@ tables. Passwords are salted and hashed with scrypt; session tokens are stored
 only as hashes and sent in Secure, HttpOnly, SameSite cookies. Login and registration
 rate limits use database counters shared across function instances. API requests
 use the website's own origin; no third-party cookies or cross-origin login is needed.
-The password visibility button and confirmation field are available in the account
-dialog on both pages.
+`login.html` is a separate account page with login, registration, password
+visibility, confirmation, library synchronization and sign-out. Header links on
+Home and Albums preserve the current local page in `next`; successful login or
+registration returns there. External destinations and links back to the account
+page are rejected. Signed-in visitors can open **Tài khoản** to manage their
+library. The account page follows the saved light/dark appearance and adapts to
+phones; no account popup is mounted on the music pages.
 
 GitHub Pages remains a static guest version and cannot run this account API.
 Use the Vercel website for registration and login. Both hosts use the same frontend

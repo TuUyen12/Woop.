@@ -1,35 +1,22 @@
-export function initAccount({ account, importGuestLibrary }) {
-  const dialog = document.querySelector('#woopLogin');
-  const trigger = document.querySelector('.login-button');
-  const title = dialog.querySelector('h2');
-  const close = dialog.querySelector('[method="dialog"]');
-  close.insertAdjacentHTML('beforebegin', `
-    <p class="account-intro">Đăng nhập để giữ những bài hát yêu thích bên bạn.</p>
-    <p class="account-availability" hidden></p>
-    <button type="button" class="account-retry" data-retry-account hidden>Thử kết nối lại</button>
-    <div class="account-modes" role="group" aria-label="Tài khoản">
-      <button type="button" data-account-mode="login" aria-pressed="true">Đăng nhập</button>
-      <button type="button" data-account-mode="register" aria-pressed="false">Đăng ký</button>
-    </div>
-    <form class="account-form">
-      <label>Tên đăng nhập<input name="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="accountUsernameHint"></label>
-      <small id="accountUsernameHint">3–24 chữ cái không dấu, số hoặc dấu gạch dưới (_).</small>
-      <label>Mật khẩu<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="Tối thiểu 12 ký tự"></label>
-      <label class="account-confirm" hidden>Nhập lại mật khẩu<input type="password" name="confirmation" maxlength="128" autocomplete="new-password"></label>
-      <button type="button" class="account-password-toggle" aria-pressed="false">Hiện mật khẩu</button>
-      <button class="account-submit" type="submit">Đăng nhập</button>
-    </form>
-    <div class="account-details" hidden>
-      <p class="account-username"></p>
-      <div class="account-actions">
-        <button type="button" data-sync-library>Đồng bộ thư viện</button>
-        <button type="button" data-import-library>Sao chép thư viện trên máy này</button>
-        <button type="button" data-sign-out>Đăng xuất</button>
-      </div>
-    </div>
-    <p class="account-message" role="status" aria-live="polite" aria-atomic="true"></p>`);
+import { accountPageUrl } from '../utils/account-navigation.js';
 
-  const $ = (selector) => dialog.querySelector(selector);
+export function initAccount({ account, importGuestLibrary, onAuthenticated }) {
+  const trigger = document.querySelector('.login-button');
+  if (trigger) {
+    const updateLink = () => {
+      trigger.textContent = account.user ? 'Tài khoản' : 'Đăng nhập';
+      trigger.href = accountPageUrl(location.href);
+    };
+    account.subscribe(updateLink);
+    window.addEventListener('woop:navigate', updateLink);
+    window.addEventListener('hashchange', updateLink);
+    updateLink();
+  }
+
+  const panel = document.querySelector('[data-account-panel]');
+  if (!panel) return;
+  const $ = (selector) => panel.querySelector(selector);
+  const title = $('h1');
   const availability = $('.account-availability');
   const modes = $('.account-modes');
   const form = $('.account-form');
@@ -40,7 +27,7 @@ export function initAccount({ account, importGuestLibrary }) {
   const submit = $('.account-submit');
   const details = $('.account-details');
   const message = $('.account-message');
-  let mode = 'login';
+  let mode = new URLSearchParams(location.search).get('mode') === 'register' ? 'register' : 'login';
   let busy = false;
 
   function render() {
@@ -48,12 +35,14 @@ export function initAccount({ account, importGuestLibrary }) {
     const unavailable = account.status === 'static';
     const failed = account.status === 'error';
     const registering = mode === 'register';
-    trigger.textContent = user ? 'Tài khoản' : 'Đăng nhập';
-    title.textContent = user ? 'Tài khoản' : mode === 'login' ? 'Đăng nhập' : 'Đăng ký';
-    $('.account-intro').hidden = Boolean(user);
-    $('.account-intro').textContent = registering ? 'Tạo một góc riêng cho gu âm nhạc của bạn.' : 'Đăng nhập để giữ những bài hát yêu thích bên bạn.';
+    title.textContent = user ? 'Góc nhạc của bạn.' : registering ? 'Tạo tài khoản.' : 'Chào mừng trở lại.';
+    document.title = `${user ? 'Tài khoản' : registering ? 'Đăng ký' : 'Đăng nhập'} · WOOP.`;
+    $('.account-intro').textContent = user ? 'Thư viện của bạn, luôn ở đây.' : registering
+      ? 'Lưu những bài hát yêu thích. Khám phá thêm những điều hợp gu.'
+      : 'Đăng nhập để trở về với những giai điệu yêu thích.';
     availability.hidden = !unavailable && !failed;
-    availability.textContent = unavailable ? 'Tài khoản chưa khả dụng ở địa chỉ này. Bạn vẫn có thể nghe nhạc và lưu thư viện trên thiết bị.' : failed ? 'Chưa kết nối được tài khoản. Hãy kiểm tra kết nối rồi thử lại.' : '';
+    availability.textContent = unavailable ? 'Tài khoản chưa khả dụng ở địa chỉ này. Bạn vẫn có thể nghe nhạc và lưu thư viện trên thiết bị.'
+      : failed ? 'Chưa kết nối được tài khoản. Hãy kiểm tra kết nối rồi thử lại.' : '';
     $('[data-retry-account]').hidden = !unavailable && !failed;
     $('[data-retry-account]').disabled = busy;
     modes.hidden = form.hidden = Boolean(user) || unavailable;
@@ -68,12 +57,14 @@ export function initAccount({ account, importGuestLibrary }) {
     reveal.disabled = busy;
     password.autocomplete = registering ? 'new-password' : 'current-password';
     form.setAttribute('aria-busy', String(busy || account.status === 'checking'));
-    submit.textContent = mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản';
+    submit.textContent = registering ? 'Tạo tài khoản' : 'Đăng nhập';
     submit.disabled = busy || account.status === 'checking';
     $('.account-username').textContent = user ? `Bạn đang đăng nhập với tên ${user.username}.` : '';
     $('[data-sync-library]').disabled = busy || account.status === 'checking';
     $('[data-import-library]').disabled = busy || account.status !== 'ready';
     $('[data-sign-out]').disabled = busy;
+    if (!busy && account.status === 'checking') message.textContent = 'Đang kiểm tra phiên đăng nhập…';
+    else if (message.textContent === 'Đang kiểm tra phiên đăng nhập…') message.textContent = '';
   }
 
   function clearPasswords() {
@@ -105,6 +96,10 @@ export function initAccount({ account, importGuestLibrary }) {
     const button = event.target.closest('[data-account-mode]');
     if (!button || busy) return;
     mode = button.dataset.accountMode;
+    const url = new URL(location.href);
+    if (mode === 'register') url.searchParams.set('mode', 'register');
+    else url.searchParams.delete('mode');
+    history.replaceState(history.state, '', url);
     clearPasswords();
     message.textContent = '';
     render();
@@ -123,7 +118,10 @@ export function initAccount({ account, importGuestLibrary }) {
     if (!form.reportValidity()) return;
     const values = { username: username.value, password: password.value };
     clearPasswords();
-    void action(() => account.authenticate(mode, values), mode === 'login' ? 'Đã đăng nhập.' : 'Đã tạo tài khoản.');
+    void action(async () => {
+      await account.authenticate(mode, values);
+      if (account.user && account.status === 'ready') onAuthenticated?.();
+    }, mode === 'login' ? 'Đã đăng nhập.' : 'Đã tạo tài khoản.');
   });
   for (const input of [password, confirmation]) input.addEventListener('input', () => confirmation.setCustomValidity(''));
   reveal.addEventListener('click', () => {
@@ -136,7 +134,7 @@ export function initAccount({ account, importGuestLibrary }) {
   $('[data-sync-library]').onclick = () => { void action(account.refresh, 'Đã đồng bộ thư viện.'); };
   $('[data-import-library]').onclick = () => { void action(importGuestLibrary, 'Đã sao chép thư viện trên thiết bị vào tài khoản.'); };
   $('[data-sign-out]').onclick = () => { void action(account.signOut, 'Đã đăng xuất.'); };
-  dialog.addEventListener('close', () => { clearPasswords(); if (!busy) message.textContent = ''; });
+  window.addEventListener('pagehide', clearPasswords);
   account.subscribe(render);
   render();
 }

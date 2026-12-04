@@ -24,8 +24,7 @@ class Element extends EventTarget {
       link.dataset.nav = name;
       return link;
     });
-    this.controls = new Map(['.logo', '#woopLogin', '.login-button', '.theme-button'].map((selector) => [selector, new Element()]));
-    this.controls.get('#woopLogin').showModal = function () { this.open = true; };
+    this.controls = new Map(['.logo', '.login-button', '.theme-button'].map((selector) => [selector, new Element()]));
   }
   querySelectorAll() { return this.links; }
   querySelector(selector) { return this.controls.get(selector); }
@@ -74,8 +73,8 @@ assert.equal(home.meta.content, '#16121d');
 assert.equal(theme.attributes.get('aria-label'), 'Chuyển sang chế độ sáng');
 fire(theme, 'click');
 assert.equal(document.documentElement.dataset.theme, 'light');
-fire(home.header.querySelector('.login-button'), 'click');
-assert.ok(home.header.querySelector('#woopLogin').open);
+assert.match(home.header.html, /<a href="\.\/login.html" class="login-button">Đăng nhập<\/a>/);
+assert.doesNotMatch(home.header.html, /woopLogin|login-dialog/);
 assert.equal(home.header.links[0].attributes.get('aria-current'), 'location');
 const originalLinks = home.header.links;
 initSiteHeader();
