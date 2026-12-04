@@ -19,40 +19,45 @@
 </head>
 <body class="account-page">
   <a class="account-skip" href="#accountTitle">Đến biểu mẫu tài khoản</a>
+  <div class="account-shell">
   <header class="account-header">
-    <a class="account-logo" href="./index.html" aria-label="WOOP trang chủ">WOOP<span>.</span></a>
-    <a class="account-back" href="./index.html" data-account-return><span aria-hidden="true">←</span> Quay lại khám phá</a>
+    <div class="account-brand">
+      <a class="account-logo" href="./index.html" aria-label="WOOP trang chủ">WOOP<span>.</span></a>
+      <a class="account-back" href="./index.html" data-account-return>Quay lại khám phá <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="account-modes" role="group" aria-label="Tài khoản">
+      <button type="button" data-account-mode="login" aria-pressed="true">Đăng nhập</button>
+      <button type="button" data-account-mode="register" aria-pressed="false">Đăng ký <span aria-hidden="true">↗</span></button>
+    </div>
   </header>
   <main class="account-layout">
-    <section class="account-story" aria-label="Góc nhạc WOOP">
-      <p class="account-eyebrow">MỘT GÓC CHO GU NHẠC CỦA BẠN</p>
-      <h2>Giai điệu mới.<br><em>Cảm xúc riêng.</em></h2>
-      <div class="account-records" aria-hidden="true">
-        <div class="account-vinyl"></div>
-        <img class="account-cover account-cover-back" src="./assets/images/albums/mot-van-nam/cover.jpg" alt="" width="280" height="280">
-        <img class="account-cover account-cover-front" src="./assets/images/albums/ai/cover.jpg" alt="" width="280" height="280">
-        <span class="account-record-label">SIDE A / YOUR NEXT FAVORITE</span>
-      </div>
-      <p class="account-story-caption">Lưu một bài hát. Gom một playlist.<br>Để những điều hợp gu luôn ở lại cùng bạn.</p>
-    </section>
     <section class="account-panel" data-account-panel aria-labelledby="accountTitle">
-      <p class="account-eyebrow">CHÀO BẠN, ĐÂY LÀ WOOP.</p>
-      <h1 id="accountTitle" tabindex="-1">Chào mừng trở lại.</h1>
-      <p class="account-intro">Đăng nhập để trở về với những giai điệu yêu thích.</p>
+      <a class="account-invitation" href="./index.html#discover"><strong>Một giai điệu mới?</strong> Để WOOP tìm cùng bạn. <span aria-hidden="true">→</span></a>
+      <h1 id="accountTitle" tabindex="-1"><span class="account-title-row"><span class="account-title-accent"><span class="account-title-lead">Đăng nhập</span></span><span class="account-title-join"> vào</span></span><span class="account-title-end">góc nhạc của bạn.</span></h1>
+      <p class="account-intro">Những bài hát yêu thích. Những playlist riêng. Tất cả ở một nơi.</p>
       <p class="account-availability" hidden></p>
       <button type="button" class="account-secondary" data-retry-account hidden>Thử kết nối lại</button>
-      <div class="account-modes" role="group" aria-label="Tài khoản">
-        <button type="button" data-account-mode="login" aria-pressed="true">Đăng nhập</button>
-        <button type="button" data-account-mode="register" aria-pressed="false">Đăng ký</button>
+      <div class="account-entry">
+        <div class="account-form-column">
+        <form class="account-form">
+          <label>Tên đăng nhập<input name="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="accountUsernameHint" placeholder="Tên của bạn tại WOOP"></label>
+          <small id="accountUsernameHint">3–24 chữ cái không dấu, số hoặc dấu gạch dưới (_).</small>
+          <label>Mật khẩu<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="Tối thiểu 12 ký tự"></label>
+          <label class="account-confirm" hidden>Nhập lại mật khẩu<input type="password" name="confirmation" maxlength="128" autocomplete="new-password" placeholder="Nhập lại mật khẩu của bạn"></label>
+          <button type="button" class="account-password-toggle" aria-pressed="false">Hiện mật khẩu</button>
+          <button class="account-submit" type="submit" disabled><span class="account-submit-label">Đăng nhập</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+        </form>
+        <p class="account-message" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <div class="account-divider" aria-hidden="true">/</div>
+        <section class="account-alternatives" aria-labelledby="accountExploreTitle">
+          <h2 id="accountExploreTitle">Bắt đầu bằng một giai điệu.</h2>
+          <p>Bạn có thể nghe thử và khám phá ngay.</p>
+          <a class="account-explore-link" href="./index.html#discover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span>Khám phá bài hát</span><span aria-hidden="true">↗</span></a>
+          <a class="account-explore-link" href="./albums.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 6a6 6 0 0 1 6 6"/></svg><span>Bộ sưu tập album</span><span aria-hidden="true">↗</span></a>
+          <a class="account-explore-link" href="./index.html#playlists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7m7-6v9m-4-4 4 4 4-4"/></svg><span>Danh sách phát</span><span aria-hidden="true">↗</span></a>
+        </section>
       </div>
-      <form class="account-form">
-        <label>Tên đăng nhập<input name="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="accountUsernameHint" placeholder="Tên của bạn tại WOOP"></label>
-        <small id="accountUsernameHint">3–24 chữ cái không dấu, số hoặc dấu gạch dưới (_).</small>
-        <label>Mật khẩu<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="Tối thiểu 12 ký tự"></label>
-        <label class="account-confirm" hidden>Nhập lại mật khẩu<input type="password" name="confirmation" maxlength="128" autocomplete="new-password" placeholder="Nhập lại mật khẩu của bạn"></label>
-        <button type="button" class="account-password-toggle" aria-pressed="false">Hiện mật khẩu</button>
-        <button class="account-submit" type="submit" disabled>Đăng nhập</button>
-      </form>
       <div class="account-details" hidden>
         <p class="account-username"></p>
         <a class="account-continue" href="./index.html" data-account-return>Tiếp tục khám phá <span aria-hidden="true">↗</span></a>
@@ -62,12 +67,12 @@
           <button type="button" data-sign-out>Đăng xuất</button>
         </div>
       </div>
-      <p class="account-message" role="status" aria-live="polite" aria-atomic="true"></p>
       <p class="account-guest-note">Chỉ muốn nghe nhạc? <a href="./index.html" data-account-return>Khám phá ngay ↗</a></p>
       <noscript><p>Bật JavaScript để đăng nhập hoặc tạo tài khoản WOOP.</p></noscript>
     </section>
   </main>
-  <footer class="account-footer">WOOP. / ÂM NHẠC THEO CÁCH CỦA BẠN.</footer>
+  <footer class="account-footer"><span>Âm nhạc theo cách của bạn.</span><span>WOOP. / MUSIC DISCOVERY</span></footer>
+  </div>
   <script type="module" src="./pages/account/account-page.js"></script>
 </body>
 </html>

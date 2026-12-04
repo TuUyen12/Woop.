@@ -184,6 +184,12 @@ page are rejected. Signed-in visitors can open **Tài khoản** to manage their
 library. The account page follows the saved light/dark appearance and adapts to
 phones; no account popup is mounted on the music pages.
 
+The account page takes layout cues from Dstudio's
+[Login UI](https://dribbble.com/shots/22595098-Login-UI): a white rounded canvas,
+centered serif title with a pale yellow oval, pill-shaped fields, a black submit
+button and a lilac accent. The adjacent links open WOOP's actual discovery,
+album and playlist pages. The layout stacks on phones and follows the saved theme.
+
 GitHub Pages redirects to the Vercel website because it cannot run this account
 API. The normal `npm run build` still produces the full application for Vercel;
 only `npm run build:pages` replaces the entry points with redirects. Existing

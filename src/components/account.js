@@ -18,7 +18,7 @@ export function initAccount({ account, importGuestLibrary, onAuthenticated }) {
   const $ = (selector) => panel.querySelector(selector);
   const title = $('h1');
   const availability = $('.account-availability');
-  const modes = $('.account-modes');
+  const modes = document.querySelector('.account-modes');
   const form = $('.account-form');
   const username = form.elements.username;
   const password = form.elements.password;
@@ -35,18 +35,23 @@ export function initAccount({ account, importGuestLibrary, onAuthenticated }) {
     const unavailable = account.status === 'static';
     const failed = account.status === 'error';
     const registering = mode === 'register';
-    title.textContent = user ? 'Góc nhạc của bạn.' : registering ? 'Tạo tài khoản.' : 'Chào mừng trở lại.';
+    title.querySelector('.account-title-lead').textContent = user ? 'Góc nhạc' : registering ? 'Tạo tài khoản' : 'Đăng nhập';
+    title.querySelector('.account-title-join').textContent = user || registering ? '' : ' vào';
+    title.querySelector('.account-title-end').textContent = user ? 'của riêng bạn.' : registering ? 'cho gu nhạc của bạn.' : 'góc nhạc của bạn.';
     document.title = `${user ? 'Tài khoản' : registering ? 'Đăng ký' : 'Đăng nhập'} · WOOP.`;
     $('.account-intro').textContent = user ? 'Thư viện của bạn, luôn ở đây.' : registering
       ? 'Lưu những bài hát yêu thích. Khám phá thêm những điều hợp gu.'
-      : 'Đăng nhập để trở về với những giai điệu yêu thích.';
+      : 'Những bài hát yêu thích. Những playlist riêng. Tất cả ở một nơi.';
     availability.hidden = !unavailable && !failed;
     availability.textContent = unavailable ? 'Tài khoản chưa khả dụng ở địa chỉ này. Bạn vẫn có thể nghe nhạc và lưu thư viện trên thiết bị.'
       : failed ? 'Chưa kết nối được tài khoản. Hãy kiểm tra kết nối rồi thử lại.' : '';
     $('[data-retry-account]').hidden = !unavailable && !failed;
     $('[data-retry-account]').disabled = busy;
     modes.hidden = form.hidden = Boolean(user) || unavailable;
+    $('.account-entry').hidden = Boolean(user) || unavailable;
     details.hidden = !user;
+    const messageHost = user || unavailable ? details.parentElement : $('.account-form-column');
+    if (message.parentElement !== messageHost) messageHost.append(message);
     for (const button of modes.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.accountMode === mode));
       button.disabled = busy;
@@ -57,7 +62,7 @@ export function initAccount({ account, importGuestLibrary, onAuthenticated }) {
     reveal.disabled = busy;
     password.autocomplete = registering ? 'new-password' : 'current-password';
     form.setAttribute('aria-busy', String(busy || account.status === 'checking'));
-    submit.textContent = registering ? 'Tạo tài khoản' : 'Đăng nhập';
+    submit.querySelector('.account-submit-label').textContent = registering ? 'Tạo tài khoản' : 'Đăng nhập';
     submit.disabled = busy || account.status === 'checking';
     $('.account-username').textContent = user ? `Bạn đang đăng nhập với tên ${user.username}.` : '';
     $('[data-sync-library]').disabled = busy || account.status === 'checking';
