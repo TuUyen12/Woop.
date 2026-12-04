@@ -1,6 +1,7 @@
 .albums { padding: 90px 4% 65px; background: var(--paper); scroll-margin-top: 24px; }
 .albums-heading { margin-bottom: 42px; }
 .album-shelf { --case-size: clamp(224px, 28.8vw, 464px); --album-accent: #a54b68; position: relative; isolation: isolate; border: 1px solid var(--line); border-radius: 24px; background: radial-gradient(ellipse at 50% 36%, color-mix(in srgb, var(--bg) 75%, var(--album-accent) 25%), var(--bg) 75%); overflow: hidden; }
+[data-page='home'] #albums > .album-shelf { border: 0; border-radius: 0; background: none; box-shadow: none; }
 .album-shelf.is-open { --case-size: clamp(220px, 27vw, 340px); }
 .album-shelf-top { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 20px; padding: 26px 30px 0; color: var(--muted); font: 500 .875rem 'Oswald', sans-serif; letter-spacing: .12em; }
 .album-shelf-top > span { align-self: center; }
