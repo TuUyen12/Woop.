@@ -75,8 +75,7 @@
 .account-explore-link:hover { border-color: var(--account-accent); background: var(--account-soft); }
 .account-google { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 12px 18px; border: 1px solid var(--account-accent); border-radius: 999px; background: #fff; color: #1f1f1f; font-family: 'Google Sans', sans-serif; font-size: .8rem; font-weight: 500; text-align: left; }
 .account-google svg { flex: none; width: 20px; height: 20px; }
-.account-google > span:last-child { margin-left: auto; color: var(--account-accent); }
-.account-google:hover { box-shadow: 0 0 0 2px var(--account-soft); }
+.account-google > span:last-child { margin-left: auto; padding: 4px 8px; border-radius: 999px; background: var(--account-soft); color: var(--account-accent); font-size: .58rem; white-space: nowrap; }
 .account-alternatives .account-google-status { margin: -4px 0 4px; font-size: .65rem; }
 :root[data-theme='dark'] .account-google { background: #131314; color: #e3e3e3; }
 .account-message { max-width: 650px; margin: 20px auto 0; font-size: .8rem; line-height: 1.6; }
@@ -90,6 +89,7 @@
 .account-actions button:hover, .account-secondary:hover { background: var(--account-soft); }
 .account-availability { max-width: 500px; margin: 28px auto 18px; color: var(--account-muted); font-size: .85rem; line-height: 1.7; }
 .account-shell button:disabled { opacity: .5; cursor: wait; }
+.account-shell .account-google:disabled { opacity: 1; cursor: not-allowed; background: var(--account-field); color: var(--account-accent); }
 .account-footer { display: flex; justify-content: space-between; gap: 16px; color: var(--account-muted); font-size: .62rem; line-height: 1.5; }
 .account-footer > span:last-child { letter-spacing: .05em; }
 @media (min-width: 1400px) { .account-layout { padding-block: 70px; } }

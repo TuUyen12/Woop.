@@ -39,7 +39,9 @@ Create a Web application OAuth client in Google Auth Platform for WOOP. Add
 Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` as server-only Vercel Production
 environment variables, then redeploy. For local testing, create a separate client
 with `http://127.0.0.1:5173/api/google-callback` and pass these variables to Node.
-The button is enabled only when the server reports Google is configured.
+The current UI deliberately shows a disabled Google button labeled “Sắp ra mắt”.
+OAuth activation is deferred; after configuring the client, reconnect the button
+to `/api/google-start?next=...` using a validated local return destination.
 
 The server uses the authorization-code flow with PKCE, a browser-bound state
 cookie, a ten-minute, single-use database state, and verified ID tokens (audience,
