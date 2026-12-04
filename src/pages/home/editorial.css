@@ -1,15 +1,16 @@
 .editorial { padding: clamp(54px, 8vw, 108px) 5%; background: var(--bg); scroll-margin-top: 24px; }
 .editorial .section-head h2 { margin: 0; }
-.editorial-mixes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 18px; margin-top: 26px; }
-.editorial-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
-.editorial-cover { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); aspect-ratio: 3.8; overflow: hidden; border-radius: 8px; background: var(--card); }
+.editorial-mixes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; gap: 18px; margin-top: 26px; }
+.editorial-card { display: flex; flex-direction: column; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+:root[data-theme='light'] .editorial-card { background: #fff; }
+.editorial-cover { display: grid; flex-shrink: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); aspect-ratio: 3.8; overflow: hidden; border-radius: 8px; background: var(--card); }
 .editorial-cover img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
-.editorial-info { padding: 12px 2px 0; }
+.editorial-info { display: flex; flex: 1; flex-direction: column; align-items: start; padding: 12px 2px 0; }
 .editorial-info h3, .editorial-personal h3 { margin: 0; font-size: clamp(1.35rem, 2.7vw, 2rem); }
 .editorial-info p, .editorial-suggestions > p { margin: 8px 0 16px; color: var(--muted); line-height: 1.6; }
-.editorial-info > button { min-height: 44px; border: 1px solid var(--ink); border-radius: 999px; padding: 8px 14px; background: var(--ink); color: var(--bg); font-weight: 600; }
+.editorial-info > button { margin-top: auto; min-height: 44px; border: 1px solid var(--ink); border-radius: 999px; padding: 8px 14px; background: var(--ink); color: var(--bg); font-weight: 600; }
 .editorial-info > button:hover { opacity: .85; }
-.editorial-tracklist { margin-top: 12px; border-top: 1px solid var(--line); }
+.editorial-tracklist { flex-shrink: 0; margin-top: 12px; border-top: 1px solid var(--line); }
 .editorial-tracklist summary { padding: 12px 2px; cursor: pointer; }
 .editorial-tracklist ol { padding-left: 24px; margin: 0; }
 .editorial-tracklist button, .editorial-suggestions button { border: 0; background: transparent; color: var(--ink); text-align: left; overflow-wrap: anywhere; }
