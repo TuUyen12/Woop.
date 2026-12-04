@@ -402,6 +402,10 @@ rose hover/focus states and a checked selection in WOOP's accent color. Browsers
 supporting customizable native selects also get the styled popup, right-aligned
 checkmark and scrollable groups; other browsers retain their native picker.
 Labels, keyboard controls, change events and mobile touch selection stay native.
+Text fields and playlist descriptions share `src/styles/textboxes.css`, with the
+same seven-pixel corners and rose focus/error states on white backgrounds in both
+themes. Text, placeholders and autofill remain dark for contrast; phone inputs
+use 16px text. Playback sliders and track checkboxes keep their own styles.
 
 Both documents mount the same header from `src/components/site-header.js`.
 The links lead to Trang chủ, Thịnh hành, Khám phá, Album and Thư viện.
