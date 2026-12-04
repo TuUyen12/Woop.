@@ -6,7 +6,8 @@ A music discovery website built with HTML, CSS, and native JavaScript modules,
 with an optional Node.js account API backed by SQLite locally and Turso on Vercel.
 
 Live website with accounts: [woop-music.vercel.app](https://woop-music.vercel.app).
-The [GitHub Pages version](https://tuuyen12.github.io/Woop./) supports guest libraries.
+Old [GitHub Pages links](https://tuuyen12.github.io/Woop./) redirect to the full
+Vercel website, including working account registration and login.
 
 ## Requirements
 
@@ -25,6 +26,7 @@ Run `npm run dev` and open http://127.0.0.1:5173. Refresh the browser after edit
 | `npm run test:accounts` | Test the real account API with a temporary SQLite database. |
 | `npm run test:vercel` | Test the Vercel handler, shared sessions, request parsing and rate limits. |
 | `npm run build` | Recreate `dist/` from source. |
+| `npm run build:pages` | Build GitHub Pages redirects to the Vercel website. |
 | `npm run preview` | Serve the built website from `dist/` locally. |
 | `npm start` | Serve `dist/` and the account API. |
 
@@ -122,9 +124,10 @@ Edit application code only in `src/`. Keep catalog data in `src/data/`, shared u
 
 Run `npm run check` and `npm run build` before deploying. The build preserves the source directory layout, requires no bundler, and produces a static `dist/` directory. Serve the site over HTTP because its JavaScript uses ES modules.
 
-Public hosting uses GitHub Pages. In the repository's **Settings → Pages**, the
-publishing source is **GitHub Actions**. `.github/workflows/pages.yml` checks and
-builds the site on every push to `main`, then publishes only `dist/`. It can also
+The full public website runs on Vercel. GitHub Pages keeps old links working.
+In the repository's **Settings → Pages**, the publishing source is **GitHub
+Actions**. `.github/workflows/pages.yml` checks the site and runs
+`npm run build:pages` on every push to `main`, then publishes `dist/`. It can also
 be run manually from the Actions tab. Visitors do not need to sign in.
 
 All local asset and page links are relative, so the site also works under the
@@ -132,7 +135,11 @@ repository's `/Woop./` path.
 
 `dist/` is generated and excluded from version control. Build it from `src/` before deployment; commit source files and project tooling instead of generated output.
 
-The GitHub Pages build runs without an account API. Guests keep favorites and playlists in browser storage. Audio streams and fonts require access to their existing external providers.
+GitHub Pages does not run the account API. Its build replaces the home, album
+and login entry points with redirects to the Vercel website. Existing page,
+album, registration and section context is preserved; legacy `/Woop./` return
+paths are translated to the Vercel routes. Audio streams and fonts require
+access to their existing external providers.
 
 ### Accounts on Vercel and Turso
 
@@ -177,9 +184,11 @@ page are rejected. Signed-in visitors can open **Tài khoản** to manage their
 library. The account page follows the saved light/dark appearance and adapts to
 phones; no account popup is mounted on the music pages.
 
-GitHub Pages remains a static guest version and cannot run this account API.
-Use the Vercel website for registration and login. Both hosts use the same frontend
-source. No Render account, Render configuration, or third-party npm package is
+GitHub Pages redirects to the Vercel website because it cannot run this account
+API. The normal `npm run build` still produces the full application for Vercel;
+only `npm run build:pages` replaces the entry points with redirects. Existing
+guest storage on either origin is not deleted by this change.
+No Render account, Render configuration, or third-party npm package is
 required. Without the Turso variables, Vercel still serves the music website and
 the account API reports that accounts are temporarily unavailable.
 
