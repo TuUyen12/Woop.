@@ -5,6 +5,9 @@ Website khám phá âm nhạc.
 A music discovery website built with HTML, CSS, and native JavaScript modules,
 with an optional Node.js account API backed by SQLite locally and Turso on Vercel.
 
+Live website with accounts: [woop-music.vercel.app](https://woop-music.vercel.app).
+The [GitHub Pages version](https://tuuyen12.github.io/Woop./) supports guest libraries.
+
 ## Requirements
 
 Node.js 22.13 or newer and npm. No third-party packages are required.

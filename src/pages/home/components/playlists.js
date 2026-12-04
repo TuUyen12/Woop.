@@ -226,5 +226,10 @@ export function initPlaylists({ songs, playPlaylist, audio, store, activity }) {
   });
   render();
   syncRoute();
-  window.addEventListener('woop:navigate', syncRoute);
+  window.addEventListener('woop:navigate', () => {
+    if (!section.isConnected) return;
+    // Account hydration can finish while Home is cached behind the album page.
+    render();
+    syncRoute();
+  });
 }
