@@ -11,6 +11,16 @@ const schema = [
     key TEXT PRIMARY KEY, count INTEGER NOT NULL, until INTEGER NOT NULL
   )`,
   'CREATE INDEX IF NOT EXISTS woop_auth_attempt_expiry ON woop_auth_attempts(until)',
+  `CREATE TABLE IF NOT EXISTS woop_identities (
+    provider TEXT NOT NULL, subject TEXT NOT NULL,
+    user_id TEXT NOT NULL REFERENCES woop_users(id) ON DELETE CASCADE,
+    display_name TEXT NOT NULL, PRIMARY KEY (provider, subject)
+  )`,
+  `CREATE TABLE IF NOT EXISTS woop_oauth_states (
+    state_hash TEXT PRIMARY KEY, verifier TEXT NOT NULL, nonce TEXT NOT NULL,
+    return_path TEXT NOT NULL, expires_at INTEGER NOT NULL
+  )`,
+  'CREATE INDEX IF NOT EXISTS woop_oauth_expiry ON woop_oauth_states(expires_at)',
   `CREATE TABLE IF NOT EXISTS woop_library (
     user_id TEXT NOT NULL REFERENCES woop_users(id) ON DELETE CASCADE,
     kind TEXT NOT NULL CHECK (kind IN ('favorite','playlist','saved','liked')),

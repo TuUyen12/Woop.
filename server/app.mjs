@@ -2,9 +2,9 @@ import { createServer } from 'node:http';
 import { createApiHandler } from './api.mjs';
 import { staticHandler } from './static.mjs';
 
-export async function createWoopServer({ database, directory, siteOrigin }) {
+export async function createWoopServer({ database, directory, siteOrigin, google }) {
   const serve = await staticHandler(directory);
-  const api = createApiHandler({ database, siteOrigin });
+  const api = createApiHandler({ database, siteOrigin, google });
   return createServer(async (request, response) => {
     response.setHeader('X-Content-Type-Options', 'nosniff');
     response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');

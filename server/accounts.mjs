@@ -6,6 +6,7 @@ const keyOptions = { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 };
 const lifetime = 30 * 24 * 60 * 60;
 const blankSalt = '00000000000000000000000000000000';
 const digest = (value) => createHash('sha256').update(value).digest('hex');
+const publicUser = (user) => ({ id: user.id, username: user.username, ...(user.display_name ? { displayName: user.display_name } : {}) });
 
 export class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -58,10 +59,25 @@ export function createAccounts(database, secure, { clientAddress = (request) => 
     if (oldToken) await database.query('DELETE FROM woop_sessions WHERE token_hash = ?', [digest(oldToken)]);
     await database.query('DELETE FROM woop_sessions WHERE expires_at <= ?', [Date.now()]);
     await database.query('INSERT INTO woop_sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)', [digest(token), user.id, Date.now() + lifetime * 1000]);
-    return { user: { id: user.id, username: user.username }, cookie: cookie(token, lifetime) };
+    return { user: publicUser(user), cookie: cookie(token, lifetime) };
   }
 
   return {
+    async limitGoogle(request) { await limit(`google:ip:${clientAddress(request)}`, 30); },
+    async googleIdentity({ subject, displayName }, request) {
+      // Stable IDs keep simultaneous first logins on separate Vercel instances together.
+      // Google accounts never link to password accounts by email or display name.
+      const identity = digest(`google:${subject}`);
+      const id = `google_${identity}`;
+      await database.query(`INSERT INTO woop_users (id, username, password_hash) VALUES (?, ?, 'google')
+        ON CONFLICT(id) DO NOTHING`, [id, `g.${identity.slice(0, 20)}`]);
+      await database.query(`INSERT INTO woop_identities (provider, subject, user_id, display_name)
+        VALUES ('google', ?, ?, ?) ON CONFLICT(provider, subject) DO UPDATE SET display_name = excluded.display_name`,
+      [subject, id, displayName]);
+      const [user] = await database.query(`SELECT u.id, u.username, i.display_name FROM woop_identities i
+        JOIN woop_users u ON u.id = i.user_id WHERE i.provider = 'google' AND i.subject = ?`, [subject]);
+      return start(user, request);
+    },
     async authenticate(body, request, register) {
       await database.query('DELETE FROM woop_auth_attempts WHERE until <= ?', [Date.now()]);
       await limit(`ip:${clientAddress(request)}`, 100);
@@ -78,17 +94,20 @@ export function createAccounts(database, secure, { clientAddress = (request) => 
         return start(user, request);
       }
       const [user] = await database.query('SELECT id, username, password_hash FROM woop_users WHERE username = ?', [username]);
-      const [salt, value] = user?.password_hash.split(':') || [blankSalt, '0'.repeat(64)];
+      const passwordAccount = /^[a-f0-9]{32}:[a-f0-9]{64}$/.test(user?.password_hash || '');
+      const [salt, value] = passwordAccount ? user.password_hash.split(':') : [blankSalt, '0'.repeat(64)];
       const result = await hash(password, salt);
-      if (!timingSafeEqual(result, Buffer.from(value, 'hex')) || !user) throw new HttpError(401, 'Tên đăng nhập hoặc mật khẩu không đúng.');
+      if (!timingSafeEqual(result, Buffer.from(value, 'hex')) || !passwordAccount) throw new HttpError(401, 'Tên đăng nhập hoặc mật khẩu không đúng.');
       return start(user, request);
     },
     async current(request) {
       const token = readToken(request);
       if (!token) return null;
-      const [user] = await database.query(`SELECT u.id, u.username FROM woop_sessions s
-        JOIN woop_users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ?`, [digest(token), Date.now()]);
-      return user || null;
+      const [user] = await database.query(`SELECT u.id, u.username, i.display_name FROM woop_sessions s
+        JOIN woop_users u ON u.id = s.user_id
+        LEFT JOIN woop_identities i ON i.user_id = u.id AND i.provider = 'google'
+        WHERE s.token_hash = ? AND s.expires_at > ?`, [digest(token), Date.now()]);
+      return user ? publicUser(user) : null;
     },
     async logout(request) {
       const token = readToken(request);

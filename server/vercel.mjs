@@ -26,7 +26,8 @@ export function createVercelHandler({ env = process.env, databaseFactory = turso
     if (!env.TURSO_DATABASE_URL || !env.TURSO_AUTH_TOKEN) throw new Error('Configure both Turso environment variables.');
     const database = databaseFactory(env.TURSO_DATABASE_URL, env.TURSO_AUTH_TOKEN);
     await initializeDatabase(database);
-    return createApiHandler({ database, siteOrigin, clientAddress });
+    return createApiHandler({ database, siteOrigin, clientAddress,
+      google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET } });
   }
   return async (request, response) => {
     let api;

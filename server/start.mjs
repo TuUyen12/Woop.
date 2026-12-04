@@ -23,5 +23,6 @@ else {
   database = await localDatabase(resolve(localState, 'library.sqlite'));
 }
 await initializeDatabase(database);
-const server = await createWoopServer({ database, directory: resolve(project, directory), siteOrigin });
+const server = await createWoopServer({ database, directory: resolve(project, directory), siteOrigin,
+  google: { clientId: process.env.GOOGLE_CLIENT_ID, clientSecret: process.env.GOOGLE_CLIENT_SECRET } });
 server.listen(port, host, () => console.log(`Woop ready on port ${port} with ${url ? 'Turso' : 'local SQLite'}.`));

@@ -21,12 +21,15 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
+      - name: Install dependencies
+        run: npm ci
       - name: Check JavaScript
         run: npm run check
       - name: Check accounts and Vercel API
         run: |
           npm run test:accounts
           npm run test:vercel
+          npm run test:google
       - name: Build website
         run: npm run build:pages
       - uses: actions/upload-pages-artifact@v3

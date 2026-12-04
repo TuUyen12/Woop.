@@ -11,7 +11,8 @@ Vercel website, including working account registration and login.
 
 ## Requirements
 
-Node.js 22.13 or newer and npm. No third-party packages are required.
+Node.js 22.13 or newer (below 25) and npm. Run `npm ci` to install the official
+Google authentication library used by the account server.
 
 ## Development
 
@@ -25,10 +26,30 @@ Run `npm run dev` and open http://127.0.0.1:5173. Refresh the browser after edit
 | `npm run check` | Check syntax, local assets/imports, page anchors and all regression checks. |
 | `npm run test:accounts` | Test the real account API with a temporary SQLite database. |
 | `npm run test:vercel` | Test the Vercel handler, shared sessions, request parsing and rate limits. |
+| `npm run test:google` | Test Google OAuth callbacks, browser state, identity validation and library persistence. |
 | `npm run build` | Recreate `dist/` from source. |
 | `npm run build:pages` | Build GitHub Pages redirects to the Vercel website. |
 | `npm run preview` | Serve the built website from `dist/` locally. |
 | `npm start` | Serve `dist/` and the account API. |
+
+## Google sign-in
+
+Create a Web application OAuth client in Google Auth Platform for WOOP. Add
+`https://woop-music.vercel.app/api/google-callback` as an authorized redirect URI.
+Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` as server-only Vercel Production
+environment variables, then redeploy. For local testing, create a separate client
+with `http://127.0.0.1:5173/api/google-callback` and pass these variables to Node.
+The button is enabled only when the server reports Google is configured.
+
+The server uses the authorization-code flow with PKCE, a browser-bound state
+cookie, a ten-minute, single-use database state, and verified ID tokens (audience,
+issuer, expiry, nonce and verified email). Only the `openid email profile` scopes
+are requested. Google access/refresh tokens are not stored. Google users get the
+same HTTP-only WOOP session and private library as password users. The stable
+Google subject identifies the account; matching names or emails never merge
+accounts. Signing in with Google for the first time creates a separate account.
+In Google Cloud testing mode, add test users or publish the OAuth app before
+inviting other listeners. No Google secret belongs in source or browser code.
 
 ## Scroll motion
 

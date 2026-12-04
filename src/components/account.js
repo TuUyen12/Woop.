@@ -1,4 +1,4 @@
-import { accountPageUrl } from '../utils/account-navigation.js';
+import { accountPageUrl, accountReturnUrl } from '../utils/account-navigation.js';
 
 export function initAccount({ account, importGuestLibrary, onAuthenticated }) {
   const trigger = document.querySelector('.login-button');
@@ -27,6 +27,9 @@ export function initAccount({ account, importGuestLibrary, onAuthenticated }) {
   const submit = $('.account-submit');
   const details = $('.account-details');
   const message = $('.account-message');
+  const googleButton = $('[data-google-login]');
+  const googleStatus = $('.account-google-status');
+  let googleReady = false;
   let mode = new URLSearchParams(location.search).get('mode') === 'register' ? 'register' : 'login';
   let busy = false;
 
@@ -64,12 +67,13 @@ export function initAccount({ account, importGuestLibrary, onAuthenticated }) {
     form.setAttribute('aria-busy', String(busy || account.status === 'checking'));
     submit.querySelector('.account-submit-label').textContent = registering ? 'Tạo tài khoản' : 'Đăng nhập';
     submit.disabled = busy || account.status === 'checking';
-    $('.account-username').textContent = user ? `Bạn đang đăng nhập với tên ${user.username}.` : '';
+    $('.account-username').textContent = user ? `Bạn đang đăng nhập với tên ${user.displayName || user.username}.` : '';
+    googleButton.disabled = !googleReady || busy || account.status === 'checking';
     $('[data-sync-library]').disabled = busy || account.status === 'checking';
     $('[data-import-library]').disabled = busy || account.status !== 'ready';
     $('[data-sign-out]').disabled = busy;
-    if (!busy && account.status === 'checking') message.textContent = 'Đang kiểm tra phiên đăng nhập…';
-    else if (message.textContent === 'Đang kiểm tra phiên đăng nhập…') message.textContent = '';
+    if (!busy && account.status === 'checking' && !message.textContent) message.textContent = 'Đang kiểm tra phiên đăng nhập…';
+    else if (account.status !== 'checking' && message.textContent === 'Đang kiểm tra phiên đăng nhập…') message.textContent = '';
   }
 
   function clearPasswords() {
@@ -142,4 +146,34 @@ export function initAccount({ account, importGuestLibrary, onAuthenticated }) {
   window.addEventListener('pagehide', clearPasswords);
   account.subscribe(render);
   render();
+  const authMessages = {
+    google_failed: 'Chưa đăng nhập được bằng Google. Vui lòng thử lại.',
+    google_cancelled: 'Bạn đã hủy đăng nhập Google. Có thể thử lại khi sẵn sàng.',
+    google_unavailable: 'Đăng nhập Google tạm thời chưa khả dụng. Vui lòng thử lại sau.'
+  };
+  const address = new URL(location.href);
+  const authMessage = authMessages[address.searchParams.get('auth')];
+  if (authMessage) {
+    message.textContent = authMessage;
+    address.searchParams.delete('auth');
+    history.replaceState(history.state, '', address);
+  }
+  googleButton.addEventListener('click', () => {
+    if (!googleReady || busy || account.status === 'checking') return;
+    const next = new URL(accountReturnUrl(new URLSearchParams(location.search).get('next')));
+    const target = new URL('./api/google-start', location.href);
+    target.searchParams.set('next', next.pathname + next.search + next.hash);
+    clearPasswords();
+    location.assign(target.href);
+  });
+  void fetch('./api/auth-config', { credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(12000) })
+    .then(async (response) => {
+      if (!response.ok) throw new Error('Unavailable');
+      googleReady = (await response.json()).google === true;
+    }).catch(() => { googleReady = false; })
+    .finally(() => {
+      googleStatus.textContent = googleReady ? 'Không cần tạo thêm mật khẩu.'
+        : 'Đăng nhập Google tạm thời chưa khả dụng. Bạn có thể dùng tài khoản WOOP.';
+      render();
+    });
 }

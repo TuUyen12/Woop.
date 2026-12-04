@@ -1,5 +1,6 @@
 import { createAccounts, HttpError } from './accounts.mjs';
 import { createLibraryDatabase } from './library.mjs';
+import { createGoogleAuth } from './google.mjs';
 
 export function json(response, status, data) {
   response.writeHead(status, {
@@ -37,15 +38,19 @@ async function readJson(request) {
   catch { throw new HttpError(400, 'Yêu cầu không đúng định dạng.'); }
 }
 
-export function createApiHandler({ database, siteOrigin, clientAddress }) {
+export function createApiHandler({ database, siteOrigin, clientAddress, google = {} }) {
   const accounts = createAccounts(database, siteOrigin.startsWith('https:'), { clientAddress });
   const library = createLibraryDatabase(database);
+  const googleAuth = createGoogleAuth({ ...google, database, accounts, siteOrigin });
   return async (request, response) => {
     try {
       const path = new URL(request.url, siteOrigin).pathname;
       const method = request.method;
       if (method === 'POST' && request.headers.origin !== siteOrigin) throw new HttpError(403, 'Nguồn yêu cầu không hợp lệ.');
       if (path === '/api/health' && method === 'GET') return json(response, 200, { ok: true });
+      if (path === '/api/auth-config' && method === 'GET') return json(response, 200, { google: googleAuth.enabled });
+      if (path === '/api/google-start' && method === 'GET') return await googleAuth.start(request, response);
+      if (path === '/api/google-callback' && method === 'GET') return await googleAuth.callback(request, response);
       if (path === '/api/session' && method === 'GET') return json(response, 200, { user: await accounts.current(request) });
       if ((path === '/api/register' || path === '/api/login') && method === 'POST') {
         const result = await accounts.authenticate(await readJson(request), request, path === '/api/register');
