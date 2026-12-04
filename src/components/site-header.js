@@ -8,7 +8,7 @@ export function initSiteHeader() {
     <div class="header-brand">
       <a class="logo" href="${home}#home" aria-label="WOOP trang chủ">WOOP<span>.</span></a>
     </div>
-    <nav class="main-nav" aria-label="Điều hướng chính">
+    <nav class="main-nav" id="primaryNavigation" aria-label="Điều hướng chính">
       <a href="${home}#home" data-nav="home">Trang chủ</a>
       <a href="${home}#trending" data-nav="trending">Thịnh hành</a>
       <a href="${home}#discover" data-nav="discover">Khám phá</a>
@@ -21,6 +21,10 @@ export function initSiteHeader() {
       <button type="button" class="theme-button">
         <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg>
         <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button type="button" class="menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="primaryNavigation" hidden>
+        <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="menu-close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>`;
 
@@ -42,6 +46,78 @@ export function initSiteHeader() {
     catch { /* The toggle still works when browser storage is unavailable. */ }
   });
 
+  const navigation = header.querySelector('.main-nav');
+  const menuButton = header.querySelector('.menu-toggle');
+  const brand = header.querySelector('.header-brand');
+  const actions = header.querySelector('.header-actions');
+  const narrow = window.matchMedia('(max-width: 960px)');
+  let compact = false;
+  let menuOpen = false;
+
+  function setMenu(open, restoreFocus = false) {
+    menuOpen = compact && open;
+    menuButton.setAttribute('aria-expanded', String(menuOpen));
+    menuButton.setAttribute('aria-label', menuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
+    header.classList.toggle('is-menu-open', menuOpen);
+    navigation.hidden = compact && !menuOpen;
+    if (menuOpen) {
+      header.classList.remove('is-hidden');
+      navigation.querySelector('a, button')?.focus();
+    } else if (restoreFocus && compact) menuButton.focus();
+  }
+
+  function updateLayout() {
+    const focusedNavigation = navigation.contains(document.activeElement);
+    const focusedToggle = document.activeElement === menuButton;
+    let needsMenu = narrow.matches;
+    if (!needsMenu) {
+      // Measure the normal row before painting, including custom fonts/account labels.
+      header.classList.remove('is-compact');
+      menuButton.hidden = true;
+      navigation.hidden = false;
+      const style = window.getComputedStyle(header);
+      const required = brand.scrollWidth + navigation.scrollWidth + actions.scrollWidth
+        + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + 2 * parseFloat(style.columnGap);
+      needsMenu = required > header.clientWidth;
+    }
+    const changed = compact !== needsMenu;
+    compact = needsMenu;
+    header.classList.toggle('is-compact', compact);
+    menuButton.hidden = !compact;
+    if (changed || !compact) {
+      setMenu(false, changed && compact && focusedNavigation);
+      if (changed && !compact && focusedToggle) navigation.querySelector('a, button')?.focus();
+    } else navigation.hidden = !menuOpen;
+  }
+  menuButton.addEventListener('click', () => setMenu(!menuOpen));
+  navigation.addEventListener('click', (event) => {
+    const item = event.target.closest('a, button');
+    if (item) setMenu(false, item.tagName === 'A');
+  });
+  header.addEventListener('click', (event) => {
+    if (event.target.closest('.header-brand a, .login-button')) setMenu(false);
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (menuOpen && !header.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (menuOpen && event.key === 'Escape') {
+      event.preventDefault();
+      setMenu(false, true);
+    }
+  });
+  header.addEventListener('focusout', (event) => {
+    if (menuOpen && !header.contains(event.relatedTarget)) setMenu(false);
+  });
+  window.addEventListener('resize', updateLayout);
+  narrow.addEventListener('change', updateLayout);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(updateLayout);
+    for (const element of [header, brand, actions]) observer.observe(element);
+  }
+  document.fonts?.ready.then(updateLayout);
+  updateLayout();
+
   function updateNavigation() {
     const onCollection = document.body.classList.contains('collection-page');
     const section = location.hash.slice(1) || 'home';
@@ -53,7 +129,7 @@ export function initSiteHeader() {
     }
   }
   updateNavigation();
-  window.addEventListener('hashchange', updateNavigation);
+  window.addEventListener('hashchange', () => { setMenu(false); updateNavigation(); });
   window.addEventListener('woop:navigate', () => {
     const prefix = document.body.classList.contains('collection-page') || location.search ? './index.html' : '';
     header.querySelector('.logo').href = `${prefix}#home`;
@@ -61,6 +137,8 @@ export function initSiteHeader() {
       if (link.dataset.nav !== 'albums') link.href = `${prefix}#${link.dataset.nav}`;
     }
     updateNavigation();
+    setMenu(false);
+    updateLayout();
     lastY = Math.max(0, window.scrollY);
     distance = 0;
     show();
@@ -72,7 +150,7 @@ export function initSiteHeader() {
   let frame = 0;
   let hovering = false;
   const show = () => header.classList.remove('is-hidden');
-  const isInteracting = () => hovering || header.matches(':has(:focus-visible)') || document.documentElement.classList.contains('has-search');
+  const isInteracting = () => menuOpen || hovering || header.matches(':has(:focus-visible)') || document.documentElement.classList.contains('has-search');
 
   function updateScroll() {
     frame = 0;

@@ -24,10 +24,13 @@ class Element extends EventTarget {
   close() { this.open = false; this.dispatchEvent(new Event('close')); }
 }
 const searchButton = new Element('button');
+const searchNavigation = { hidden: false };
+const menuButton = new Element('button');
+searchButton.closest = () => searchNavigation;
 const classes = new Set();
 globalThis.document = {
   body: new Element('body'), createElement: (tag) => new Element(tag),
-  querySelector: (selector) => selector === '#searchBtn' ? searchButton : null,
+  querySelector: (selector) => selector === '#searchBtn' ? searchButton : selector === '.menu-toggle' ? menuButton : null,
   documentElement: { classList: { add: (name) => classes.add(name), remove: (name) => classes.delete(name) } }
 };
 globalThis.window = Object.assign(new EventTarget(), {
@@ -106,4 +109,7 @@ window.visualViewport.height = 320;
 window.visualViewport.dispatchEvent(new Event('resize'));
 assert.equal(dialog.style['--search-height'], '320px');
 assert.deepEqual(createRecentActivity().list('searches'), ['hoa ra']);
-console.log('Shared search passed: four result types, Vietnamese matching, safe text, live playlist catalog, queue, recent searches and mobile viewport.');
+searchNavigation.hidden = true;
+dialog.querySelector('#closeSearch').dispatchEvent(new Event('click'));
+assert.equal(document.activeElement, menuButton, 'Closing search from collapsed navigation focuses the visible hamburger');
+console.log('Shared search passed: four result types, Vietnamese matching, safe text, live playlist catalog, queue, recent searches, mobile viewport and hamburger focus return.');

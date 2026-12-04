@@ -6,6 +6,9 @@ class Element extends EventTarget {
     super();
     this.dataset = {};
     this.attributes = new Map();
+    this.hidden = false;
+    this.scrollWidth = 150;
+    this.clientWidth = 1200;
     const classes = new Set();
     this.classList = {
       add: (name) => classes.add(name),
@@ -17,20 +20,34 @@ class Element extends EventTarget {
   setAttribute(name, value) { this.attributes.set(name, value); }
   removeAttribute(name) { this.attributes.delete(name); }
   matches() { return this.keyboardFocus; }
+  focus() { document.activeElement = this; }
+  closest(selector) {
+    if (selector === 'a, button') return ['A', 'BUTTON'].includes(this.tagName) ? this : null;
+    return this.headerLink ? this : null;
+  }
+  contains(element) { return element === this || this.links?.includes(element) || [...(this.controls?.values() || [])].includes(element); }
   set innerHTML(html) {
     this.html = html;
     this.links = [...html.matchAll(/data-nav="([^"]+)"/g)].map(([, name]) => {
       const link = new Element();
       link.dataset.nav = name;
+      link.tagName = 'A';
       return link;
     });
-    this.controls = new Map(['.logo', '.login-button', '.theme-button'].map((selector) => [selector, new Element()]));
+    this.controls = new Map(['.logo', '.login-button', '.theme-button', '.main-nav', '.menu-toggle', '.header-brand', '.header-actions'].map((selector) => [selector, new Element()]));
+    this.controls.get('.main-nav').links = this.links;
+    this.controls.get('.main-nav').scrollWidth = 560;
+    for (const selector of ['.logo', '.login-button']) this.controls.get(selector).headerLink = true;
   }
   querySelectorAll() { return this.links; }
-  querySelector(selector) { return this.controls.get(selector); }
+  querySelector(selector) { return selector === 'a, button' ? this.links?.[0] : this.controls.get(selector); }
 }
 
-const fire = (target, type, values = {}) => target.dispatchEvent(Object.assign(new Event(type), values));
+const fire = (target, type, values = {}) => {
+  const event = new Event(type, { cancelable: true });
+  for (const [key, value] of Object.entries(values)) Object.defineProperty(event, key, { value });
+  return target.dispatchEvent(event);
+};
 function setup(collection = false) {
   const header = new Element();
   const meta = { content: '#f9e9dc' };
@@ -42,7 +59,11 @@ function setup(collection = false) {
   });
   document.documentElement.dataset.theme = 'light';
   if (collection) document.body.classList.add('collection-page');
-  globalThis.window = Object.assign(new EventTarget(), { scrollY: 0, innerHeight: 800 });
+  const narrow = new EventTarget();
+  Object.defineProperty(narrow, 'matches', { get: () => window.innerWidth <= 960 });
+  globalThis.window = Object.assign(new EventTarget(), { scrollY: 0, innerHeight: 800, innerWidth: 1280,
+    matchMedia: () => narrow,
+    getComputedStyle: () => ({ paddingLeft: '20px', paddingRight: '20px', columnGap: '20px' }) });
   globalThis.location = { hash: '' };
   let callback;
   globalThis.requestAnimationFrame = (fn) => { callback = fn; return 1; };
@@ -54,7 +75,12 @@ function setup(collection = false) {
     callback = null;
     fn?.();
   };
-  return { header, scroll, meta, stored, hidden: () => header.classList.contains('is-hidden') };
+  const resize = (width, available = width - 32) => {
+    window.innerWidth = width;
+    header.clientWidth = available;
+    fire(window, 'resize');
+  };
+  return { header, scroll, resize, meta, stored, hidden: () => header.classList.contains('is-hidden') };
 }
 
 const home = setup();
@@ -132,4 +158,42 @@ collection.scroll(200);
 assert.equal(collection.hidden(), true);
 collection.scroll(180);
 assert.equal(collection.hidden(), false);
-console.log('Shared header passed: both pages, direction changes, top hover, touch, keyboard, search and history restoration.');
+const responsive = setup();
+const menu = responsive.header.querySelector('.menu-toggle');
+const nav = responsive.header.querySelector('.main-nav');
+assert.equal(menu.hidden, true, 'A wide header keeps the full navigation row');
+assert.equal(nav.hidden, false);
+responsive.resize(390);
+assert.equal(menu.hidden, false);
+assert.equal(nav.hidden, true, 'Collapsed navigation is removed from keyboard traversal');
+assert.equal(menu.attributes.get('aria-expanded'), 'false');
+fire(menu, 'click');
+assert.equal(nav.hidden, false);
+assert.equal(menu.attributes.get('aria-expanded'), 'true');
+assert.equal(document.activeElement, responsive.header.links[0], 'Opening the menu focuses its first link');
+responsive.scroll(300);
+assert.equal(responsive.hidden(), false, 'An open menu never disappears during scroll');
+fire(document, 'keydown', { key: 'Escape' });
+assert.equal(nav.hidden, true);
+assert.equal(document.activeElement, menu, 'Escape restores focus to the menu button');
+fire(menu, 'click');
+fire(document, 'pointerdown');
+assert.equal(nav.hidden, true, 'Clicking outside closes the menu');
+fire(menu, 'click');
+fire(nav, 'click', { target: responsive.header.links[2] });
+assert.equal(nav.hidden, true, 'Choosing a destination closes the menu');
+fire(menu, 'click');
+fire(responsive.header, 'focusout', { relatedTarget: new Element() });
+assert.equal(nav.hidden, true, 'Tabbing away closes the disclosure');
+fire(menu, 'click');
+responsive.resize(1280);
+assert.equal(nav.hidden, false);
+assert.equal(menu.hidden, true);
+assert.equal(menu.attributes.get('aria-expanded'), 'false', 'Widening restores desktop navigation');
+responsive.resize(1200, 900);
+assert.equal(menu.hidden, false, 'A row that does not fit uses the menu even above the breakpoint');
+assert.equal(document.activeElement, menu, 'Collapsing a focused navigation row preserves keyboard focus');
+responsive.resize(1280);
+assert.equal(menu.hidden, true);
+assert.equal(document.activeElement, responsive.header.links[0], 'Expanding a focused toggle returns focus to visible navigation');
+console.log('Shared header passed: both pages, scroll/hover, touch, responsive overflow, hamburger, focus/Escape/outside click, resize and history restoration.');

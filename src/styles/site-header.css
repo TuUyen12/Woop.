@@ -77,18 +77,40 @@ html { scroll-padding-top: calc(104px + env(safe-area-inset-top, 0px)); }
 .theme-sun, :root[data-theme='dark'] .theme-moon { display: none; }
 :root[data-theme='dark'] .theme-sun { display: block; }
 .collection-main { padding-top: calc(140px + env(safe-area-inset-top, 0px)); }
-@media (max-width: 880px) {
-  html { scroll-padding-top: calc(136px + env(safe-area-inset-top, 0px)); }
-  .topbar { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); height: 106px; padding: 8px 10px; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; border-radius: 22px; }
-  .logo { font-size: 2rem; }
-  .main-nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-  .main-nav > :is(a, button) { flex: none; font-size: clamp(.7rem, 3.2vw, .9rem); padding-inline: 1px; }
-  .main-nav > :is(a, button):focus-visible { outline-offset: -2px; }
-  .header-actions { grid-column: 2; grid-row: 1; }
-  .collection-main { padding-top: calc(152px + env(safe-area-inset-top, 0px)); }
+.menu-toggle { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 8px 24px var(--nav-glass-shadow), inset 0 1px 0 var(--nav-glass-shine); }
+.menu-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.menu-close-icon, .menu-toggle[aria-expanded='true'] .menu-icon { display: none; }
+.menu-toggle[aria-expanded='true'] .menu-close-icon { display: block; }
+.topbar.is-compact { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); height: 64px; padding: 8px 12px; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; border-radius: 22px; }
+.topbar.is-compact .logo { font-size: 2rem; }
+.topbar.is-compact .main-nav {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  align-content: start;
+  gap: 4px;
+  max-height: calc(100dvh - 108px - env(safe-area-inset-top, 0px));
+  padding: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 12px 36px var(--nav-glass-shadow), inset 0 1px 0 var(--nav-glass-shine);
 }
+.topbar.is-compact .main-nav > :is(a, button) { justify-content: flex-start; min-height: 48px; padding: 10px 16px; border-radius: 12px; font-size: 1rem; white-space: normal; text-align: left; }
+.topbar.is-compact .main-nav > :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.topbar.is-compact .main-nav [aria-current] { background: color-mix(in srgb, var(--accent) 14%, var(--paper)); }
+.topbar .main-nav[hidden], .topbar .menu-toggle[hidden] { display: none; }
+html:has(.topbar.is-compact) { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)); }
+:root:has(.topbar.is-compact) .collection-main { padding-top: calc(116px + env(safe-area-inset-top, 0px)); }
 @media (max-width: 380px) {
-  .main-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .main-nav > :is(a, button) { font-size: .75rem; line-height: 1.15; text-align: center; white-space: normal; }
+  .topbar.is-compact { padding-inline: 8px; gap: 8px; }
+  .topbar.is-compact .logo { font-size: 1.65rem; }
+  .topbar.is-compact .header-actions { gap: 6px; }
+  .topbar.is-compact .login-button { padding-inline: 10px; font-size: .8125rem; }
 }
 @media (prefers-reduced-motion: reduce) { .topbar { transition: none; } }

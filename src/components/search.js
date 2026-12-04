@@ -2,6 +2,7 @@ import { searchGroups } from './search-catalog.js';
 
 export function initSearch({ find, playSong, enqueue, activity, openArtist }) {
   const trigger = document.querySelector('#searchBtn');
+  const returnControl = () => trigger.closest('.main-nav')?.hidden ? document.querySelector('.menu-toggle') : trigger;
   const dialog = document.createElement('dialog');
   dialog.id = 'searchOverlay';
   dialog.className = 'search-overlay';
@@ -78,7 +79,7 @@ export function initSearch({ find, playSong, enqueue, activity, openArtist }) {
         if (openArtist) {
           followLink = true;
           dialog.close();
-          openArtist(item.title, trigger);
+          openArtist(item.title, returnControl());
         } else updateQuery(item.title);
       } else if (kind === 'songs') {
         dialog.close();
@@ -175,7 +176,9 @@ export function initSearch({ find, playSong, enqueue, activity, openArtist }) {
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
     document.documentElement.classList.remove('has-search');
-    if (!followLink) trigger.focus({ preventScroll: true });
+    if (!followLink) {
+      returnControl()?.focus({ preventScroll: true });
+    }
     followLink = false;
   });
   window.addEventListener('resize', measureViewport, { passive: true });

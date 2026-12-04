@@ -419,6 +419,13 @@ moving a mouse to the top 28 pixels, and stays visible during hover or keyboard
 interaction. Small scroll reversals are ignored; reduced motion removes the
 slide transition. Styles live in `src/styles/site-header.css`.
 
+At narrow widths, or when the full row no longer fits, navigation moves into a
+hamburger disclosure. Opening focuses its first link; choosing a destination,
+Escape, outside clicks and tabbing away close it. The open menu keeps the header
+visible, scrolls within short viewports and restores the full row when space is
+available. Search opened from the disclosure returns focus to the visible menu
+button when closed.
+
 The shared search dialog groups results into songs, artists, albums and playlists.
 Vietnamese queries match with or without accents. Song results can play a preview
 or add it to the queue. Album and playlist results open their details directly.
