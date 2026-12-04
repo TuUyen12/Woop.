@@ -2,7 +2,8 @@
 
 Website khám phá âm nhạc.
 
-A static music discovery website built with HTML, CSS, and native JavaScript modules.
+A music discovery website built with HTML, CSS, and native JavaScript modules,
+with an optional Node.js account API backed by SQLite locally and Turso on Vercel.
 
 ## Requirements
 
@@ -19,6 +20,7 @@ Run `npm run dev` and open http://127.0.0.1:5173. Refresh the browser after edit
 | `npm run dev` | Serve `src/` and the account API locally. |
 | `npm run check` | Check syntax, local assets/imports, page anchors and all regression checks. |
 | `npm run test:accounts` | Test the real account API with a temporary SQLite database. |
+| `npm run test:vercel` | Test the Vercel handler, shared sessions, request parsing and rate limits. |
 | `npm run build` | Recreate `dist/` from source. |
 | `npm run preview` | Serve the built website from `dist/` locally. |
 | `npm start` | Serve `dist/` and the account API. |
@@ -129,7 +131,7 @@ repository's `/Woop./` path.
 
 The GitHub Pages build runs without an account API. Guests keep favorites and playlists in browser storage. Audio streams and fonts require access to their existing external providers.
 
-### Accounts on Render and Turso
+### Accounts on Vercel and Turso
 
 The account server uses a username, a password of at least 12 characters, and
 an HTTP-only session cookie. Favorites, personal playlists, and Spotify save/like
@@ -139,22 +141,44 @@ account without deleting the guest copy.
 
 1. Create a **separate** Turso database for Woop in your Free organization. Copy
    its database URL and create a database-scoped token with write access.
-2. Create a **separate** Render Web Service on the **Free** plan from this repository,
-   or use `render.yaml`. The build command is `npm run build`, the start command
-   is `npm start`, and the health check uses `/api/health`.
-3. In the Render service's Environment settings, set `TURSO_DATABASE_URL` and
-   `TURSO_AUTH_TOKEN`. The server creates its own `woop_` tables on startup.
-   Render supplies the public origin. Set `WOOP_ORIGIN` only if the canonical
-   HTTPS URL is different. Keep tokens out of Git and client-side files.
-4. Use the Render URL to register or sign in. GitHub Pages remains the static
-   guest version. Render's free service may take time to wake after inactivity.
+2. Import `TuUyen12/Woop.` into Vercel. Select **Other** as the framework and
+   the repository root (the directory containing `package.json`) as the Root
+   Directory. `vercel.json` runs `npm run build`, serves `dist/`, and exposes
+   `api/[route].js` as a Node.js Vercel Function. There is no separate web service
+   or start command to configure.
+3. In **Project Settings → Environment Variables**, set `TURSO_DATABASE_URL`
+   and `TURSO_AUTH_TOKEN` for Production. Add them for Preview only if you want
+   preview builds to use that database too; use a separate database for testing.
+   Keep these values on the server, outside `src/`, `dist/` and Git.
+4. For a custom domain, set `WOOP_ORIGIN` to the exact public HTTPS origin,
+   for example `https://music.example.com`, in the Production environment.
+   Otherwise, the API uses Vercel's production URL or the current preview URL.
+   Do not set a production-only origin for Preview builds. Redeploy after
+   changing environment variables. `.env.example` documents the variable names.
+5. Open `/api/health` on the Vercel site and confirm `{"ok":true}`. Use the
+   header's **Đăng nhập → Đăng ký** tab to create an account, then test signing
+   out and signing back in. Registering signs in immediately. Duplicate usernames,
+   incorrect credentials and mismatched password confirmation have explicit errors.
 
-### Vercel
+The API creates its `woop_` tables on first use and preserves existing account
+tables. Passwords are salted and hashed with scrypt; session tokens are stored
+only as hashes and sent in Secure, HttpOnly, SameSite cookies. Login and registration
+rate limits use database counters shared across function instances. API requests
+use the website's own origin; no third-party cookies or cross-origin login is needed.
+The password visibility button and confirmation field are available in the account
+dialog on both pages.
 
-Import `TuUyen12/Woop.` into a Vercel account with the repository root as the
-project root. `vercel.json` selects the Other framework preset, runs
-`npm run build`, and publishes `dist/`. No environment variables or third-party
-packages are required. The public Vercel URL is assigned after deployment.
+GitHub Pages remains a static guest version and cannot run this account API.
+Use the Vercel website for registration and login. Both hosts use the same frontend
+source. No Render account, Render configuration, or third-party npm package is
+required. Without the Turso variables, Vercel still serves the music website and
+the account API reports that accounts are temporarily unavailable.
+
+For local account development, run `npm run dev`; no environment variables are
+needed and `.woop/library.sqlite` stores the data. To use a local `.env` file,
+copy `.env.example`, fill in the values, and run
+`node --env-file=.env server/start.mjs src`. Environment variables are not copied
+into the static build.
 
 ## Appearance
 

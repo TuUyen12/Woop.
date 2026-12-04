@@ -13,6 +13,7 @@
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs dist",
     "check": "node scripts/check.mjs",
-    "test:accounts": "node scripts/test-accounts.mjs"
+    "test:accounts": "node scripts/test-accounts.mjs",
+    "test:vercel": "node scripts/test-vercel.mjs"
   }
 }

@@ -7,6 +7,10 @@ const schema = [
     expires_at INTEGER NOT NULL
   )`,
   'CREATE INDEX IF NOT EXISTS woop_session_expiry ON woop_sessions(expires_at)',
+  `CREATE TABLE IF NOT EXISTS woop_auth_attempts (
+    key TEXT PRIMARY KEY, count INTEGER NOT NULL, until INTEGER NOT NULL
+  )`,
+  'CREATE INDEX IF NOT EXISTS woop_auth_attempt_expiry ON woop_auth_attempts(until)',
   `CREATE TABLE IF NOT EXISTS woop_library (
     user_id TEXT NOT NULL REFERENCES woop_users(id) ON DELETE CASCADE,
     kind TEXT NOT NULL CHECK (kind IN ('favorite','playlist','saved','liked')),

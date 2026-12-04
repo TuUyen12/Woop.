@@ -20,20 +20,19 @@ export function credentialValues(body) {
   return { username, password };
 }
 
-export function createAccounts(database, secure) {
+export function createAccounts(database, secure, { clientAddress = (request) => request.socket?.remoteAddress || 'unknown' } = {}) {
   const cookieName = secure ? '__Host-woop-session' : 'woop-session';
-  const attempts = new Map();
   let hashing = 0;
 
-  function limit(key, count) {
+  async function limit(key, maximum) {
     const now = Date.now();
-    if (attempts.size >= 2048) {
-      for (const [entry, value] of attempts) if (value.until <= now) attempts.delete(entry);
-      if (attempts.size >= 2048 && !attempts.has(key)) throw new HttpError(429, 'Hãy thử lại sau ít phút.');
-    }
-    let entry = attempts.get(key);
-    if (!entry || entry.until <= now) attempts.set(key, entry = { count: 0, until: now + 60_000 });
-    if (++entry.count > count) throw new HttpError(429, 'Bạn đã thử quá nhiều lần. Hãy đợi một phút rồi thử lại.');
+    // Atomic counters survive cold starts and are shared by all Vercel instances.
+    const [entry] = await database.query(`INSERT INTO woop_auth_attempts (key, count, until) VALUES (?, 1, ?)
+      ON CONFLICT(key) DO UPDATE SET
+        count = CASE WHEN until <= ? THEN 1 ELSE count + 1 END,
+        until = CASE WHEN until <= ? THEN excluded.until ELSE until END
+      RETURNING count`, [digest(key), now + 60_000, now, now]);
+    if (entry.count > maximum) throw new HttpError(429, 'Bạn đã thử quá nhiều lần. Hãy đợi một phút rồi thử lại.');
   }
 
   async function hash(password, salt) {
@@ -64,9 +63,10 @@ export function createAccounts(database, secure) {
 
   return {
     async authenticate(body, request, register) {
+      await database.query('DELETE FROM woop_auth_attempts WHERE until <= ?', [Date.now()]);
+      await limit(`ip:${clientAddress(request)}`, 100);
       const { username, password } = credentialValues(body);
-      limit(`name:${username}`, 8);
-      limit(`ip:${request.socket.remoteAddress || 'unknown'}`, 100);
+      await limit(`name:${username}`, 8);
       if (register) {
         const salt = randomBytes(16).toString('hex');
         const passwordHash = `${salt}:${(await hash(password, salt)).toString('hex')}`;
