@@ -406,6 +406,9 @@ Text fields and playlist descriptions share `src/styles/textboxes.css`, with the
 same seven-pixel corners and rose focus/error states on white backgrounds in both
 themes. Text, placeholders and autofill remain dark for contrast; phone inputs
 use 16px text. Playback sliders and track checkboxes keep their own styles.
+`src/styles/light-surfaces.css` gives cards, dialogs, utility buttons and form
+controls the navigation's raised, borderless treatment in the light theme.
+Primary and selected fills, keyboard focus and validation outlines remain visible.
 
 Both documents mount the same header from `src/components/site-header.js`.
 The links lead to Trang chủ, Thịnh hành, Khám phá, Album and Thư viện.
