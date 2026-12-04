@@ -4,12 +4,12 @@
   color: #171717;
   background: #f9e9dc;
   --bg: #fcf1e7;
-  --paper: #f3e5dc;
+  --paper: #fff;
   --ink: #171717;
   --muted: #71656d;
   --line: #d8c6bc;
-  --card: #f1ded3;
-  --player: #fcf3ed;
+  --card: #fff;
+  --player: #fff;
   --accent: #a35565;
 }
 
