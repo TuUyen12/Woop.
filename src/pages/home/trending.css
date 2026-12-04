@@ -2,12 +2,12 @@
 .trending {
   --trending-shadow: 12 5 24;
   padding: 88px 0 64px;
-  overflow: clip;
-  background: var(--bg);
+  overflow: visible;
+  background: var(--paper);
 }
 
 .trending.has-trending-scroll { padding: 0; }
-.trending-scroll-panel { padding: 88px 0 64px; }
+.trending-scroll-panel { padding: 88px 0 64px; overflow-x: clip; }
 .trending.is-scroll-driven .trending-scroll-panel { position: sticky; top: var(--trending-pin-top, 16px); padding-block: 24px; }
 .trending.is-scroll-driven .trending-stage { margin-top: 24px; }
 .trending.is-motion-controlled .trending-track,

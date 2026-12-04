@@ -12,7 +12,7 @@ export function initScrollMotion() {
 
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const namespace = 'http://www.w3.org/2000/svg';
-  const seams = [...main.querySelectorAll('#discover, #charts, #explore, #albums, #library')].map((section, index) => {
+  const seams = [...main.querySelectorAll('#trending, #discover, #charts, #explore, #albums, #library')].map((section, index) => {
     const svg = document.createElementNS(namespace, 'svg');
     const path = document.createElementNS(namespace, 'path');
     svg.classList.add('paper-seam');
