@@ -397,6 +397,12 @@ Saving or liking a Spotify playlist stores a reference in WOOP, without editing 
 
 ## Shared navigation and cleanup
 
+The four filter/sort dropdowns share `src/styles/dropdowns.css`: cream surfaces,
+rose hover/focus states and a checked selection in WOOP's accent color. Browsers
+supporting customizable native selects also get the styled popup, right-aligned
+checkmark and scrollable groups; other browsers retain their native picker.
+Labels, keyboard controls, change events and mobile touch selection stay native.
+
 Both documents mount the same header from `src/components/site-header.js`.
 The links lead to Trang chủ, Thịnh hành, Khám phá, Album and Thư viện.
 The Tìm kiếm button follows Thư viện and opens the search dialog. Đăng nhập
