@@ -84,7 +84,6 @@
 :root[data-theme='light'] .hero-track-kicker { color: #63303e; }
 :root[data-theme='light'] .hero-track-artist { color: #352b32; }
 :root[data-theme='light'] .hero-track-album { color: #40313a; }
-:root[data-theme='light'] :is(.hero-visual-kind, .hero-preview-badge) { color: #57434f; border-color: #8e6c7452; background: #fff9; }
 :root[data-theme='light'] :is(.hero-visual-discover, .hero-visual-toggle) { background: #241c24; border-color: #241c24; color: #fff8f2; }
 :root[data-theme='light'] :is(.hero-visual-discover, .hero-visual-toggle):hover { background: #4a3040; border-color: #4a3040; }
 :root[data-theme='light'] .hero-visual-source { background: #fff9; border-color: #8e6c746b; color: #473c43; }

@@ -57,7 +57,7 @@ function setup({ api = true, reduced = false, layout = false, initialSongs = [] 
   const motion = Object.assign(new Element(), { matches: reduced });
   const media = new Element();
   media.hidden = true;
-  for (const selector of ['.hero-video', '.hero-backdrop', '.hero-track-title', '.hero-track-info', '.hero-track-artist', '.hero-track-album', '.hero-preview-badge', '.hero-visual-kind', '.hero-visual-source', '.hero-visual-toggle', '.hero-visual-discover', '.hero-track-state', '.hero-poster-browser', '.hero-posters', '.hero-queue-next']) media.queries[selector] = new Element();
+  for (const selector of ['.hero-video', '.hero-backdrop', '.hero-track-title', '.hero-track-info', '.hero-track-artist', '.hero-track-album', '.hero-visual-source', '.hero-visual-toggle', '.hero-visual-discover', '.hero-track-state', '.hero-poster-browser', '.hero-posters', '.hero-queue-next']) media.queries[selector] = new Element();
   media.queries['.hero-image'] = [new Element(), new Element()];
   media.queries['.hero-visual-toggle'].queries.span = new Element();
   const hero = new Element();
@@ -243,7 +243,6 @@ second.emit('onReady');
 second.emit('onError');
 assert.equal(second.destroyed, true);
 assert.equal(app.media.classList.contains('has-video'), false);
-assert.match(app.media.queries['.hero-visual-kind'].textContent, /Ảnh bài hát/);
 app.pause(); app.play(); await flush();
 assert.equal(app.players.length, 2, 'Blocked video falls back without repeated reloads');
 
@@ -286,7 +285,6 @@ assert.equal(album.media.queries['.hero-track-album'].textContent, '');
 const rail = setup({ reduced: true });
 const queue = albumSongs.slice(0, 4);
 rail.select(queue[1], queue);
-assert.equal(rail.media.queries['.hero-preview-badge'].hidden, false);
 assert.equal(rail.media.queries['.hero-poster-browser'].hidden, false);
 const posterCards = () => rail.media.queries['.hero-posters'].children;
 assert.deepEqual(posterCards().map((card) => card.dataset.heroSong), [...queue.slice(1), queue[0]].map((track) => track.id));

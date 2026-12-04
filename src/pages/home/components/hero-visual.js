@@ -33,8 +33,6 @@ export function initHeroVisual({ audio, toggle, playTrack, initialSongs = [], vi
   const info = media.querySelector('.hero-track-info');
   const artist = media.querySelector('.hero-track-artist');
   const album = media.querySelector('.hero-track-album');
-  const preview = media.querySelector('.hero-preview-badge');
-  const status = media.querySelector('.hero-visual-kind');
   const source = media.querySelector('.hero-visual-source');
   const button = media.querySelector('.hero-visual-toggle');
   const discover = media.querySelector('.hero-visual-discover');
@@ -225,7 +223,6 @@ export function initHeroVisual({ audio, toggle, playTrack, initialSongs = [], vi
     generation++;
     failed = true;
     removeVideo();
-    status.textContent = 'Ảnh bài hát';
     sync();
   }
 
@@ -238,7 +235,6 @@ export function initHeroVisual({ audio, toggle, playTrack, initialSongs = [], vi
     button.hidden = browsingOnly;
     discover.hidden = !browsingOnly;
     source.hidden = browsingOnly || !visual?.youtubeId;
-    preview.hidden = browsingOnly || !song.preview;
     trackState.textContent = browsingOnly ? 'KHÁM PHÁ ÂM NHẠC' : playing ? 'ĐANG NGHE' : 'ĐÃ TẠM DỪNG';
     info.setAttribute('aria-live', browsingOnly ? 'off' : 'polite');
     button.setAttribute('aria-label', playing ? 'Tạm dừng bài hát' : 'Phát bài hát');
@@ -313,7 +309,6 @@ export function initHeroVisual({ audio, toggle, playTrack, initialSongs = [], vi
             if (event.data === YT.PlayerState.PLAYING) {
               clearTimeout(startup);
               media.classList.add('has-video');
-              status.textContent = clip.label || 'Video';
               // Loading can finish after the audio was paused or the hero left view.
               if (!moving()) event.target.pauseVideo();
             } else if (event.data === YT.PlayerState.ENDED && moving()) {
@@ -352,12 +347,10 @@ export function initHeroVisual({ audio, toggle, playTrack, initialSongs = [], vi
     media.hidden = false;
     title.textContent = song.title;
     artist.textContent = song.artist;
-    preview.hidden = !song.preview;
     album.hidden = !song.albumTitle;
     album.textContent = song.albumTitle
       ? `Album: ${song.albumTitle} · Bài ${song.albumTrackIndex || song.number} / ${song.albumTrackCount}`
       : '';
-    status.textContent = 'Ảnh bài hát';
     source.hidden = !visual?.youtubeId;
     if (visual?.youtubeId) source.href = `https://www.youtube.com/watch?v=${visual.youtubeId}`;
     slides = [...new Set([...(visual?.images || []), song.artwork].filter(Boolean))];
@@ -387,7 +380,6 @@ export function initHeroVisual({ audio, toggle, playTrack, initialSongs = [], vi
     generation++;
     removeVideo();
     failed = false;
-    status.textContent = 'Ảnh bài hát';
     sync();
   });
   if ('IntersectionObserver' in window) {

@@ -176,9 +176,6 @@
 .hero-track-artist { margin: 12px 0 0; font-size: 1.125rem; line-height: 1.4; color: #f1e8ef; }
 .hero-track-album { margin: 8px 0 0; font-size: 1rem; line-height: 1.4; color: #d2c6d4; overflow-wrap: anywhere; }
 .hero-track-album[hidden] { display: none; }
-.hero-track-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.hero-visual-kind, .hero-preview-badge { padding: 4px 9px; border: 1px solid #ffffff38; border-radius: 4px; font-size: .875rem; color: #e4d8e4; background: #100f1633; }
-.hero-preview-badge[hidden] { display: none; }
 .hero-visual-actions { display: flex; flex-flow: row wrap; align-items: center; gap: 12px; }
 .hero-visual-source, .hero-visual-discover { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border: 1px solid #ffffff6b; border-radius: 8px; background: #ffffff0d; color: #fff8f2; font-size: .875rem; }
 .hero-visual-discover { background: #fff8f2; color: #15121c; border-color: #fff8f2; font-size: 1rem; font-weight: 700; }
@@ -284,7 +281,6 @@
   :root .hero.has-track .hero-track-title { font-size: 2rem; }
   .hero-track-artist { margin-top: 8px; font-size: 1rem; }
   .hero-track-album { margin-top: 6px; font-size: .875rem; }
-  .hero-track-tags { margin-top: 10px; }
   .hero-visual-actions { gap: 10px; }
   .hero-visual-toggle { min-height: 44px; padding: 10px 22px; }
   .hero-visual-source, .hero-visual-discover { min-height: 44px; padding: 10px 16px; }
@@ -301,7 +297,7 @@
   .hero-now-playing { gap: 12px; }
   .hero-presentation { gap: 12px; }
   .hero-posters { --hero-deck-size: 100px; height: 124px; }
-  .hero-track-kicker, .hero-track-tags { display: none; }
+  .hero-track-kicker { display: none; }
 }
 
 @media (max-height: 620px) and (max-width: 620px) {
@@ -312,7 +308,7 @@
   .hero-presentation { top: var(--hero-header-space, 84px); bottom: calc(var(--hero-player-height, 96px) + 12px); gap: 24px; }
   .hero-now-playing { gap: 12px; }
   :root .hero.has-track .hero-track-title { font-size: 1.75rem; }
-  .hero-track-kicker, .hero-track-tags { display: none; }
+  .hero-track-kicker { display: none; }
   .hero-track-artist, .hero-track-album { margin-top: 4px; font-size: .875rem; }
   .hero-visual-actions { gap: 8px; }
   .hero-visual-toggle, .hero-visual-source, .hero-visual-discover { min-height: 44px; padding: 10px 16px; }
